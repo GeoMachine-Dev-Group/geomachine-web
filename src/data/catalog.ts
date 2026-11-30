@@ -442,7 +442,7 @@ export const lines: Line[] = [
       // de agencia 1.000–5.000 $) para unas 20–40 horas. Sale de nuestro propio intento
       // (14B con 272 ejemplos, contado en hardware-para-ia-local), que no superó al
       // modelo grande: por eso el compromiso de no ponerlo a trabajar si no mejora.
-      // ka sin revisar.
+      // ka revisado por Romeo Mikava el 2026-11-30.
       {
         code: 'IA-06',
         name: { es: 'Entrenar un modelo para tu tarea', ru: 'Дообучение модели под вашу задачу', en: 'Fine-tuning a model for your task', ka: 'მოდელის დამატებითი სწავლება თქვენს ამოცანაზე' },
