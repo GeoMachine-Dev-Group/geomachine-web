@@ -3,7 +3,7 @@ title: "IA privada o ChatGPT: cuándo tus datos no deben salir de la empresa"
 seoTitle: "IA privada o ChatGPT: cuándo tus datos no deben salir"
 description: "Las tres opciones reales para usar IA con datos sensibles, lo que tenemos montado en local y lo que hemos aprendido: dónde compensa una IA propia y dónde no."
 pubDate: 2026-08-12
-updatedDate: 2026-11-01
+updatedDate: 2026-11-30
 pillar: "IA"
 relatedService: "IA-04"
 translationSlug: "bezopasnost-dannyh-ii"
@@ -11,6 +11,8 @@ draft: false
 ---
 
 Usar ChatGPT para el día a día está bien casi siempre. El problema aparece en un momento concreto: cuando lo que vas a pegar no es tuyo para pegarlo. La ficha de un paciente, el expediente de un cliente, las nóminas, un contrato con cláusula de confidencialidad. Ahí la pregunta no es si el modelo es bueno, sino si puedes mandar ese texto a un tercero.
+
+**La respuesta corta:** a la mayoría de las empresas le basta un plan de empresa con contrato de tratamiento de datos. Una IA en tu propia máquina compensa en dos casos: cuando los datos no pueden salir, por ley o por contrato, o cuando se hacen las mismas preguntas a los mismos documentos todos los días. Con veinte preguntas a la semana no compensa: el plan de pago sale más barato que comprar y mantener un equipo.
 
 ## Las tres opciones reales
 

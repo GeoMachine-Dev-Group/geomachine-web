@@ -202,7 +202,8 @@ export const ui = {
     formConsentNote: 'Responsable: Romeo Mikava (GeoMachine Developer Group). Finalidad: responder a tu solicitud. Si prefieres no usar Telegram, escríbeme a hola@geomachine.es. Tus derechos, en la política de privacidad.',
     formConsentError: 'Marca la casilla de privacidad para poder enviar el mensaje.',
     blogTitle: 'Blog',
-    blogMetaTitle: 'Blog sobre webs, apps, IA y SEO — GeoMachine',
+    // Nombre completo: cabe justo en 60 caracteres y separa la marca de Geomachine Oy.
+    blogMetaTitle: 'Blog sobre webs, apps, IA y SEO — GeoMachine Developer Group',
     blogMetaDescription:
       'Artículos sobre desarrollo web, IA aplicada a negocios pequeños, SEO y aplicaciones, con precios reales y casos propios. Los escribe quien hace los proyectos.',
     blogEmpty: 'Todavía no hay artículos publicados.',

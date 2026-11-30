@@ -2,7 +2,7 @@
 title: "5 tareas de tu negocio que ya puedes automatizar con IA"
 description: "Cinco tareas repetitivas de un negocio pequeño que la IA ya puede hacer sola hoy: qué hace cada una y qué no deberías automatizar todavía."
 pubDate: 2026-08-12
-updatedDate: 2026-11-01
+updatedDate: 2026-11-30
 pillar: "IA"
 relatedService: "IA-03"
 translationSlug: "5-zadach-biznesa-avtomatizirovat-ii"
@@ -12,6 +12,8 @@ draft: false
 "Inteligencia artificial" suena a algo grande y abstracto — pero en un negocio pequeño casi nunca se trata de robots ni de ciencia ficción. Se trata de dejar de hacer a mano cosas que ya se pueden hacer solas, para dedicar ese tiempo a lo que de verdad requiere que estés tú.
 
 Aquí van cinco tareas concretas que probablemente sigues haciendo manualmente, y que ya se pueden automatizar hoy, sin que sea caro ni complicado.
+
+**La respuesta corta:** responder las preguntas que se repiten, redactar presupuestos con la misma estructura, escribir los emails de siempre, generar informes periódicos y clasificar lo que te llega. Las cuatro últimas son automatización de tareas: en [mi catálogo](/es/servicios/#ia), de **350 € a 900 €** con la tarifa de lanzamiento (de 800 € a 2.500 € con la estándar), más un mantenimiento mensual, y se monta en 2 a 5 días. La primera es un asistente para clientes, y su precio va en el apartado 1.
 
 ## 1. Responder las preguntas que te hacen siempre las mismas
 

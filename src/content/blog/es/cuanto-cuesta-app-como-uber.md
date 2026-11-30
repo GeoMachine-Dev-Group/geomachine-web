@@ -3,7 +3,7 @@ title: "Cuánto cuesta y cuánto tarda una app como Uber: lo que me ha llevado l
 seoTitle: "Cuánto cuesta una app como Uber: lo que me ha llevado la mía"
 description: "Tiempo y coste reales de una app de taxi tipo Uber, con el caso de la que estoy montando en Abjasia: qué salió en tres semanas y qué lleva otras nueve."
 pubDate: 2026-08-12
-updatedDate: 2026-11-01
+updatedDate: 2026-11-30
 pillar: "APP"
 relatedService: "PACK-04"
 translationSlug: "skolko-stoit-prilozhenie-kak-uber"
@@ -13,6 +13,8 @@ draft: false
 «Quiero una app como Uber, pero para [tu idea]» es de las frases que más oigo, y de las peor presupuestadas en internet. Así que en vez de darte una cifra sin contexto te cuento lo que me está costando a mí: desde el 9 de agosto de 2026 estoy construyendo una app de taxi para Abjasia, **Абхаз Сервис Такси**, que ya funciona en [taxi.abhazservis.com](https://taxi.abhazservis.com/).
 
 Empiezo por lo incómodo, porque es lo que más te sirve: a 1 de noviembre la app está en producción, el pasajero puede pedir un coche y el conductor recibirlo, pero **todavía no hay ningún viaje completado por un pasajero real** y la app del conductor no se ha repartido. Lo técnico básico salió rápido. Llegar a la calle es otra cosa.
+
+**La respuesta corta:** el MVP de una app de transporte (servidor, pedidos en tiempo real, asignación de conductores, comisión y panel de administración) me llevó tres semanas, y en mi catálogo cuesta **3.800 €** con la tarifa de lanzamiento y **8.500 €** con la estándar, con un plazo de 3 a 5 semanas. Lo que viene después para llegar a la calle, en mi caso, fueron nueve semanas más, y sin viajes de pasajeros reales todavía.
 
 ## Qué piezas tiene de verdad
 
