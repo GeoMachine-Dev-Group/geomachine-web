@@ -52,6 +52,20 @@ const content: Record<IntentLang, IntentContent> = {
     ctaTitle: 'Cuéntame qué datos manejas',
     ctaButton: 'Pedir presupuesto',
     backToHome: 'Volver al catálogo',
+    quick: {
+      question: '¿Cuándo compensa una IA privada frente a ChatGPT?',
+      answer:
+        'Compensa cuando tus datos no pueden salir de la empresa, por ley o por contrato, o cuando se hacen las mismas preguntas a los mismos documentos todos los días. Si tus datos pueden salir con un contrato de tratamiento, o son pocas preguntas a la semana, un plan de empresa de pago sale más barato y responde mejor. Una IA privada cambia dónde están los datos, no lo que la IA sabe hacer.',
+      caption: 'IA privada o plan de pago, en resumen',
+      yesTitle: 'Sí compensa',
+      noTitle: 'No compensa',
+      rows: [
+        { yes: 'Los datos no pueden salir, por ley o por contrato.', no: 'Pueden salir con un contrato de tratamiento de datos.' },
+        { yes: 'Las mismas preguntas a los mismos documentos, cada día.', no: 'Unas veinte preguntas a la semana.' },
+        { yes: 'Te vale un modelo algo menos capaz a cambio de privacidad.', no: 'Necesitas la mejor calidad de respuesta.' },
+        { yes: 'Puedes tener un equipo propio: mi tarjeta de 16 GB costó 650–680 €.', no: 'Prefieres no comprar ni mantener hardware.' },
+      ],
+    },
   },
   ru: {
     title: 'Приватный ИИ на вашем сервере: данные не покидают компанию',
@@ -89,6 +103,20 @@ const content: Record<IntentLang, IntentContent> = {
     ctaTitle: 'Расскажите, с какими данными вы работаете',
     ctaButton: 'Узнать цену',
     backToHome: 'Вернуться к каталогу',
+    quick: {
+      question: 'Когда приватный ИИ выгоднее ChatGPT?',
+      answer:
+        'Он окупается, когда данные нельзя выносить из компании по закону или договору, или когда одни и те же вопросы к одним и тем же документам задают каждый день. Если данные можно передавать по договору об обработке или вопросов немного в неделю, корпоративный платный тариф дешевле и отвечает лучше. Приватный ИИ меняет то, где хранятся данные, а не то, что умеет ИИ.',
+      caption: 'Приватный ИИ или платный тариф, коротко',
+      yesTitle: 'Окупается',
+      noTitle: 'Не окупается',
+      rows: [
+        { yes: 'Данные нельзя передавать по закону или договору.', no: 'Данные можно передавать по договору об обработке.' },
+        { yes: 'Одни и те же вопросы к одним и тем же документам, каждый день.', no: 'Два десятка вопросов в неделю.' },
+        { yes: 'Вас устраивает чуть более слабая модель ради приватности.', no: 'Нужно лучшее качество ответов.' },
+        { yes: 'Можно держать свой компьютер: моя видеокарта на 16 ГБ стоила 650–680 €.', no: 'Не хотите покупать и обслуживать железо.' },
+      ],
+    },
   },
   en: {
     title: 'Private AI on your server: your data stays in the company',
@@ -126,6 +154,20 @@ const content: Record<IntentLang, IntentContent> = {
     ctaTitle: 'Tell me what data you handle',
     ctaButton: 'Request a quote',
     backToHome: 'Back to the catalogue',
+    quick: {
+      question: 'When does a private AI pay off compared with ChatGPT?',
+      answer:
+        'It pays off when your data cannot leave the company, by law or by contract, or when the same questions are asked of the same documents every day. If your data can leave under a processing agreement, or it is only a few questions a week, a paid business plan costs less and answers better. A private AI changes where the data lives, not what the AI can do.',
+      caption: 'Private AI or a paid plan, in short',
+      yesTitle: 'It pays off',
+      noTitle: 'It does not',
+      rows: [
+        { yes: 'The data cannot leave, by law or by contract.', no: 'It can leave under a data processing agreement.' },
+        { yes: 'The same questions about the same documents, every day.', no: 'About twenty questions a week.' },
+        { yes: 'A slightly less capable model is fine in exchange for privacy.', no: 'You need the best answer quality.' },
+        { yes: 'You can keep a machine of your own: my 16 GB card cost €650–680.', no: 'You would rather not buy or maintain hardware.' },
+      ],
+    },
   },
   // ka: traducido desde el inglés y revisado por Romeo Mikava el 2026-11-03.
   ka: {
@@ -163,6 +205,21 @@ const content: Record<IntentLang, IntentContent> = {
     ctaTitle: 'მითხარით, რა მონაცემებთან მუშაობთ',
     ctaButton: 'ხარჯთაღრიცხვის მოთხოვნა',
     backToHome: 'კატალოგში დაბრუნება',
+    // ka sin revisar: el bloque `quick` (2026-11-30) está traducido desde el inglés por IA.
+    quick: {
+      question: 'როდის ღირს პირადი AI ChatGPT-თან შედარებით?',
+      answer:
+        'ის მაშინ ღირს, როცა თქვენი მონაცემების კომპანიიდან გატანა დაუშვებელია, კანონით ან ხელშეკრულებით, ან როცა ერთსა და იმავე დოკუმენტებს ყოველდღე ერთსა და იმავე კითხვებს უსვამენ. თუ მონაცემების გაგზავნა დამუშავების ხელშეკრულებით დასაშვებია, ან კვირაში მხოლოდ რამდენიმე კითხვაა, ფასიანი ბიზნეს-ტარიფი უფრო იაფი ჯდება და უკეთ პასუხობს. პირადი AI ცვლის იმას, სად ინახება მონაცემები, და არა იმას, რისი გაკეთება შეუძლია AI-ს.',
+      caption: 'პირადი AI თუ ფასიანი ტარიფი, მოკლედ',
+      yesTitle: 'ღირს',
+      noTitle: 'არ ღირს',
+      rows: [
+        { yes: 'მონაცემების გატანა დაუშვებელია, კანონით ან ხელშეკრულებით.', no: 'მათი გაგზავნა მონაცემთა დამუშავების ხელშეკრულებით შეიძლება.' },
+        { yes: 'ერთი და იგივე კითხვები ერთსა და იმავე დოკუმენტებზე, ყოველდღე.', no: 'დაახლოებით ოცი კითხვა კვირაში.' },
+        { yes: 'კონფიდენციალურობისთვის ოდნავ სუსტი მოდელიც გაწყობთ.', no: 'პასუხების საუკეთესო ხარისხი გჭირდებათ.' },
+        { yes: 'საკუთარი კომპიუტერის ქონა შეგიძლიათ: ჩემი 16 GB-იანი ბარათი 650–680 € დაჯდა.', no: 'არ გინდათ აპარატურის ყიდვა და მოვლა.' },
+      ],
+    },
   },
 };
 ---

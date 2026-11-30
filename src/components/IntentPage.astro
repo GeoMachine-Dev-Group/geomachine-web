@@ -44,6 +44,19 @@ export interface IntentContent {
   ctaTitle: string;
   ctaButton: string;
   backToHome: string;
+  /**
+   * Respuesta directa, justo después del hero: la pregunta tal como la haría
+   * un cliente, la respuesta en pocas líneas y una tabla sí/no. Es lo que
+   * citan buscadores e IA. Opcional: solo donde haya una pregunta clara.
+   */
+  quick?: {
+    question: string;
+    answer: string;
+    caption: string;
+    yesTitle: string;
+    noTitle: string;
+    rows: { yes: string; no: string }[];
+  };
 }
 
 interface Props {
@@ -173,6 +186,32 @@ const homeUrl = `${site}${servicesPath[lang]}`;
       </div>
     )}
   </section>
+
+  {t.quick && (
+    <section class="shell intent-quick" aria-labelledby="quick-title">
+      <h2 class="app-panel__title" id="quick-title">{t.quick.question}</h2>
+      <p class="intent-quick__answer">{t.quick.answer}</p>
+      <div class="intent-quick__scroll">
+        <table class="intent-quick__table">
+          <caption>{t.quick.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.quick.yesTitle}</th>
+              <th scope="col">{t.quick.noTitle}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {t.quick.rows.map((r) => (
+              <tr>
+                <td>{r.yes}</td>
+                <td>{r.no}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
 
   <section class="shell app-section">
     <h2 class="app-section__title">{t.partsTitle}</h2>
