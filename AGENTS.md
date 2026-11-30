@@ -228,6 +228,32 @@ publicado un commit que sigue en local, y por desplegado un cambio que Vercel
 nunca ha visto. Verificar siempre con `git ls-remote github refs/heads/<rama>`
 después de commitear.
 
+## 0.1 Migración a Cloudflare (rama `feat/cloudflare`, 2026-11-30) — SIN FUSIONAR
+
+**No fusionar en `main` hasta el corte.** `main` sigue desplegando en Vercel y
+la rama quita `@astrojs/vercel`: fusionarla antes rompería el build de
+producción. Producción sigue en Vercel y el DNS no se ha tocado.
+
+Hecho en la rama: adaptador `@astrojs/cloudflare` 12 (Worker + assets,
+`wrangler.jsonc`), `/api/contact` lee los secretos de `locals.runtime.env`,
+cabeceras en `public/_headers`, variantes con barra de las redirecciones en
+`public/_redirects` (Astro solo emite las sin barra), `.assetsignore`, sin
+`@vercel/analytics` ni Speed Insights (Cloudflare Web Analytics con
+`PUBLIC_CF_BEACON_TOKEN`; sin token no se emite nada), textos legales y dos
+artículos del blog con Cloudflare en lugar de Vercel. El formulario ahora hace
+POST a `/api/contact/` **con barra**: sin ella, `trailingSlash: 'always'`
+responde 301 y el POST se convierte en GET (405). Probado con `wrangler dev`:
+las 32 redirecciones de `vercel.json`, las 99 URLs del sitemap (todas 200),
+cabeceras y los 200/400/405 de la API. `vercel.json` queda sin uso en la rama.
+
+Pendiente del usuario: `npx wrangler login`; crear los secretos
+(`wrangler secret put TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`); crear el token
+de Web Analytics y ponerlo como variable de build; probar en
+`*.workers.dev`; y el corte de DNS: el apex `geomachine.es` en Cloudflare exige
+delegar los nameservers de Strato a Cloudflare (Cloudflare no controla hoy el
+dominio). Mantener Vercel vivo hasta verificar. Tras el corte, el texto legal ya
+dice Cloudflare; antes de publicarlo, revisarlo.
+
 ## 1. Qué es
 
 Sitio web + blog de GeoMachine Developer Group (desarrollo web, apps, IA,

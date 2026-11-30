@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const SITE = 'https://geomachine.es';
@@ -69,11 +69,18 @@ const alternates = [
 export default defineConfig({
   site: SITE,
   // El sitio se prerenderiza entero salvo la ruta on-demand /api/contact
-  // (prerender = false en ese endpoint), que el adaptador de Vercel despliega
-  // como función. En Astro 5 'static' + prerender=false por ruta sustituye al
-  // antiguo 'hybrid'.
+  // (prerender = false en ese endpoint), que el adaptador de Cloudflare
+  // despliega como Worker. En Astro 5 'static' + prerender=false por ruta
+  // sustituye al antiguo 'hybrid'.
   output: 'static',
-  adapter: vercel(),
+  adapter: cloudflare({
+    // Sin el servicio de imágenes de Cloudflare: el sitio no usa <Image>.
+    imageService: 'passthrough',
+    platformProxy: { enabled: true },
+  }),
+  // satori y sharp solo se usan al compilar (portadas del blog, prerenderizadas):
+  // se dejan fuera del bundle del Worker, donde sharp (nativo) no funciona.
+  vite: { ssr: { external: ['sharp', 'satori'] } },
   trailingSlash: 'always',
   redirects: {
     '/': '/es/servicios/',
@@ -86,7 +93,7 @@ export default defineConfig({
     '/en/services/navcam-conductor/': '/en/services/optimus/',
     '/ru/uslugi/navcam-conductor/': '/ru/uslugi/optimus/',
     '/ka/momsakhurebebi/navcam-conductor/': '/ka/momsakhurebebi/optimus/',
-    // B3 (2026-11-01): artículos retirados o fusionados. Mismos destinos en vercel.json.
+    // B3 (2026-11-01): artículos retirados o fusionados. Se emiten también a dist/_redirects (adaptador de Cloudflare).
     '/es/blog/tienda-a-medida-vs-shopify-woocommerce/': { status: 301, destination: '/es/servicios/#web' },
     '/ru/blog/internet-magazin-pod-klyuch-vs-platformy/': { status: 301, destination: '/ru/uslugi/#web' },
     '/es/blog/como-saber-si-una-tienda-online-es-fiable/': { status: 301, destination: '/es/blog/' },

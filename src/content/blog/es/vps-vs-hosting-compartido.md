@@ -40,7 +40,7 @@ Un VPS no viene "listo para usar" como el hosting compartido — alguien tiene q
 
 Cada una de mis webs está en un sitio distinto, y no por capricho: cada una necesita una cosa diferente.
 
-- **Esta web, geomachine.es**, son páginas que se generan una vez y se sirven tal cual. No necesita ni compartido ni VPS: está en Vercel, una plataforma pensada para este tipo de webs, que la publica sola cada vez que subo un cambio.
+- **Esta web, geomachine.es**, son páginas que se generan una vez y se sirven tal cual. No necesita ni compartido ni VPS: está en Cloudflare, una plataforma pensada para este tipo de webs, que la publica sola cada vez que subo un cambio.
 - **[abhazservis.com](/es/blog/abhazservis-caso-real/)**, el directorio de negocios, tiene base de datos y servidor propio, y funciona en un miniordenador en mi casa conectado a internet a través de un túnel de Cloudflare. Me cuesta casi nada y tengo control total. El precio es otro: cuando se cae el internet de casa, se cae la web. Pasó varios días entre agosto y septiembre, y lo cuento en [qué pasa si tu web se cae](/es/blog/que-pasa-si-tu-web-se-cae-sin-mantenimiento/).
 - **El taxi que estoy montando** necesita base de datos, posiciones en tiempo real, un motor que calcula rutas por las calles y tareas que corren solas cada pocos segundos. Eso no cabe en un hosting compartido: va en un VPS. El primero, el 27 de octubre, dejó de responder, probablemente porque caducó la suscripción. Lo monté en un VPS de otro proveedor a partir de la copia del día anterior.
 - **El correo de abhazservis.com** sí está en un hosting compartido, y para eso basta.

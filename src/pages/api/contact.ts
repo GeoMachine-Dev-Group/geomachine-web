@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-// Ruta on-demand: se despliega como función de Vercel, no se prerenderiza.
+// Ruta on-demand: se despliega como Worker de Cloudflare, no se prerenderiza.
 export const prerender = false;
 
 const json = (status: number, body: Record<string, unknown>) =>
@@ -9,7 +9,7 @@ const json = (status: number, body: Record<string, unknown>) =>
     headers: { 'Content-Type': 'application/json' },
   });
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, locals }) => {
   let data: Record<string, string>;
   try {
     data = await request.json();
@@ -43,8 +43,10 @@ export const POST: APIRoute = async ({ request }) => {
     return json(400, { ok: false, error: 'consent_required' });
   }
 
-  const token = import.meta.env.TELEGRAM_BOT_TOKEN ?? process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = import.meta.env.TELEGRAM_CHAT_ID ?? process.env.TELEGRAM_CHAT_ID;
+  // En Cloudflare los secretos viven en locals.runtime.env (en local, .dev.vars).
+  const env = (locals as { runtime?: { env?: Record<string, string | undefined> } }).runtime?.env ?? {};
+  const token = env.TELEGRAM_BOT_TOKEN ?? import.meta.env.TELEGRAM_BOT_TOKEN;
+  const chatId = env.TELEGRAM_CHAT_ID ?? import.meta.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
     return json(500, { ok: false, error: 'server_misconfigured' });
   }

@@ -13,7 +13,7 @@
  *
  * Base para "sin banner de cookies" (verificado el 2026-09-29): el sitio no
  * pone cookies; solo guarda la moneda elegida en localStorage (`gm-currency`),
- * y Vercel Web Analytics / Speed Insights no usan cookies ni almacenamiento en
+ * y Cloudflare Web Analytics no usa cookies ni almacenamiento en
  * el navegador (documentación enlazada en la política de cookies; los scripts
  * servidos en geomachine.es no tocan document.cookie ni storage).
  */
@@ -70,10 +70,9 @@ export interface LegalText {
 const a = (href: string, text: string, ext = false) =>
   `<a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}>${text}</a>`;
 const mail = a(`mailto:${HOLDER.email}`, HOLDER.email);
-const VA = 'https://vercel.com/docs/analytics/privacy-policy';
-const VSI = 'https://vercel.com/docs/speed-insights/privacy-policy';
-const VDPA = 'https://vercel.com/legal/dpa';
-const VPRIV = 'https://vercel.com/legal/privacy-policy';
+const CFWA = 'https://developers.cloudflare.com/web-analytics/';
+const CFDPA = 'https://www.cloudflare.com/cloudflare-customer-dpa/';
+const CFPRIV = 'https://www.cloudflare.com/privacypolicy/';
 const TGPRIV = 'https://telegram.org/privacy';
 const AEPD = 'https://www.aepd.es';
 
@@ -212,7 +211,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
   privacy: {
     es: {
       title: 'Política de privacidad',
-      description: 'Qué datos trata geomachine.es, para qué, cuánto tiempo, a quién llegan (Telegram, Vercel) y cómo ejercer tus derechos.',
+      description: 'Qué datos trata geomachine.es, para qué, cuánto tiempo, a quién llegan (Telegram, Cloudflare) y cómo ejercer tus derechos.',
       updated: 'Última actualización: 24 de octubre de 2026.',
       sections: [
         { h: 'Responsable del tratamiento', p: [
@@ -237,7 +236,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           '<strong>Si prefieres que tus datos no pasen por Telegram, tienes alternativa:</strong> escríbeme directamente a ' + mail + ', o indica un email en el campo de contacto del formulario y te responderé por email. Ten en cuenta que el propio formulario siempre se entrega por Telegram; para evitarlo del todo, usa el email.',
         ] },
         { h: 'Otros destinatarios y proveedores', p: [
-          '<strong>Vercel Inc.</strong> (Estados Unidos) aloja el sitio y ejecuta la función que envía el formulario, como encargado del tratamiento. Vercel aplica las cláusulas contractuales tipo de la Comisión Europea y otras garantías recogidas en su ' + a(VDPA, 'acuerdo de tratamiento de datos', true) + ' (' + a(VPRIV, 'política de privacidad de Vercel', true) + ').',
+          '<strong>Cloudflare, Inc.</strong> (Estados Unidos) aloja el sitio y ejecuta la función que envía el formulario, como encargado del tratamiento. Cloudflare aplica las cláusulas contractuales tipo de la Comisión Europea y otras garantías recogidas en su ' + a(CFDPA, 'acuerdo de tratamiento de datos', true) + ' (' + a(CFPRIV, 'política de privacidad de Cloudflare', true) + ').',
           '<strong>Correo electrónico:</strong> los emails a ' + HOLDER.email + ' se reciben por reenvío en un buzón de ' + HOLDER.mailProvider + ', país con decisión de adecuación de la Comisión Europea.',
           'Fuera de esto, tus datos no se ceden a terceros, salvo obligación legal.',
         ] },
@@ -264,7 +263,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     },
     ru: {
       title: 'Политика конфиденциальности',
-      description: 'Какие данные обрабатывает geomachine.es, зачем, как долго, кому они передаются (Telegram, Vercel) и как реализовать ваши права.',
+      description: 'Какие данные обрабатывает geomachine.es, зачем, как долго, кому они передаются (Telegram, Cloudflare) и как реализовать ваши права.',
       updated: 'Последнее обновление: 24 октября 2026 г.',
       sections: [
         { h: 'Кто обрабатывает данные', p: [
@@ -289,7 +288,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           '<strong>Если вы не хотите, чтобы данные проходили через Telegram, есть альтернатива:</strong> напишите напрямую на ' + mail + ' или укажите email в поле контакта — я отвечу по email. Учтите, что сама форма всегда доставляется через Telegram; чтобы полностью избежать этого, используйте email.',
         ] },
         { h: 'Другие получатели и поставщики', p: [
-          '<strong>Vercel Inc.</strong> (США) размещает сайт и выполняет функцию отправки формы в качестве обработчика данных. Vercel применяет стандартные договорные положения Еврокомиссии и другие гарантии из своего ' + a(VDPA, 'соглашения об обработке данных', true) + ' (' + a(VPRIV, 'политика конфиденциальности Vercel', true) + ').',
+          '<strong>Cloudflare, Inc.</strong> (США) размещает сайт и выполняет функцию отправки формы в качестве обработчика данных. Cloudflare применяет стандартные договорные положения Еврокомиссии и другие гарантии из своего ' + a(CFDPA, 'соглашения об обработке данных', true) + ' (' + a(CFPRIV, 'политика конфиденциальности Cloudflare', true) + ').',
           '<strong>Электронная почта:</strong> письма на ' + HOLDER.email + ' пересылаются в почтовый ящик Proton AG (Швейцария) — страна, в отношении которой Еврокомиссия признала адекватный уровень защиты данных.',
           'Кроме этого, ваши данные третьим лицам не передаются, если этого не требует закон.',
         ] },
@@ -316,7 +315,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     },
     en: {
       title: 'Privacy policy',
-      description: 'What data geomachine.es processes, why, for how long, who receives it (Telegram, Vercel) and how to exercise your rights.',
+      description: 'What data geomachine.es processes, why, for how long, who receives it (Telegram, Cloudflare) and how to exercise your rights.',
       updated: 'Last updated: 24 October 2026.',
       sections: [
         { h: 'Data controller', p: [
@@ -341,7 +340,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           '<strong>If you prefer your data not to go through Telegram, there is an alternative:</strong> email me directly at ' + mail + ', or enter an email address in the form’s contact field and I will reply by email. Note that the form itself is always delivered via Telegram; to avoid it entirely, use email.',
         ] },
         { h: 'Other recipients and providers', p: [
-          '<strong>Vercel Inc.</strong> (United States) hosts the website and runs the function that sends the form, as a data processor. Vercel applies the European Commission’s standard contractual clauses and other safeguards set out in its ' + a(VDPA, 'data processing addendum', true) + ' (' + a(VPRIV, 'Vercel privacy policy', true) + ').',
+          '<strong>Cloudflare, Inc.</strong> (United States) hosts the website and runs the function that sends the form, as a data processor. Cloudflare applies the European Commission’s standard contractual clauses and other safeguards set out in its ' + a(CFDPA, 'data processing addendum', true) + ' (' + a(CFPRIV, 'Cloudflare privacy policy', true) + ').',
           '<strong>Email:</strong> messages to ' + HOLDER.email + ' are forwarded to a mailbox at Proton AG (Switzerland), a country covered by an EU adequacy decision.',
           'Apart from this, your data is not shared with third parties unless required by law.',
         ] },
@@ -383,7 +382,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           'Es un almacenamiento técnico para una función que tú pides, exento de consentimiento según el artículo 22.2 de la LSSI. Puedes borrarlo cuando quieras desde la configuración de tu navegador (datos del sitio geomachine.es).',
         ] },
         { h: 'Estadísticas sin cookies', p: [
-          'Para contar visitas se usa Vercel Web Analytics y, para medir la velocidad de carga, Vercel Speed Insights. Según su documentación, no usan cookies: cada visita se identifica con un resumen (hash) de la propia petición que se descarta a las 24 horas, y solo se obtienen datos agregados que no permiten identificarte (' + a(VA, 'Vercel Web Analytics', true) + ', ' + a(VSI, 'Vercel Speed Insights', true) + ').',
+          'Para contar visitas y medir la velocidad de carga se usa Cloudflare Web Analytics. Según su documentación, no usa cookies ni almacenamiento en tu navegador, no te sigue entre sitios y solo ofrece datos agregados que no permiten identificarte (' + a(CFWA, 'Cloudflare Web Analytics', true) + ').',
         ] },
         { h: 'Enlaces a otros servicios', p: [
           'Los botones de Telegram, WhatsApp y GitHub son enlaces normales: no cargan nada de esos servicios hasta que haces clic. Al abrirlos, se aplican sus propias políticas.',
@@ -407,7 +406,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           'Это техническое хранение для функции, которую вы сами запрашиваете; по статье 22.2 испанского закона LSSI согласие на него не требуется. Удалить его можно в любой момент в настройках браузера (данные сайта geomachine.es).',
         ] },
         { h: 'Статистика без cookies', p: [
-          'Для подсчёта посещений используется Vercel Web Analytics, для измерения скорости загрузки — Vercel Speed Insights. Согласно их документации, они не используют cookies: посещение определяется по хешу самого запроса, который удаляется через 24 часа, и собираются только суммарные данные, не позволяющие установить вашу личность (' + a(VA, 'Vercel Web Analytics', true) + ', ' + a(VSI, 'Vercel Speed Insights', true) + ').',
+          'Для подсчёта посещений и измерения скорости загрузки используется Cloudflare Web Analytics. Согласно его документации, он не использует cookies и хранилище браузера, не отслеживает вас между сайтами и предоставляет только суммарные данные, не позволяющие установить вашу личность (' + a(CFWA, 'Cloudflare Web Analytics', true) + ').',
         ] },
         { h: 'Ссылки на другие сервисы', p: [
           'Кнопки Telegram, WhatsApp и GitHub — обычные ссылки: они ничего не загружают с этих сервисов, пока вы не нажмёте. После перехода действуют их собственные правила.',
@@ -431,7 +430,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           'This is technical storage for a feature you request, exempt from consent under Article 22.2 of the Spanish LSSI. You can delete it at any time in your browser settings (site data for geomachine.es).',
         ] },
         { h: 'Cookie-free statistics', p: [
-          'Vercel Web Analytics is used to count visits and Vercel Speed Insights to measure loading speed. According to their documentation, they do not use cookies: each visit is identified by a hash of the request itself, discarded after 24 hours, and only aggregated data that cannot identify you is collected (' + a(VA, 'Vercel Web Analytics', true) + ', ' + a(VSI, 'Vercel Speed Insights', true) + ').',
+          'Cloudflare Web Analytics is used to count visits and measure loading speed. According to its documentation, it uses no cookies or browser storage, does not track you across sites and only provides aggregated data that cannot identify you (' + a(CFWA, 'Cloudflare Web Analytics', true) + ').',
         ] },
         { h: 'Links to other services', p: [
           'The Telegram, WhatsApp and GitHub buttons are plain links: nothing is loaded from those services until you click. Once you open them, their own policies apply.',

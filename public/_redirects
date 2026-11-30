@@ -1,0 +1,18 @@
+# Variantes con barra final de las redirecciones (Astro solo emite las sin barra).
+# Las redirecciones sin barra salen de astro.config.mjs a dist/_redirects.
+/es/                                                        /es/servicios/ 301
+/ru/                                                        /ru/uslugi/ 301
+/en/                                                        /en/services/ 301
+/ka/                                                        /ka/momsakhurebebi/ 301
+/es/servicios/navcam-conductor/                             /es/servicios/optimus/ 301
+/en/services/navcam-conductor/                              /en/services/optimus/ 301
+/ru/uslugi/navcam-conductor/                                /ru/uslugi/optimus/ 301
+/ka/momsakhurebebi/navcam-conductor/                        /ka/momsakhurebebi/optimus/ 301
+/es/blog/tienda-a-medida-vs-shopify-woocommerce/            /es/servicios/#web 301
+/ru/blog/internet-magazin-pod-klyuch-vs-platformy/          /ru/uslugi/#web 301
+/es/blog/como-saber-si-una-tienda-online-es-fiable/         /es/blog/ 301
+/ru/blog/kak-proverit-internet-magazin-pered-oplatoy/       /ru/blog/ 301
+/es/blog/chatbot-ia-vs-contestar-tu-mismo/                  /es/blog/5-tareas-automatizar-ia/ 301
+/ru/blog/ii-assistent-whatsapp-cena/                        /ru/blog/5-zadach-biznesa-avtomatizirovat-ii/ 301
+/es/blog/ia-empresas-datos-sensibles/                       /es/blog/ia-privada-vs-chatgpt/ 301
+/ru/blog/chastnyy-server-dlya-biznesa/                      /ru/blog/bezopasnost-dannyh-ii/ 301
