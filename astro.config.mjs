@@ -1,9 +1,23 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import cloudflare from '@astrojs/cloudflare';
 import { readdirSync, readFileSync } from 'node:fs';
 
 const SITE = 'https://geomachine.es';
+
+/**
+ * Doble destino de despliegue. Vercel define VERCEL=1 en sus builds: ahí se usa
+ * @astrojs/vercel (producción hasta el corte de DNS). En cualquier otro sitio
+ * (npm run deploy, wrangler) se usa el adaptador de Cloudflare. Tras el corte,
+ * esto se simplifica quitando la rama de Vercel.
+ */
+const ON_VERCEL = Boolean(process.env.VERCEL);
+const adapter = ON_VERCEL
+  ? (await import('@astrojs/vercel')).default()
+  : (await import('@astrojs/cloudflare')).default({
+      // Sin el servicio de imágenes de Cloudflare: el sitio no usa <Image>.
+      imageService: 'passthrough',
+      platformProxy: { enabled: true },
+    });
 
 /**
  * Rutas de servicios por idioma. Los slugs son distintos en cada idioma, así
@@ -73,11 +87,7 @@ export default defineConfig({
   // despliega como Worker. En Astro 5 'static' + prerender=false por ruta
   // sustituye al antiguo 'hybrid'.
   output: 'static',
-  adapter: cloudflare({
-    // Sin el servicio de imágenes de Cloudflare: el sitio no usa <Image>.
-    imageService: 'passthrough',
-    platformProxy: { enabled: true },
-  }),
+  adapter,
   // satori y sharp solo se usan al compilar (portadas del blog, prerenderizadas):
   // se dejan fuera del bundle del Worker, donde sharp (nativo) no funciona.
   vite: { ssr: { external: ['sharp', 'satori'] } },

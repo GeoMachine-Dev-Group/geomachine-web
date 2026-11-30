@@ -230,9 +230,17 @@ después de commitear.
 
 ## 0.1 Migración a Cloudflare (rama `feat/cloudflare`, 2026-11-30) — SIN FUSIONAR
 
-**No fusionar en `main` hasta el corte.** `main` sigue desplegando en Vercel y
-la rama quita `@astrojs/vercel`: fusionarla antes rompería el build de
-producción. Producción sigue en Vercel y el DNS no se ha tocado.
+**Doble destino (2026-11-30).** `astro.config.mjs` elige el adaptador por
+entorno: con `VERCEL=1` (builds de Vercel) usa `@astrojs/vercel`; en cualquier
+otro sitio, el de Cloudflare. Ambos builds probados, así que la rama ya **no
+rompe** el build de Vercel. Aun así, **no fusionar hasta el corte**: en Vercel
+la web perdería Vercel Analytics (se quitó de `Base.astro`) y los textos legales
+ya dicen Cloudflare. Tras el corte, borrar la rama de Vercel del config.
+Estado: Worker desplegado en `geomachine-web.geomachine.workers.dev`, secretos de
+Telegram puestos y formulario probado; Web Analytics creado (token público en
+`.env.production`, ignorado por git); zona `geomachine.es` añadida en Cloudflare
+con los registros de Strato (MX, DKIM, DMARC, Google) y pendiente de delegar los
+nameservers (`margot`/`sonny.ns.cloudflare.com`) desde Strato. DNS no tocado.
 
 Hecho en la rama: adaptador `@astrojs/cloudflare` 12 (Worker + assets,
 `wrangler.jsonc`), `/api/contact` lee los secretos de `locals.runtime.env`,
