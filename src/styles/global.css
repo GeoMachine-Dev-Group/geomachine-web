@@ -825,6 +825,12 @@ html[data-priceanim='blur'] .price-value {
    verticales: a todo el ancho de la columna ocuparían varias pantallas. */
 .post__body img { display: block; max-width: 100%; height: auto; margin-top: var(--space-6); border: 1px solid var(--rule); border-radius: var(--radius-md); }
 .post__body img[src$="-mobile.webp"] { max-width: min(100%, 20rem); }
+/* Tablas de markdown: no tienen contenedor propio, así que la tabla misma hace de
+   caja con scroll horizontal y no rompe la columna en móvil. */
+.post__body table { display: block; max-width: 100%; overflow-x: auto; margin-top: var(--space-6); border-collapse: collapse; font-size: var(--fs-sm); line-height: 1.5; }
+.post__body th, .post__body td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.post__body th { font-family: var(--display); font-weight: 700; color: var(--accent); white-space: nowrap; }
+.post__body tbody tr:last-child td { border-bottom: 0; }
 
 .post-author { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--rule); }
 .post-author__label { margin: 0; font-family: var(--data); font-size: var(--fs-3xs); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }

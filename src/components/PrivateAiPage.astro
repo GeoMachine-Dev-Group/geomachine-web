@@ -2,7 +2,8 @@
 /**
  * Página por intención (B5): «quiero IA sin que mis datos salgan de la empresa».
  * Sale del montaje propio contado en ia-privada-vs-chatgpt y hardware-para-ia-local
- * (tarjeta AMD de 16 GB, notas indexadas, Qwen3, Open WebUI solo en local). No
+ * (tarjeta AMD de 16 GB, notas indexadas, Qwen3 14B, DSH solo en local; medido el
+ * 2026-11-30: 18 de 20 preguntas de control, ninguna inventada). No
  * hay cliente entregado de IA privada: la página lo dice. Sin botón de proyecto,
  * porque no hay nada público que abrir. Precio: IA-04 (con cuota mensual) y
  * SYS-03 en catalog.ts. Plantilla: IntentPage.astro.
@@ -27,10 +28,10 @@ const content: Record<IntentLang, IntentContent> = {
     visit: '',
     partsTitle: 'Qué tengo montado',
     parts: [
-      { title: 'Preguntas a tus documentos', text: 'Unos 1.640 fragmentos de mis notas, indexados en el propio equipo. Un modelo pequeño encuentra los relevantes y un Qwen3 de 14B responde a partir de ellos.' },
-      { title: 'Un chat como el de ChatGPT', text: 'Open WebUI en el navegador, conectado al modelo local. Se usa sin abrir una terminal.' },
-      { title: 'Cerrado a la red', text: 'El servidor de modelos y el chat solo responden a peticiones del propio equipo. Una IA «privada» que puede consultar cualquiera conectado al wifi no es tan privada.' },
-      { title: 'En una tarjeta de 16 GB', text: 'Una AMD de 16 GB, que costó entre 650 y 680 €. Un Qwen3 de 30B no cabe entero y va repartido con la memoria del sistema, a 17–28 tokens por segundo.' },
+      { title: 'Preguntas a tus documentos', text: 'Unas 7.700 piezas de 558 notas, indexadas en el propio equipo. Un buscador encuentra las relevantes y un Qwen3 de 14B responde a partir de ellas. Con 20 preguntas de control acertó 18 y no se inventó ninguna.' },
+      { title: 'Una interfaz en el navegador', text: 'DSH, una interfaz de agente que corre en el propio equipo, conectada a los modelos locales. Se usa sin abrir una terminal y enseña cómo razona el modelo antes de responder.' },
+      { title: 'Cerrado a la red', text: 'El servidor de modelos y la interfaz solo responden a peticiones del propio equipo. Una IA «privada» que puede consultar cualquiera conectado al wifi no es tan privada.' },
+      { title: 'En una tarjeta de 16 GB', text: 'Una AMD de 16 GB, que costó entre 650 y 680 €. Qwen3 14B cabe entero, carga en 9 segundos y escribe a unos 45 tokens por segundo.' },
     ],
     priceTitle: 'Precio',
     priceTimeLabel: 'Plazo:',
@@ -78,10 +79,10 @@ const content: Record<IntentLang, IntentContent> = {
     visit: '',
     partsTitle: 'Что у меня работает',
     parts: [
-      { title: 'Вопросы по документам', text: 'Около 1 640 фрагментов моих заметок проиндексированы на самом компьютере. Маленькая модель находит нужные, а Qwen3 на 14B отвечает по ним.' },
-      { title: 'Чат, как у ChatGPT', text: 'Open WebUI в браузере, подключённый к локальной модели. Пользоваться можно без терминала.' },
-      { title: 'Закрыт от сети', text: 'Сервер моделей и чат отвечают только на запросы с самого компьютера. «Приватный» ИИ, к которому может обратиться любой в офисном Wi-Fi, не такой уж приватный.' },
-      { title: 'На видеокарте 16 ГБ', text: 'AMD на 16 ГБ, стоила 650–680 €. Qwen3 на 30B целиком не помещается и делится с системной памятью, выдавая 17–28 токенов в секунду.' },
+      { title: 'Вопросы по документам', text: 'Около 7 700 фрагментов из 558 заметок проиндексированы на самом компьютере. Поиск находит нужные, а Qwen3 на 14B отвечает по ним. Из 20 контрольных вопросов он ответил верно на 18 и ничего не выдумал.' },
+      { title: 'Интерфейс в браузере', text: 'DSH — интерфейс агента, который работает на самом компьютере и подключён к локальным моделям. Пользоваться можно без терминала, и он показывает, как модель рассуждает перед ответом.' },
+      { title: 'Закрыт от сети', text: 'Сервер моделей и интерфейс отвечают только на запросы с самого компьютера. «Приватный» ИИ, к которому может обратиться любой в офисном Wi-Fi, не такой уж приватный.' },
+      { title: 'На видеокарте 16 ГБ', text: 'AMD на 16 ГБ, стоила 650–680 €. Qwen3 14B помещается целиком, загружается за 9 секунд и пишет около 45 токенов в секунду.' },
     ],
     priceTitle: 'Цена',
     priceTimeLabel: 'Срок:',
@@ -129,10 +130,10 @@ const content: Record<IntentLang, IntentContent> = {
     visit: '',
     partsTitle: 'What I run',
     parts: [
-      { title: 'Questions about your documents', text: 'About 1,640 chunks of my notes, indexed on the machine itself. A small model finds the relevant ones and a 14B Qwen3 answers from them.' },
-      { title: 'A chat like ChatGPT', text: 'Open WebUI in the browser, connected to the local model. It can be used without opening a terminal.' },
-      { title: 'Closed to the network', text: 'The model server and the chat only answer requests from the machine itself. A “private” AI that anyone on the office Wi-Fi can query is not that private.' },
-      { title: 'On a 16 GB card', text: 'An AMD 16 GB card that cost €650–680. A 30B Qwen3 does not fit whole and is split with system memory, at 17–28 tokens per second.' },
+      { title: 'Questions about your documents', text: 'About 7,700 chunks from 558 notes, indexed on the machine itself. A search step finds the relevant ones and a 14B Qwen3 answers from them. On 20 control questions it got 18 right and invented none.' },
+      { title: 'An interface in the browser', text: 'DSH, an agent interface that runs on the machine itself, connected to the local models. It can be used without opening a terminal and shows how the model reasons before it answers.' },
+      { title: 'Closed to the network', text: 'The model server and the interface only answer requests from the machine itself. A “private” AI that anyone on the office Wi-Fi can query is not that private.' },
+      { title: 'On a 16 GB card', text: 'An AMD 16 GB card that cost €650–680. Qwen3 14B fits whole, loads in 9 seconds and writes at about 45 tokens per second.' },
     ],
     priceTitle: 'Price',
     priceTimeLabel: 'Timeline:',
@@ -170,6 +171,8 @@ const content: Record<IntentLang, IntentContent> = {
     },
   },
   // ka: traducido desde el inglés y revisado por Romeo Mikava el 2026-11-03.
+  // ka sin revisar: las cuatro tarjetas de `parts` se reescribieron el 2026-11-30 con las
+  // cifras medidas (DSH en lugar de Open WebUI, 7.700 fragmentos, 18 de 20). Falta que Romeo las repase.
   ka: {
     title: 'პირადი AI თქვენს სერვერზე: მონაცემები კომპანიაში რჩება',
     description: 'AI თქვენს საკუთარ კომპიუტერზე, რომ თქვენს დოკუმენტებზე კითხვები დასვათ ისე, რომ ისინი არსად გაიგზავნოს. რას ვიყენებ, რა ღირს და როდის არ ღირს.',
@@ -180,10 +183,10 @@ const content: Record<IntentLang, IntentContent> = {
     visit: '',
     partsTitle: 'რას ვიყენებ',
     parts: [
-      { title: 'კითხვები თქვენს დოკუმენტებზე', text: 'ჩემი ჩანაწერების დაახლოებით 1 640 ფრაგმენტი, ინდექსირებული თავად კომპიუტერზე. პატარა მოდელი შესაბამისებს პოულობს, 14B Qwen3 კი მათზე დაყრდნობით პასუხობს.' },
-      { title: 'ChatGPT-ის მსგავსი ჩატი', text: 'Open WebUI ბრაუზერში, ლოკალურ მოდელთან დაკავშირებული. მისი გამოყენება ტერმინალის გახსნის გარეშე შეიძლება.' },
-      { title: 'ქსელისთვის დახურული', text: 'მოდელის სერვერი და ჩატი მხოლოდ თავად კომპიუტერიდან მოსულ მოთხოვნებს პასუხობენ. „პირადი“ AI, რომელსაც ოფისის Wi-Fi-დან ნებისმიერს შეუძლია მიმართოს, არც ისე პირადია.' },
-      { title: '16 GB-იან ვიდეობარათზე', text: 'AMD-ის 16 GB-იანი ვიდეობარათი, რომელიც 650–680 € დაჯდა. 30B Qwen3 მთლიანად არ ეტევა და ნაწილობრივ სისტემურ მეხსიერებაში გადადის, წამში 17–28 ტოკენით.' },
+      { title: 'კითხვები თქვენს დოკუმენტებზე', text: '558 ჩანაწერის დაახლოებით 7 700 ფრაგმენტი, ინდექსირებული თავად კომპიუტერზე. ძიება შესაბამისებს პოულობს, 14B Qwen3 კი მათზე დაყრდნობით პასუხობს. 20 საკონტროლო კითხვიდან 18-ს სწორად უპასუხა და არაფერი მოიგონა.' },
+      { title: 'ინტერფეისი ბრაუზერში', text: 'DSH, აგენტის ინტერფეისი, რომელიც თავად კომპიუტერზე მუშაობს და ლოკალურ მოდელებთანაა დაკავშირებული. მისი გამოყენება ტერმინალის გახსნის გარეშე შეიძლება და აჩვენებს, როგორ მსჯელობს მოდელი პასუხამდე.' },
+      { title: 'ქსელისთვის დახურული', text: 'მოდელის სერვერი და ინტერფეისი მხოლოდ თავად კომპიუტერიდან მოსულ მოთხოვნებს პასუხობენ. „პირადი“ AI, რომელსაც ოფისის Wi-Fi-დან ნებისმიერს შეუძლია მიმართოს, არც ისე პირადია.' },
+      { title: '16 GB-იან ვიდეობარათზე', text: 'AMD-ის 16 GB-იანი ვიდეობარათი, რომელიც 650–680 € დაჯდა. Qwen3 14B მთლიანად ეტევა, 9 წამში იტვირთება და წამში დაახლოებით 45 ტოკენს წერს.' },
     ],
     priceTitle: 'ფასი',
     priceTimeLabel: 'ვადა:',

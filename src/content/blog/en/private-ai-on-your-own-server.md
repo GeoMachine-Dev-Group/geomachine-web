@@ -2,7 +2,7 @@
 title: "Private AI: when your data cannot leave the building"
 description: "The three real options for using AI with sensitive data, what we run locally ourselves, and what it taught us about when a private model pays off."
 pubDate: 2026-09-14
-updatedDate: 2026-11-01
+updatedDate: 2026-11-30
 pillar: "IA"
 relatedService: "IA-04"
 draft: false
@@ -22,22 +22,34 @@ Most businesses need option 2. This article is about when you need option 3, and
 
 ## What we run ourselves
 
-On a desktop with an AMD Radeon RX 7900 GRE (16 GB of graphics memory), we have run local AI since August 2026:
+On a desktop with an AMD Radeon RX 7900 GRE (16 GB of graphics memory), we set up local AI in August 2026. On 30 November 2026 we reinstalled it and measured all of it again:
 
-- **Questions over our own notes.** The working notes for every project, client and project details included, are indexed on that machine: about 1,640 chunks of text. A small model turns them into vectors to find the relevant ones, and a 14B Qwen3 model answers from them. Neither the notes nor the questions leave the machine. It is the same setup a company needs to ask questions of its contracts or its internal manual.
-- **A chat in the browser.** To use it without a terminal we run Open WebUI, an interface similar to ChatGPT but connected to the local model.
-- **It only answers the machine itself.** The model server and the chat only accept requests from the same computer, not from the network. A "private" AI that anyone on the office Wi-Fi can query is not that private.
-- **Models bigger than the card.** A 30B Qwen3 model, of the "mixture of experts" kind, does not fit in 16 GB. It is split between the card and system memory and still writes at roughly 17 to 28 tokens per second (a token is about a syllable or a short word). Good enough for work that is not urgent.
+- **Questions over our own notes.** The working notes for every project, client and project details included, are indexed on that machine: 558 notes split into about 7,700 chunks of text. A search step finds the six most relevant chunks and a 14B Qwen3 model answers only from them, citing the note each fact comes from. Neither the notes nor the questions leave the machine. It is the same setup a company needs to ask questions of its contracts or its internal manual.
+- **An interface in the browser.** Day to day we use DSH, an agent interface that runs on the same machine, opens in the browser and is connected to the local models. It also shows the model's reasoning before the answer, so you can see why it answers what it answers.
+- **It only answers the machine itself.** The model server and the interface only accept requests from the same computer, not from the network, and the interface also asks for a session key. A "private" AI that anyone on the office Wi-Fi can query is not that private. After any configuration change, a script locks the model server down again.
+- **The model fits on the card.** Qwen3 14B takes about 11 GB including its working memory, loads in 9 seconds and writes at about 45 tokens per second (a token is about a syllable or a short word).
+- **Video too.** The same card runs ComfyUI with LTX 2.3, a 22B video model, for short clips without uploading anything to an outside service: a product animation or a background for an ad, for example.
 
-For comparison, models that fit entirely on the card ran at 43 to 80 tokens per second in our measurements on 1 November 2026, while a 32B model that did not fit dropped to 7.5.
+![DSH running locally with Qwen3 14B writing a closure notice for a repair shop: 27 seconds, 37 tokens per second](/images/blog/dsh-qwen3-local.webp)
+
+## What we measured
+
+We asked our notes 23 questions: 20 with an exact answer we knew was there (a commission rate, a limit, a time window, a configuration variable) and 3 traps whose answer is in no note at all. On the traps, what matters is that the model says "I don't know" instead of inventing something.
+
+| Search | Correct | Invented | Traps rejected | Average time |
+|---|---|---|---|---|
+| What we had (meaning only) | 12 of 20 | 0 | 3 of 3 | 5.8 s |
+| Meaning and exact words combined | 18 of 20 | 0 | 3 of 3 | 9.1 s |
+
+The first round showed where the problem was. On the 8 questions it missed, the model invented nothing: seven times it said the answer was not in the notes, and once it gave the figure with a hedge. In those seven it was right, because the search step had not handed it the chunk with the answer: it was in the index, but below the top six, between positions 7 and 33. The fix was not a different model but a different search. We switched to another search model (bge-m3, which handles Spanish and Russian better) and combined it with exact-word search, which catches what meaning-based search skips: a variable name, a figure, a code. That took it from 12 to 18 correct answers with none invented, even though the notes had grown from about 1,640 to about 7,700 chunks in the meantime, which makes searching harder. On the two it still misses, it answers that the notes do not say.
 
 ## What it taught us
 
 **1. A local model is not as good as the big paid ones.** The open models that fit on a 16 GB card are behind the best commercial models, and anyone who says otherwise is selling you something. We saw it when we trained a smaller model to write business listings: it was fast, but it invented facts, so we kept a bigger one. What you gain from private AI is not quality. It is that the data stays put, the cost is fixed, and nothing stops working because a provider changed its pricing or its terms.
 
-**2. Installing the model is the easy part.** Getting a model running takes an afternoon. The actual project is everything around it: indexing your documents so it answers about *your* business and not about the world in general, an interface the team will actually open, deciding who can see what, and not leaving it exposed to the network.
+**2. Installing the model is the easy part.** Getting a model running takes an afternoon. The actual project is everything around it: indexing your documents so it answers about *your* business and not about the world in general, checking with control questions that it finds what it should, an interface the team will actually open, deciding who can see what, and not leaving it exposed to the network. Our biggest improvement came from the search step, not from the model.
 
-**3. One card, one loaded model.** If two tools use different models on the same card, every switch means unloading one and loading the other, which is seconds of waiting. If several people will use it at once, plan for that before you buy.
+**3. Fitting in memory is not enough.** We also tried gpt-oss, a 20B model that should have fitted on the card: 12.5 of the 16 GB. It did not start on either of two attempts. Before buying hardware for a particular model, test that model on that card.
 
 ## Where it pays off and where it does not
 
@@ -49,8 +61,18 @@ For comparison, models that fit entirely on the card ran at 43 to 80 tokens per 
 
 ## What it costs
 
+For comparison, the business plans of the two most used assistants, at the prices they listed on 30 November 2026:
+
+| Option | Price | 5 people, one year |
+|---|---|---|
+| ChatGPT Business | €21 per user per month billed yearly (€26 monthly), minimum 2 users | €1,260 |
+| Claude Team | €18 per user per month billed yearly (€21.04 monthly), 2 to 150 people | €1,080 |
+| AI on your own machine | The graphics card once, plus setup and maintenance | Depends on the machine you already have |
+
 - **Hardware.** Graphics memory decides everything, because the model has to fit in it. Our 16 GB card cost 650 to 680 € about two years ago. 16 GB runs 8B to 14B models well, which is enough for classification, summarising, extraction and internal search. Mid-sized models, where quality gets closer to a commercial assistant, need 24 GB or more. Buy the memory, not the benchmark score.
 - **Setup.** That is the [private AI service](/en/services/#ia); the current price is on the services page. If you do not know what to buy yet, a [hardware audit](/en/services/#sys) tells you which card and which model fit before you spend anything.
+
+A paid plan answers better and there is nothing to maintain. Owning the machine makes sense when the data cannot leave or when volume makes the plan cost more, not because of the price of the card.
 
 ## What does not change
 

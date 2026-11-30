@@ -24,21 +24,34 @@ La mayoría de las empresas necesita la segunda. Este artículo va de cuándo ha
 
 ## Lo que tenemos montado nosotros
 
-En el mismo equipo del artículo sobre [qué hardware necesitas para IA](/es/blog/hardware-para-ia-local/), con una tarjeta AMD de 16 GB, tenemos IA local funcionando desde agosto de 2026:
+En el mismo equipo del artículo sobre [qué hardware necesitas para IA](/es/blog/hardware-para-ia-local/), con una tarjeta AMD Radeon RX 7900 GRE de 16 GB, montamos IA local en agosto de 2026. El 30 de noviembre lo reinstalamos y lo medimos entero:
 
-- **Preguntas a nuestras propias notas.** Las notas de trabajo de todos los proyectos, con datos de clientes y de proyectos, están indexadas en el propio equipo: unos 1.640 fragmentos de texto. Un modelo pequeño los convierte en vectores para encontrar los relevantes, y un Qwen3 de 14B responde a partir de ellos. Ni las notas ni las preguntas salen de la máquina. Es el mismo caso que el de una empresa que quiere preguntarle a sus contratos o a su manual interno.
-- **Un chat en el navegador.** Para usarlo sin terminal tenemos Open WebUI, una interfaz parecida a la de ChatGPT, pero conectada al modelo local.
-- **Solo atiende al propio equipo.** El servidor de modelos y el chat están configurados para responder solo a peticiones de la misma máquina, no de la red. Una IA «privada» que puede consultar cualquiera conectado al wifi de la oficina no es tan privada. Tras cualquier cambio de configuración, un script vuelve a cerrarlo y comprueba solo que desde la red no contesta.
-- **Un asistente para cada tarea.** Además del chat general, hay asistentes con su propio papel y sus propios documentos: uno para programar, con un modelo de 30B, y otro para redactar en varios idiomas. Añadir otro es una línea de configuración.
-- **Modelos más grandes que la tarjeta.** Un Qwen3 de 30B, de tipo «mezcla de expertos», no cabe en 16 GB. Va repartido entre la tarjeta y la memoria del sistema, y aun así escribe a entre 17 y 28 tokens por segundo (un token es, más o menos, una sílaba o una palabra corta). Sirve para tareas que no corren prisa.
+- **Preguntas a nuestras propias notas.** Las notas de trabajo de todos los proyectos, con datos de clientes y de proyectos, están indexadas en el propio equipo: 558 notas partidas en unos 7.700 fragmentos. Un buscador encuentra los seis más relevantes y un Qwen3 de 14B responde solo a partir de ellos, citando de qué nota sale cada dato. Ni las notas ni las preguntas salen de la máquina. Es el mismo caso que el de una empresa que quiere preguntarle a sus contratos o a su manual interno.
+- **Una interfaz en el navegador.** Para el día a día usamos DSH, una interfaz de agente que corre en el propio equipo y se abre en el navegador, conectada a los modelos locales. Enseña también el razonamiento del modelo antes de la respuesta, así que se puede ver por qué contesta lo que contesta.
+- **Solo atiende al propio equipo.** El servidor de modelos y la interfaz solo responden a peticiones de la misma máquina, no de la red, y la interfaz pide además una clave de sesión. Una IA «privada» que puede consultar cualquiera conectado al wifi de la oficina no es tan privada. Tras cualquier cambio de configuración, un script vuelve a cerrar el servidor de modelos.
+- **El modelo cabe entero en la tarjeta.** Qwen3 14B ocupa unos 11 GB con su memoria de trabajo, carga en 9 segundos y escribe a unos 45 tokens por segundo (un token es, más o menos, una sílaba o una palabra corta).
+- **También vídeo.** En la misma tarjeta tenemos ComfyUI con LTX 2.3, un modelo de vídeo de 22B, para clips cortos sin subir nada a un servicio externo: una animación de producto o un fondo para un anuncio, por ejemplo.
+
+![DSH en local con Qwen3 14B redactando el aviso de cierre de un taller: 27 segundos, 37 tokens por segundo](/images/blog/dsh-qwen3-local.webp)
+
+## Lo que medimos
+
+Le hicimos 23 preguntas a nuestras notas: 20 con una respuesta exacta que sabíamos dónde estaba (una comisión, un límite, un plazo, una variable de configuración) y 3 trampa, cuya respuesta no está en ninguna nota. Lo que importa en las trampas es que el modelo diga «no lo sé» en vez de inventar.
+
+| Buscador | Correctas | Inventadas | Trampas bien rechazadas | Tiempo medio |
+|---|---|---|---|---|
+| El que teníamos (solo por significado) | 12 de 20 | 0 | 3 de 3 | 5,8 s |
+| Por significado y por palabras a la vez | 18 de 20 | 0 | 3 de 3 | 9,1 s |
+
+La primera ronda nos enseñó dónde estaba el fallo. En las 8 preguntas que no acertó, el modelo no se inventó nada: siete veces dijo que la respuesta no estaba en las notas y la otra dio el dato con dudas. En esas siete tenía razón, porque el buscador no le había pasado el fragmento con la respuesta: estaba en el índice, pero más abajo de los seis primeros, entre los puestos 7 y 33. No había que cambiar de modelo, sino de buscador. Cambiamos a otro modelo de búsqueda (bge-m3, que va mejor con español y ruso) y lo combinamos con una búsqueda por palabras exactas, que encuentra lo que el significado se salta: un nombre de variable, una cifra, un código. Con eso pasó de 12 a 18 aciertos, sin ninguna respuesta inventada, y eso que entretanto las notas habían crecido de unos 1.640 fragmentos a unos 7.700, lo que hace la búsqueda más difícil. Las dos que aún falla las responde con un «no está en las notas».
 
 ## Lo que hemos aprendido
 
 **1. El modelo local no es tan bueno como los grandes de pago.** Los modelos abiertos que caben en una tarjeta de 16 GB van por detrás de los mejores comerciales, y quien diga lo contrario te está vendiendo algo. Lo comprobamos al [entrenar un modelo pequeño](/es/blog/hardware-para-ia-local/) para escribir fichas de negocios: era rápido, pero se inventaba datos, y nos quedamos con uno más grande. Lo que ganas con una IA propia no es calidad. Ganas que los datos se quedan en casa, que el coste es fijo y que nada deja de funcionar porque un proveedor cambie sus precios o sus condiciones.
 
-**2. Instalar el modelo es lo fácil.** Poner a funcionar un modelo es cosa de una tarde. El trabajo de verdad está alrededor: indexar tus documentos para que responda sobre tu empresa y no sobre el mundo en general, darle al equipo una interfaz que vaya a abrir, decidir quién puede ver qué y no dejarlo abierto a la red.
+**2. Instalar el modelo es lo fácil.** Poner a funcionar un modelo es cosa de una tarde. El trabajo de verdad está alrededor: indexar tus documentos para que responda sobre tu empresa y no sobre el mundo en general, comprobar con preguntas de control que encuentra lo que tiene que encontrar, darle al equipo una interfaz que vaya a abrir, decidir quién puede ver qué y no dejarlo abierto a la red. La mejora más grande que conseguimos no vino del modelo, sino del buscador.
 
-**3. Una tarjeta, un modelo cargado.** Si dos herramientas usan modelos distintos en la misma tarjeta, cada cambio obliga a descargar uno y cargar el otro: lo medimos, y pasar del modelo de 14B al de 30B tarda 19 segundos. Si varias personas lo van a usar a la vez, hay que tenerlo en cuenta antes de comprar.
+**3. Que quepa en la memoria no basta.** Probamos también gpt-oss, un modelo de 20B que en teoría cabía en la tarjeta: ocupaba 12,5 de los 16 GB. No llegó a arrancar en ninguno de los dos intentos. Antes de comprar hardware para un modelo concreto, hay que probar ese modelo en esa tarjeta.
 
 ## Cuándo compensa y cuándo no
 
@@ -50,8 +63,18 @@ En el mismo equipo del artículo sobre [qué hardware necesitas para IA](/es/blo
 
 ## Cuánto cuesta
 
+Para comparar, los planes de empresa de los dos asistentes más usados, con los precios que publicaban el 30 de noviembre de 2026:
+
+| Opción | Precio | Para 5 personas, un año |
+|---|---|---|
+| ChatGPT Business | 21 € por usuario y mes con pago anual (26 € al mes sin él), mínimo 2 usuarios | 1.260 € |
+| Claude Team | 18 € por usuario y mes con pago anual (21,04 € al mes sin él), de 2 a 150 personas | 1.080 € |
+| IA en tu equipo | La tarjeta gráfica, una vez, más el montaje y el mantenimiento | Depende del equipo que ya tengas |
+
 - **El hardware.** Lo que manda es la memoria de la tarjeta gráfica. La nuestra, de 16 GB, costó entre 650 y 680 € hace unos dos años. Con 16 GB van bien los modelos de 8B a 14B, que bastan para clasificar, resumir, extraer datos y buscar en documentos. Para modelos medianos, con más calidad, hacen falta 24 GB o más.
 - **El montaje.** Es el servicio de [IA privada en tu servidor](/es/servicios/ia-privada/); el precio actual está en la página de servicios. Si todavía no sabes qué comprar, la [auditoría de hardware](/es/servicios/#sys) te dice qué tarjeta y qué modelo encajan antes de gastar nada.
+
+Un plan de pago responde mejor y no hay que mantener nada. La máquina propia se justifica cuando los datos no pueden salir o cuando el volumen hace que el plan salga más caro, no por el precio de la tarjeta.
 
 ## Lo que no cambia
 
