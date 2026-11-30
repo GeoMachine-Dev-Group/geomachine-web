@@ -78,6 +78,10 @@ export function buildOrganization(site: string, lang: Lang) {
     '@id': orgId(site),
     name: t.company,
     url: site,
+    /** Evita que buscadores y asistentes confundan el estudio con la marca
+        finlandesa de maquinaria de perforación que usa el mismo nombre. */
+    disambiguatingDescription:
+      'Independent web, app and private AI studio founded by Romeo Mikava in El Escorial, Madrid, Spain; not related to Geomachine Oy, the Finnish drilling-rig manufacturer.',
     /** Google pide un logo de al menos 112×112; favicon.png es de 32×32. */
     logo: `${site}/icon-512.png`,
     description: t.metaDescription,

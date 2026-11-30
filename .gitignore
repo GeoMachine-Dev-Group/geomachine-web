@@ -33,3 +33,5 @@ deploy_info.json
 
 # Binarios de la app de escritorio: se sirven desde GitHub Releases, no desde el repo
 public/downloads/
+.superpowers/
+.hallmark/
