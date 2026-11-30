@@ -28,7 +28,8 @@ En el mismo equipo del artículo sobre [qué hardware necesitas para IA](/es/blo
 
 - **Preguntas a nuestras propias notas.** Las notas de trabajo de todos los proyectos, con datos de clientes y de proyectos, están indexadas en el propio equipo: unos 1.640 fragmentos de texto. Un modelo pequeño los convierte en vectores para encontrar los relevantes, y un Qwen3 de 14B responde a partir de ellos. Ni las notas ni las preguntas salen de la máquina. Es el mismo caso que el de una empresa que quiere preguntarle a sus contratos o a su manual interno.
 - **Un chat en el navegador.** Para usarlo sin terminal tenemos Open WebUI, una interfaz parecida a la de ChatGPT, pero conectada al modelo local.
-- **Solo atiende al propio equipo.** El servidor de modelos y el chat están configurados para responder solo a peticiones de la misma máquina, no de la red. Una IA «privada» que puede consultar cualquiera conectado al wifi de la oficina no es tan privada.
+- **Solo atiende al propio equipo.** El servidor de modelos y el chat están configurados para responder solo a peticiones de la misma máquina, no de la red. Una IA «privada» que puede consultar cualquiera conectado al wifi de la oficina no es tan privada. Tras cualquier cambio de configuración, un script vuelve a cerrarlo y comprueba solo que desde la red no contesta.
+- **Un asistente para cada tarea.** Además del chat general, hay asistentes con su propio papel y sus propios documentos: uno para programar, con un modelo de 30B, y otro para redactar en varios idiomas. Añadir otro es una línea de configuración.
 - **Modelos más grandes que la tarjeta.** Un Qwen3 de 30B, de tipo «mezcla de expertos», no cabe en 16 GB. Va repartido entre la tarjeta y la memoria del sistema, y aun así escribe a entre 17 y 28 tokens por segundo (un token es, más o menos, una sílaba o una palabra corta). Sirve para tareas que no corren prisa.
 
 ## Lo que hemos aprendido
@@ -37,7 +38,7 @@ En el mismo equipo del artículo sobre [qué hardware necesitas para IA](/es/blo
 
 **2. Instalar el modelo es lo fácil.** Poner a funcionar un modelo es cosa de una tarde. El trabajo de verdad está alrededor: indexar tus documentos para que responda sobre tu empresa y no sobre el mundo en general, darle al equipo una interfaz que vaya a abrir, decidir quién puede ver qué y no dejarlo abierto a la red.
 
-**3. Una tarjeta, un modelo cargado.** Si dos herramientas usan modelos distintos en la misma tarjeta, cada cambio obliga a descargar uno y cargar el otro, y eso son segundos de espera. Si varias personas lo van a usar a la vez, hay que tenerlo en cuenta antes de comprar.
+**3. Una tarjeta, un modelo cargado.** Si dos herramientas usan modelos distintos en la misma tarjeta, cada cambio obliga a descargar uno y cargar el otro: lo medimos, y pasar del modelo de 14B al de 30B tarda 19 segundos. Si varias personas lo van a usar a la vez, hay que tenerlo en cuenta antes de comprar.
 
 ## Cuándo compensa y cuándo no
 

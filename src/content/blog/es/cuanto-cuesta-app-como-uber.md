@@ -29,6 +29,16 @@ Empiezo por lo incómodo, porque es lo que más te sirve: a 1 de noviembre la ap
 - **El panel de administración**: el mapa con los coches en vivo, los pedidos sin atender y los avisos.
 - **Las copias de seguridad**, cifradas, cada noche.
 
+## Sin pagar por mapas, rutas ni direcciones
+
+Una app de taxi suele depender de tres servicios que se pagan por uso: el mapa, el cálculo de rutas y la búsqueda de direcciones. Con pocos viajes la factura es pequeña, pero crece con cada pedido, y el proveedor puede cambiar sus precios cuando quiera. En la mía no pago ninguno de los tres:
+
+- **Las rutas y el precio, con un motor propio.** El tiempo y el precio de cada viaje salen de Valhalla, un motor de rutas de código abierto que corre en mi servidor con los mapas de OpenStreetMap de la zona. Está en producción desde el 17 de octubre. Si un día no responde, la app calcula en línea recta para no dejar a nadie sin coche, y me llega un aviso a Telegram.
+- **El mapa también es mío.** La web del pasajero y, desde la versión 1.5.0, la app del conductor usan un mapa propio, «Море», hecho con datos de OpenStreetMap y servido desde el mismo dominio de la app. El conductor dejó de necesitar el token y la cuenta de Mapbox.
+- **Las direcciones, en mi base de datos.** El buscador de calles y números consulta una tabla propia cargada desde OpenStreetMap, sin Yandex ni Mapbox. OpenStreetMap tiene pocos datos de Abjasia (en Сухум había unas 900 casas con número en noviembre), así que los pasajeros pueden proponer direcciones nuevas: a ellos les salen enseguida y a los demás cuando las apruebo en el panel.
+
+Lo que sigue siendo de otros: para conducir giro a giro, la app del conductor abre Google Maps, Waze o Yandex Navigator, que son gratis. Y la app nativa del pasajero, que todavía no está en marcha, tiene preparado Mapbox.
+
 ## Cuánto tardó: tres semanas para lo técnico, nueve más para lo demás
 
 El código actual empieza el 9 de agosto. Antes hubo un primer intento que se perdió entero en un cambio de sistema operativo: el código estaba en un repositorio al que no pude volver a entrar y no había otra copia. Empecé de cero, pero con el diseño ya pensado, y por eso el principio fue rápido. El 30 de agosto ya estaban el servidor, la asignación, el ciclo completo del viaje, la comisión con su bloqueo, las notificaciones y el panel de administración. **Tres semanas.** Por eso en mi catálogo el MVP de transporte pone de 3 a 5 semanas: es lo que tardé en tenerlo yo.
