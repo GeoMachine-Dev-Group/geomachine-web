@@ -437,6 +437,32 @@ export const lines: Line[] = [
         launch: { eur: [200, 350], rub: [12000, 21000], gel: [600, 1050] },
         standard: { eur: [400, 700], rub: [24000, 42000], gel: [1200, 2100] },
       },
+      // IA-06 (2026-11-30): precio situado con tarifas europeas de ajuste fino de
+      // noviembre de 2026 (freelance de Europa del Este 50–100 €/h, prueba de concepto
+      // de agencia 1.000–5.000 $) para unas 20–40 horas. Sale de nuestro propio intento
+      // (14B con 272 ejemplos, contado en hardware-para-ia-local), que no superó al
+      // modelo grande: por eso el compromiso de no ponerlo a trabajar si no mejora.
+      // ka sin revisar.
+      {
+        code: 'IA-06',
+        name: { es: 'Entrenar un modelo para tu tarea', ru: 'Дообучение модели под вашу задачу', en: 'Fine-tuning a model for your task', ka: 'მოდელის დამატებითი სწავლება თქვენს ამოცანაზე' },
+        spec: {
+          es: 'Ejemplos preparados, dos o tres rondas de entrenamiento y comparación con preguntas de control',
+          ru: 'Подготовка примеров, два-три раунда обучения и сравнение на контрольных вопросах',
+          en: 'Prepared examples, two or three training rounds and a comparison against control questions',
+          ka: 'მომზადებული მაგალითები, სწავლების ორი-სამი რაუნდი და შედარება საკონტროლო კითხვებით',
+        },
+        time: { es: '2–3 semanas', ru: '2–3 недели', en: '2–3 weeks', ka: '2–3 კვირა' },
+        unit: 'once',
+        human: {
+          es: 'Consigues un modelo que escribe con tu estilo y tu formato en una tarea que se repite. Lo medimos antes y después: si no mejora al modelo sin entrenar, te lo decimos y no lo ponemos a trabajar.',
+          ru: 'Вы получаете модель, которая пишет в вашем стиле и формате в повторяющейся задаче. Мы замеряем до и после: если она не лучше модели без обучения, мы это говорим и не пускаем её в работу.',
+          en: "You get a model that writes in your style and format on a task that repeats. We measure before and after: if it does not beat the untrained model, we tell you and do not put it to work.",
+          ka: 'იღებთ მოდელს, რომელიც განმეორებად ამოცანაში თქვენი სტილითა და ფორმატით წერს. ვზომავთ სწავლებამდე და მის შემდეგ: თუ ის სწავლების გარეშე მოდელზე უკეთესი არ არის, გეუბნებით და სამუშაოდ არ ვუშვებთ.',
+        },
+        launch: { eur: [1200, 2500], rub: [72000, 150000], gel: [3600, 7500] },
+        standard: { eur: [2500, 6000], rub: [150000, 360000], gel: [7500, 18000] },
+      },
     ],
   },
   {

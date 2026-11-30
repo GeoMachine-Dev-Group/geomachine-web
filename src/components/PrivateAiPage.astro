@@ -30,7 +30,7 @@ const content: Record<IntentLang, IntentContent> = {
     parts: [
       { title: 'Preguntas a tus documentos', text: 'Unas 7.700 piezas de 558 notas, indexadas en el propio equipo. Un buscador encuentra las relevantes y un Qwen3 de 14B responde a partir de ellas. Con 20 preguntas de control acertó 18 y no se inventó ninguna.' },
       { title: 'Una interfaz en el navegador', text: 'DSH, una interfaz de agente que corre en el propio equipo, conectada a los modelos locales. Se usa sin abrir una terminal y enseña cómo razona el modelo antes de responder.' },
-      { title: 'Cerrado a la red', text: 'El servidor de modelos y la interfaz solo responden a peticiones del propio equipo. Una IA «privada» que puede consultar cualquiera conectado al wifi no es tan privada.' },
+      { title: 'Acceso solo para quien tú digas', text: 'En mi caso solo responde al propio equipo. Para tu empresa, cada persona entra con su usuario y contraseña, solo desde equipos autorizados, con conexión cifrada y VPN para quien trabaje fuera. También decides qué documentos ve cada uno.' },
       { title: 'En una tarjeta de 16 GB', text: 'Una AMD de 16 GB, que costó entre 650 y 680 €. Qwen3 14B cabe entero, carga en 9 segundos y escribe a unos 45 tokens por segundo.' },
     ],
     priceTitle: 'Precio',
@@ -81,7 +81,7 @@ const content: Record<IntentLang, IntentContent> = {
     parts: [
       { title: 'Вопросы по документам', text: 'Около 7 700 фрагментов из 558 заметок проиндексированы на самом компьютере. Поиск находит нужные, а Qwen3 на 14B отвечает по ним. Из 20 контрольных вопросов он ответил верно на 18 и ничего не выдумал.' },
       { title: 'Интерфейс в браузере', text: 'DSH — интерфейс агента, который работает на самом компьютере и подключён к локальным моделям. Пользоваться можно без терминала, и он показывает, как модель рассуждает перед ответом.' },
-      { title: 'Закрыт от сети', text: 'Сервер моделей и интерфейс отвечают только на запросы с самого компьютера. «Приватный» ИИ, к которому может обратиться любой в офисном Wi-Fi, не такой уж приватный.' },
+      { title: 'Доступ только для тех, кого вы укажете', text: 'У меня он отвечает только самому компьютеру. В вашей компании каждый входит со своим логином и паролем, только с разрешённых компьютеров, по шифрованному соединению и через VPN для тех, кто работает вне офиса. Вы также решаете, какие документы видит каждый.' },
       { title: 'На видеокарте 16 ГБ', text: 'AMD на 16 ГБ, стоила 650–680 €. Qwen3 14B помещается целиком, загружается за 9 секунд и пишет около 45 токенов в секунду.' },
     ],
     priceTitle: 'Цена',
@@ -132,7 +132,7 @@ const content: Record<IntentLang, IntentContent> = {
     parts: [
       { title: 'Questions about your documents', text: 'About 7,700 chunks from 558 notes, indexed on the machine itself. A search step finds the relevant ones and a 14B Qwen3 answers from them. On 20 control questions it got 18 right and invented none.' },
       { title: 'An interface in the browser', text: 'DSH, an agent interface that runs on the machine itself, connected to the local models. It can be used without opening a terminal and shows how the model reasons before it answers.' },
-      { title: 'Closed to the network', text: 'The model server and the interface only answer requests from the machine itself. A “private” AI that anyone on the office Wi-Fi can query is not that private.' },
+      { title: 'Access only for the people you choose', text: 'Mine only answers the machine itself. In your company, each person logs in with their own username and password, only from authorised machines, over an encrypted connection, with a VPN for anyone working outside. You also decide which documents each person sees.' },
       { title: 'On a 16 GB card', text: 'An AMD 16 GB card that cost €650–680. Qwen3 14B fits whole, loads in 9 seconds and writes at about 45 tokens per second.' },
     ],
     priceTitle: 'Price',
@@ -173,6 +173,7 @@ const content: Record<IntentLang, IntentContent> = {
   // ka: traducido desde el inglés y revisado por Romeo Mikava el 2026-11-03.
   // Las cuatro tarjetas de `parts` se reescribieron el 2026-11-30 con las cifras medidas
   // (DSH en lugar de Open WebUI, 7.700 fragmentos, 18 de 20); revisadas por Romeo Mikava el 2026-11-30.
+  // La tercera tarjeta (acceso) se reescribió después y Romeo la aprobó también el 2026-11-30.
   ka: {
     title: 'პირადი AI თქვენს სერვერზე: მონაცემები კომპანიაში რჩება',
     description: 'AI თქვენს საკუთარ კომპიუტერზე, რომ თქვენს დოკუმენტებზე კითხვები დასვათ ისე, რომ ისინი არსად გაიგზავნოს. რას ვიყენებ, რა ღირს და როდის არ ღირს.',
@@ -185,7 +186,7 @@ const content: Record<IntentLang, IntentContent> = {
     parts: [
       { title: 'კითხვები თქვენს დოკუმენტებზე', text: '558 ჩანაწერის დაახლოებით 7 700 ფრაგმენტი, ინდექსირებული თავად კომპიუტერზე. ძიება შესაბამისებს პოულობს, 14B Qwen3 კი მათზე დაყრდნობით პასუხობს. 20 საკონტროლო კითხვიდან 18-ს სწორად უპასუხა და არაფერი მოიგონა.' },
       { title: 'ინტერფეისი ბრაუზერში', text: 'DSH, აგენტის ინტერფეისი, რომელიც თავად კომპიუტერზე მუშაობს და ლოკალურ მოდელებთანაა დაკავშირებული. მისი გამოყენება ტერმინალის გახსნის გარეშე შეიძლება და აჩვენებს, როგორ მსჯელობს მოდელი პასუხამდე.' },
-      { title: 'ქსელისთვის დახურული', text: 'მოდელის სერვერი და ინტერფეისი მხოლოდ თავად კომპიუტერიდან მოსულ მოთხოვნებს პასუხობენ. „პირადი“ AI, რომელსაც ოფისის Wi-Fi-დან ნებისმიერს შეუძლია მიმართოს, არც ისე პირადია.' },
+      { title: 'წვდომა მხოლოდ მათთვის, ვისაც თქვენ აირჩევთ', text: 'ჩემთან ის მხოლოდ თავად კომპიუტერს პასუხობს. თქვენს კომპანიაში თითოეული თავისი მომხმარებლის სახელითა და პაროლით შედის, მხოლოდ ნებადართული კომპიუტერებიდან, დაშიფრული კავშირით, ხოლო ოფისის გარეთ მომუშავეებისთვის — VPN-ით. ასევე თქვენ წყვეტთ, რომელ დოკუმენტებს ხედავს თითოეული.' },
       { title: '16 GB-იან ვიდეობარათზე', text: 'AMD-ის 16 GB-იანი ვიდეობარათი, რომელიც 650–680 € დაჯდა. Qwen3 14B მთლიანად ეტევა, 9 წამში იტვირთება და წამში დაახლოებით 45 ტოკენს წერს.' },
     ],
     priceTitle: 'ფასი',
