@@ -1,3 +1,5 @@
+> **HISTÓRICO (2 dic 2026):** pendientes de agosto–octubre. Lo vigente está en `AGENTS.md` §9 y `DECISIONS.md`.
+
 # Pendiente
 
 ## 1. Merge i18n + rediseño — HECHO (2026-08-07)

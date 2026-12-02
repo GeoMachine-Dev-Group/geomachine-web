@@ -1,3 +1,5 @@
+> **OBSOLETO (2 dic 2026):** el despliegue real es Vercel con push a `main`. Ver `docs/DESPLIEGUE.md` y `AGENTS.md` §6.
+
 # Publicar en un VPS
 
 > **Estado (2026-10-17): geomachine.es lo sirve Vercel** (`server: Vercel`), que publica solo al hacer push de `main` a
