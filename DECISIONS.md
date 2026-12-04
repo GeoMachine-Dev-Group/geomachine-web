@@ -14,6 +14,16 @@ Descartado: [la alternativa y por qué perdió]
 Condicionante: [lo que obligó, si lo hubo]
 ```
 
+## 2026-12-04 — Portafolio dentro de geomachine.es, con el estado real de cada proyecto
+Por qué: Romeo quería un portafolio. Se hace como sección de este sitio (`/es/portafolio/`, `/ru/portfolio/`,
+`/en/portfolio/`; ka enlaza la inglesa) con tres grupos (clientes, propios, laboratorio). Cada ficha dice si está
+entregado, publicado, en uso propio, en piloto o en desarrollo: mismo criterio que «nada de etiquetas sin datos».
+Los proyectos viven en `src/data/projects.ts`, que también alimenta «Trabajos» de «Sobre mí» (sin cambiar su texto).
+Descartado: rehacer la web con el plan de ChatGPT (Next.js/NestJS/Cloudflare y un ERP de 76 módulos), por tamaño,
+coste y porque la web actual ya funciona. Ver la revisión en `~/Documentos/WorkSpace/Exprortado del ChatGPT/`.
+Condicionante: solo entra lo que ya consta publicado o en la ficha de cada proyecto. Clientes sin permiso para citarlos
+(Paradise Land Hotel, auditorías) o sin terminar (Sul Shaurma) quedan fuera hasta que Romeo lo confirme.
+
 ## 2026-10-31 — El precio estándar se muestra como precio futuro, sin tachar
 Por qué: nunca se ha cobrado; tacharlo lo presentaba como una rebaja. Fuente: `docs/NOTAS-ESTADO.md` («Tarifa»).
 

@@ -102,6 +102,14 @@ export function aboutLangFor(lang: Lang): AboutLang {
   return lang === 'ka' ? 'en' : lang;
 }
 
+/** Portafolio (PortfolioPage.astro, datos en src/data/projects.ts): mismos
+    idiomas que «Sobre mí»; ka enlaza la inglesa (aboutLangFor). */
+export const portfolioPath: Record<AboutLang, string> = {
+  es: '/es/portafolio/',
+  ru: '/ru/portfolio/',
+  en: '/en/portfolio/',
+};
+
 /** Estrecha el tipo además de responder: dentro del `if` ya se puede indexar
     blogPath con lang sin castearlo. */
 export function hasBlog(lang: Lang): lang is BlogLang {
@@ -196,6 +204,7 @@ export const ui = {
     legalCookies: 'Cookies',
     legalNav: 'Información legal',
     aboutNav: 'Sobre mí',
+    portfolioNav: 'Portafolio',
     formConsentBefore: 'He leído la ',
     formConsentLink: 'política de privacidad',
     formConsentAfter: ' y acepto que mis datos se envíen por Telegram (fuera de la UE) para responder a mi solicitud.',
@@ -315,6 +324,7 @@ export const ui = {
     legalCookies: 'Cookies',
     legalNav: 'Правовая информация',
     aboutNav: 'Обо мне',
+    portfolioNav: 'Портфолио',
     formConsentBefore: 'Я прочитал(а) ',
     formConsentLink: 'политику конфиденциальности',
     formConsentAfter: ' и согласен(на), что мои данные будут переданы через Telegram (за пределами ЕС) для ответа на мой запрос.',
@@ -458,6 +468,7 @@ export const ui = {
     legalCookies: 'Cookies',
     legalNav: 'Legal information',
     aboutNav: 'About me',
+    portfolioNav: 'Portfolio',
     formConsentBefore: 'I have read the ',
     formConsentLink: 'privacy policy',
     formConsentAfter: ' and agree that my data will be sent via Telegram (outside the EU) to reply to my request.',
@@ -565,6 +576,8 @@ export const ui = {
     legalNav: 'სამართლებრივი ინფორმაცია',
     // aboutNav enlaza a la página inglesa (no hay «Sobre mí» en ka).
     aboutNav: 'ჩემ შესახებ',
+    // ka sin revisar. Enlaza el portafolio en inglés, como aboutNav.
+    portfolioNav: 'პორტფოლიო',
     formConsentBefore: 'წავიკითხე ',
     formConsentLink: 'კონფიდენციალურობის პოლიტიკა (ინგლისურად)',
     formConsentAfter: ' და ვეთანხმები, რომ ჩემი მონაცემები გაიგზავნოს Telegram-ით (ევროკავშირის გარეთ) ჩემს მოთხოვნაზე პასუხის გასაცემად.',

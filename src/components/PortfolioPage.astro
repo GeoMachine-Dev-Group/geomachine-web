@@ -1,0 +1,187 @@
+---
+/**
+ * Portafolio: trabajos para clientes y proyectos propios. Existe en es, ru y
+ * en; ka enlaza la inglesa (aboutLangFor en ui.ts), igual que «Sobre mí».
+ *
+ * Los proyectos salen de src/data/projects.ts, la misma fuente que el bloque
+ * «Trabajos» de «Sobre mí». Cada ficha enseña su estado real (entregado,
+ * publicado, en piloto, en desarrollo): nada de etiquetas de éxito sin datos
+ * (DECISIONS.md, 2026-09-15). Sin captura real, la ficha va sin imagen.
+ */
+import Base from '../layouts/Base.astro';
+import { servicesPath, portfolioPath, type AboutLang } from '../i18n/ui';
+import { orgId as buildOrgId } from '../data/organization';
+import { projects, projectHref, relationLabel, statusLabel, tagLabel, type Project } from '../data/projects';
+
+interface Props {
+  lang: AboutLang;
+}
+const { lang } = Astro.props;
+
+const t = {
+  es: {
+    title: 'Portafolio: webs y apps de GeoMachine Developer Group',
+    description:
+      'Trabajos para clientes y proyectos propios de Romeo Mikava: webs, apps e IA, cada uno con su estado real.',
+    eyebrow: 'Portafolio',
+    headline: 'Lo que he hecho, y en qué punto está cada cosa',
+    lead: 'Webs para clientes y proyectos propios. Cada ficha dice si está entregado, publicado, en piloto o todavía en desarrollo.',
+    clientTitle: 'Para clientes',
+    ownTitle: 'Proyectos propios',
+    labTitle: 'Laboratorio',
+    labLead: 'Experimentos y herramientas que uso yo. No están a la venta, pero enseñan lo que sé hacer.',
+    more: 'Ver más',
+    ctaTitle: '¿Tienes algo parecido entre manos?',
+    cta: 'Pedir presupuesto',
+  },
+  ru: {
+    title: 'Портфолио: сайты и приложения GeoMachine Developer Group',
+    description:
+      'Работы для клиентов и собственные проекты Ромео Микавы: сайты, приложения и ИИ, у каждого — его реальный статус.',
+    eyebrow: 'Портфолио',
+    headline: 'Что я сделал и на каком этапе каждый проект',
+    lead: 'Сайты для клиентов и собственные проекты. В каждой карточке указано, сдан ли проект, опубликован, на пилоте или ещё в разработке.',
+    clientTitle: 'Для клиентов',
+    ownTitle: 'Собственные проекты',
+    labTitle: 'Лаборатория',
+    labLead: 'Эксперименты и инструменты, которыми пользуюсь сам. Они не продаются, но показывают, что я умею.',
+    more: 'Подробнее',
+    ctaTitle: 'У вас похожая задача?',
+    cta: 'Запросить смету',
+  },
+  en: {
+    title: 'Portfolio: websites and apps by GeoMachine Developer Group',
+    description:
+      'Client work and own projects by Romeo Mikava: websites, apps and AI, each one with its real status.',
+    eyebrow: 'Portfolio',
+    headline: 'What I have built, and where each project stands',
+    lead: 'Websites for clients and my own projects. Each card says whether it is delivered, live, in pilot or still in development.',
+    clientTitle: 'For clients',
+    ownTitle: 'Own projects',
+    labTitle: 'Lab',
+    labLead: 'Experiments and tools I use myself. They are not for sale, but they show what I can build.',
+    more: 'See more',
+    ctaTitle: 'Working on something similar?',
+    cta: 'Request a quote',
+  },
+}[lang];
+
+const site = 'https://geomachine.es';
+const pageUrl = `${site}${portfolioPath[lang]}`;
+const orgId = buildOrgId(site);
+const hreflangAlternates = [
+  { hreflang: 'x-default', href: `${site}${portfolioPath.es}` },
+  ...(Object.keys(portfolioPath) as AboutLang[]).map((l) => ({ hreflang: l, href: `${site}${portfolioPath[l]}` })),
+];
+
+const groups: { id: string; title: string; lead?: string; items: Project[] }[] = [
+  { id: 'clientes', title: t.clientTitle, items: projects.filter((p) => p.relation === 'client') },
+  { id: 'propios', title: t.ownTitle, items: projects.filter((p) => p.relation === 'own') },
+  { id: 'laboratorio', title: t.labTitle, lead: t.labLead, items: projects.filter((p) => p.relation === 'lab') },
+];
+
+const absolute = (href: string) => (href.startsWith('http') ? href : `${site}${href}`);
+const isExternal = (href: string) => href.startsWith('http');
+---
+
+<Base
+  lang={lang}
+  title={t.title}
+  description={t.description}
+  pageUrl={pageUrl}
+  hreflangAlternates={hreflangAlternates}
+  schema="none"
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: t.title,
+          description: t.description,
+          inLanguage: lang,
+          isPartOf: { '@id': orgId },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: projects.map((p, i) => {
+              const href = projectHref(p, lang);
+              return {
+                '@type': 'ListItem',
+                position: i + 1,
+                item: {
+                  '@type': 'CreativeWork',
+                  name: p.name,
+                  description: p.summary[lang],
+                  ...(href ? { url: absolute(href) } : {}),
+                  creator: { '@id': orgId },
+                },
+              };
+            }),
+          },
+        },
+      ],
+    })} />
+  </Fragment>
+
+  <section class="hero app-hero shell">
+    <p class="hero__eyebrow">{t.eyebrow}</p>
+    <h1 class="hero__title">{t.headline}</h1>
+    <p class="hero__body">{t.lead}</p>
+  </section>
+
+  <section class="shell app-section">
+    {groups.map((g) => (
+      <>
+        <h2 class="app-section__title" id={g.id}>{g.title}</h2>
+        {g.lead && <p class="pf-lead">{g.lead}</p>}
+        <ul class="pf-grid" aria-labelledby={g.id}>
+          {g.items.map((p) => {
+            const href = projectHref(p, lang);
+            return (
+              <li class="pf-card">
+                {p.image && (
+                  <img
+                    class="pf-card__img"
+                    src={p.image.src}
+                    alt={p.image.alt[lang]}
+                    width={p.image.width}
+                    height={p.image.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )}
+                <div class="pf-card__body">
+                  <p class="pf-card__meta">
+                    <span class={`pf-status pf-status--${p.status}`}>{statusLabel[p.status][lang]}</span>
+                    <span>{relationLabel[p.relation][lang]}</span>
+                    <span>{p.tags.map((tag) => tagLabel[tag][lang]).join(' · ')}</span>
+                  </p>
+                  <h3 class="pf-card__title">{p.name}</h3>
+                  <p class="pf-card__text">{p.summary[lang]}</p>
+                  {p.offer && <p class="pf-card__offer">{p.offer[lang]}</p>}
+                  {href && (
+                    <a
+                      class="pf-card__link"
+                      href={href}
+                      {...(isExternal(href) ? { rel: 'noopener', target: '_blank' } : {})}
+                    >
+                      {t.more} <span class="visually-hidden">— {p.name}</span> →
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    ))}
+
+    <div class="case-cta">
+      <h2 class="app-panel__title">{t.ctaTitle}</h2>
+      <a href={`${servicesPath[lang]}#contacto`} class="app-download app-download--primary">{t.cta}</a>
+    </div>
+  </section>
+</Base>
