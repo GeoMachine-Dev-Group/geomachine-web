@@ -47,11 +47,43 @@ hand = [
      'url': 'https://www.parkingdecamiones.com/campa-nules-parking-camiones-castellon/'},
 ]
 
+# Dirección de cada ficha mowiz (streetAddress de su JSON-LD), limpiada a mano. Donde la ficha solo da un código Plus o
+# un dato que no cuadra con sus coordenadas (5, 19, 25, 29, 45, 49, 55), manda la ficha Moeve del mismo sitio o la calle
+# que sale de las coordenadas (Nominatim). Comprobado el 5 dic 2026.
+MOWIZ_ADDRESS = {
+    11: 'Arantzar kalea 21, 01400 Laudio/Llodio (Álava)',
+    13: 'Calle Eratóstenes 15, 28906 Getafe (Madrid)',
+    15: 'Camino del Álamo 2, 28947 Fuenlabrada (Madrid)',
+    19: 'Carretera A-4, km 47,3, 28300 Aranjuez (Madrid)',
+    21: 'Carretera de Santander 34-36, 34003 Palencia',
+    25: 'Paseo de los Cosillos, 45221 Esquivias (Toledo)',
+    27: 'Carretera de Pinto a Parla, km 5, 28320 Pinto (Madrid)',
+    29: 'Calle Mas de Alagón 7, 46394 Riba-roja de Túria (Valencia)',
+    31: 'CV-411, 46900 Torrent (Valencia)',
+    33: 'Carretera Fuente en Corts 231, 46013 Valencia',
+    35: 'Muelle de Ribera Poniente, puerto de Almería, 04002 Almería',
+    41: "Carrer de l'Alcota 13, 46940 Manises (Valencia)",
+    43: 'Calle Migjorn 4, 12539 Les Alqueries (Castellón)',
+    45: 'Calle Bélgica, polígono La Granadina, 03340 San Isidro (Alicante)',
+    47: 'Calle Joaquín Turina 17, polígono Francisco Montenegro, Huelva',
+    49: 'Autovía A-2, 19160 Guadalajara',
+    51: 'A-1, km 187, 09349 Fontioso (Burgos)',
+    53: 'N-620, km 313, 37500 Valdecarpinteros, Ciudad Rodrigo (Salamanca)',
+    55: 'A-2, km 107, 19268 Mirabueno (Guadalajara)',
+    57: 'A-4, km 280, 23210 Los Ríos, Guarromán (Jaén)',
+    59: 'Avenida Diagonal Plaza 11, 50197 Zaragoza',
+    61: 'N-232, calle del Pilar, parcela 5, 26511 El Villar de Arnedo (La Rioja)',
+    63: 'Autovía A-3, km 266,1, 46315 Caudete de las Fuentes (Valencia)',
+    65: 'Carretera de Irún a Vitoria-Gasteiz (A-1), km 392, 31809 Ziordia (Navarra)',
+}
+
 mowiz = []
 for m in json.load(open(mowiz_path)):
     f = set(m['features'])
-    p = {'id': 'WEB:mowiz-' + re.search(r'/(\d+)$', m['url']).group(1), 'kind': 'truck_parking', 'name': m['name'],
+    n = int(re.search(r'/(\d+)$', m['url']).group(1))
+    p = {'id': f'WEB:mowiz-{n}', 'kind': 'truck_parking', 'name': m['name'],
          'lat': round(m['lat'], 6), 'lon': round(m['lon'], 6), 'source': 'web', 'url': m['url']}
+    if n in MOWIZ_ADDRESS: p['address'] = MOWIZ_ADDRESS[n]
     if 'Seguridad 24/7' in f: p['supervised'] = True
     if 'Aseos' in f: p['toilets'] = True
     if 'Duchas' in f: p['shower'] = True

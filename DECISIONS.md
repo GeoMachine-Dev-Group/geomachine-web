@@ -34,7 +34,9 @@ redes mowiz TRUCK y Moeve Truck Village (coordenadas de sus fichas) y, confirmad
 plazas), Logival (Silla), Parcava (Paterna), el municipal de Sagunto (SAG), Mercamadrid (web de Mercamadrid), el
 municipal de Valdemoro (web de turismo del ayuntamiento), el del Centro de Transportes de Coslada (prensa de 2016: sin
 «Vigilado» hasta tener una fuente actual) y Campa Nules. Cuando la fuente no da coordenadas se toman de la ficha de
-Google Maps del negocio, comprobando que cae en la calle que da su web. Lo que está a menos de 500 m de un certificado o
+Google Maps del negocio, comprobando que cae en la calle que da su web. Las 117 direcciones se cotejaron con sus
+coordenadas (Nominatim): las que no cuadraban estaban en el límite entre dos municipios; las de mowiz salen de su
+ficha, y donde esta solo daba un código Plus, de la ficha Moeve del mismo sitio. Lo que está a menos de 500 m de un certificado o
 de otro ya añadido es el mismo sitio y se descarta. Manda la lista UE, luego lo añadido a mano y luego OSM; OSM no se
 fusiona consigo mismo (las áreas de cada lado de la autovía son sitios distintos). En las zonas van primero los
 parkings y luego las áreas; Madrid pasa a 45 km. El texto de cada zona solo lleva geografía: cuántos parkings y
