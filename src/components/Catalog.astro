@@ -17,6 +17,7 @@ import { intents, intentUi } from '../data/intents';
 import { isPublished } from '../lib/blog';
 import ServiceCard from './ServiceCard.astro';
 import { legalPath, legalLangFor, LEGAL_VERSION } from '../data/legal';
+import { CONTACT_EMAIL } from '../data/organization';
 
 interface Props {
   lang: Lang;
@@ -519,6 +520,7 @@ const featuredMap: Record<string, Record<Lang, string>> = {
       <div class="actions">
         <button type="submit" class="btn btn--solid">{t.ctaButton}</button>
         <a class="btn btn--ghost" href="https://t.me/geomachine" target="_blank" rel="noopener">{t.ctaSecondary}</a>
+        <a class="btn btn--ghost email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         <p class="actions__note">{t.ctaResponseTime}</p>
       </div>
       <p class="contact-form__status" role="status" aria-live="polite" hidden></p>
@@ -592,6 +594,7 @@ const featuredMap: Record<string, Record<Lang, string>> = {
       <div class="actions">
         <button type="submit" class="btn btn--solid">{t.ctaButton}</button>
         <a class="btn btn--ghost" href="https://t.me/geomachine" target="_blank" rel="noopener">{t.ctaSecondary}</a>
+        <a class="btn btn--ghost email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         <p class="actions__note">{t.ctaResponseTime}</p>
       </div>
       <p class="contact-form__status" role="status" aria-live="polite" hidden></p>

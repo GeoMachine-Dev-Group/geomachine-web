@@ -12,6 +12,9 @@
 import { lines, bundles, DEFAULT_TIER, DEFAULT_CURRENCY } from './catalog';
 import { ui, servicesPath, languages, aboutPath, aboutLangFor, type Lang } from '../i18n/ui';
 
+/** Email de contacto: el mismo en el JSON-LD y en la página visible. */
+export const CONTACT_EMAIL = 'hola@geomachine.es';
+
 export function orgId(site: string): string {
   return `${site}/#organization`;
 }
@@ -101,7 +104,7 @@ export function buildOrganization(site: string, lang: Lang) {
       alternateName: code,
       name,
     })),
-    email: 'hola@geomachine.es',
+    email: CONTACT_EMAIL,
     telephone: '+34620811739',
     /** La persona detrás de la marca. Es lo que separa a esta empresa de las
         otras dos que se llaman GeoMachine (la finlandesa de perforación y la
