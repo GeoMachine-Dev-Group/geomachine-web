@@ -15,14 +15,16 @@ Stack: Astro 5 estático (`output: 'static'`), adaptador `@astrojs/vercel` v8, N
 ## 2. Estado y copia canónica
 
 - **Esta carpeta es la canónica**, rama `main`. Remotos: `github` = `GeoMachine-Dev-Group/geomachine-web`
-  (**público a propósito**, ver `DECISIONS.md`) y `backup` = repo *bare* en este equipo. El 2 dic 2026 `main` =
-  `github/main` = `b195a03` (30 nov).
+  (**público a propósito**, ver `DECISIONS.md`) y `backup` = repo *bare* en este equipo. El 4 dic 2026 `main` =
+  `github/main` = `backup/main` (`git status -sb` lo confirma).
 - En producción: **geomachine.es** en Vercel, desplegado solo al hacer push a `main`.
-- Copias de trabajo: `../geomachine-astro-wt-dominio` (`feat/post-dominio-hosting`), `../geomachine-astro-wt-optimus`
-  (`feat/optimus-marca`) y ~20 ramas de agentes en `.claude/worktrees/`. Otras copias antiguas, archivadas: no existen
-  divergencias.
-- `HANDOFF-SESION-COMPLETA.md` (sin seguimiento en git) es el traspaso de una sesión del 30 nov; su rama
-  `antigravity/ai-visibility` ya está en `main`. Desfasado.
+- **Punto actual (2026-12-04):** sitio en producción y sin fase abierta; lo último de contenido es del 30 nov (blog de
+  hardware para IA, georgiano revisado) y el 2 dic se hizo esta ficha. Pendientes en §9. (Actualizar al cerrar cada fase.)
+- Copias de trabajo: `git worktree list` (22 además de esta): `../geomachine-astro-wt-dominio`, `-wt-optimus`,
+  `-wt-portafolio` y las de agentes en `.claude/worktrees/`. No son canónicas; hay ramas sin fusionar
+  (p. ej. `feat/cloudflare`): no las borres sin preguntar. Copias antiguas archivadas: no existen divergencias.
+- Sin seguimiento en git (no los metas en un commit ajeno): `.claude/` (worktrees y `launch.json`; no está en
+  `.gitignore`) y `HANDOFF-SESION-COMPLETA.md`, traspaso desfasado del 30 nov.
 
 ## 3. Mapa
 
@@ -34,7 +36,8 @@ Stack: Astro 5 estático (`output: 'static'`), adaptador `@astrojs/vercel` v8, N
 | `src/i18n/ui.ts` | Textos de interfaz y `servicesPath` por idioma |
 | `src/styles/global.css` | Escalas del sistema visual (`--space-*`, `--radius-*`, `--fs-*`) |
 | `astro.config.mjs` | `SERVICES` (rutas por idioma) y sitemap con hreflang |
-| `tests/` | Test de señales para IA (`llms.txt`, JSON-LD) sobre `dist/` |
+| `tests/` | Test de señales para IA (`llms.txt`, JSON-LD) sobre `dist/client/` |
+| `src/pages/optimus*` | Página de producto Optimus/NavCam (`feat/optimus-marca` es rama aparte) |
 | `docs/` | `NOTAS-ESTADO.md` (antiguo §0: trampas, pendientes, sistema visual), `DESPLIEGUE.md` |
 
 ## 4. Arrancar
@@ -52,7 +55,8 @@ npm run dev        # astro dev, http://localhost:4321
 npm run build && node --test tests/*.test.mjs
 ```
 
-Build sin errores y test en verde (el 2 dic 2026: build en ~4 s, 1 de 1). El test lee `dist/`: sin build, falla.
+Build sin errores y test en verde (el 4 dic 2026: build en ~6 s, test 1 de 1). El test lee `dist/client/`: sin build,
+falla. No hay script `test` ni `check` en `package.json` (solo `dev`, `build`, `preview`).
 Además, repasa a ojo las rutas tocadas en `npm run preview`; para `/api/contact`, comprueba en dev que responde
 `200`/`400`/`405` según el caso. Las vistas previas de Vercel piden SSO: verifica sobre `dist/` local y dilo.
 
