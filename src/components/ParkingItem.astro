@@ -1,0 +1,126 @@
+---
+/**
+ * Un sitio de la lista de parkings (página principal y páginas de zona). Lleva los
+ * estilos pk- de toda la sección: el script de «cerca de mí» crea las mismas tarjetas.
+ */
+import { APPROX_NOTE, KIND_LABEL, LINK_LABEL, directionsUrl, tags, type Parking } from '../lib/parkings';
+
+interface Props {
+  p: Parking;
+  /** Distancia al centro de la zona y nombre de ese centro. */
+  km?: number;
+  from?: string;
+}
+const { p, km, from } = Astro.props;
+const kmText =
+  km === undefined ? null : km < 1 ? `en ${from}` : `a ${km.toLocaleString('es-ES', { maximumFractionDigits: 0 })} km de ${from}`;
+---
+
+<li class="pk-item">
+  <h3 class="pk-item__name">{p.name ?? KIND_LABEL[p.kind]}</h3>
+  <p class="pk-item__meta">
+    {kmText && <span class="pk-tag pk-tag--km">{kmText}</span>}
+    {tags(p).map((t) => <span class={t.secure ? 'pk-tag pk-tag--secure' : 'pk-tag'}>{t.text}</span>)}
+  </p>
+  {p.address && <p class="pk-item__text">{p.address}</p>}
+  {p.approx && <p class="pk-item__text case-note">{APPROX_NOTE}</p>}
+  <p class="pk-item__links">
+    <a href={directionsUrl(p)} target="_blank" rel="noopener">Cómo llegar ↗</a>
+    {p.url && <a href={p.url} target="_blank" rel="noopener">{LINK_LABEL[p.source]} ↗</a>}
+  </p>
+</li>
+
+<!-- Global: la lista «cerca de mí» la crea el script y no lleva las marcas de los estilos con ámbito. Todo va con prefijo pk-. -->
+<style is:global>
+  .pk-near {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .pk-near:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .pk-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: 0 0 var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    font-size: var(--fs-md);
+  }
+  .pk-filters__legend {
+    padding: 0 var(--space-2);
+    color: var(--ink-soft);
+    font-size: var(--fs-sm);
+  }
+  .pk-filters label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .pk-filters input {
+    width: 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--accent);
+  }
+  .pk-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+  .pk-item {
+    padding: var(--space-4);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-md);
+    background: var(--panel);
+  }
+  .pk-item__name {
+    margin: 0 0 var(--space-2);
+    font-family: var(--display);
+    font-size: var(--fs-lg);
+  }
+  .pk-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-2);
+  }
+  .pk-item__text {
+    margin: 0 0 var(--space-2);
+    color: var(--ink-soft);
+    font-size: var(--fs-md);
+  }
+  .pk-item__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin: 0;
+  }
+  .pk-item__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .pk-tag {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-pill);
+    font-size: var(--fs-xs);
+  }
+  .pk-tag--km {
+    border-color: var(--accent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pk-tag--secure {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+</style>

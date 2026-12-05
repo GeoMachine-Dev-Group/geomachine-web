@@ -1,0 +1,16 @@
+{
+  "name": "Parking de camiones · GeoMachine",
+  "short_name": "Parking camiones",
+  "description": "Parkings para camiones cerca de ti: vigilados, gratis y áreas de servicio de España.",
+  "lang": "es",
+  "start_url": "/es/parking-camiones/",
+  "scope": "/es/parking-camiones/",
+  "display": "standalone",
+  "background_color": "#10160f",
+  "theme_color": "#10160f",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

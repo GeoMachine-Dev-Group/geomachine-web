@@ -1,0 +1,127 @@
+---
+/**
+ * Parking de camiones por zona (fase 2): los sitios a menos de `km` del centro de cada
+ * zona de src/data/parking-zonas.ts, en HTML para que Google los lea. Las áreas de
+ * descanso solo se cuentan: hay muchas y casi sin datos; salen en «cerca de mí».
+ */
+import Base from '../../../layouts/Base.astro';
+import ParkingItem from '../../../components/ParkingItem.astro';
+import { orgId as buildOrgId } from '../../../data/organization';
+import { zones, type ParkingZone } from '../../../data/parking-zonas';
+import data from '../../../data/parkings.json';
+import { parkingFacility, within, type Parking } from '../../../lib/parkings';
+
+export function getStaticPaths() {
+  return zones.map((zone) => ({ params: { zona: zone.slug }, props: { zone } }));
+}
+
+const { zone } = Astro.props as { zone: ParkingZone };
+const inZone = within(data.parkings as Parking[], zone.center, zone.km);
+const listed = inZone.filter((p) => p.kind !== 'rest_area');
+const restAreas = inZone.length - listed.length;
+const certified = listed.filter((p) => p.kind === 'certified');
+const truckParkings = listed.filter((p) => p.kind === 'truck_parking').length;
+const others = zones.filter((z) => z.slug !== zone.slug);
+// Sale de los datos, no del texto de la zona: así no se desfasa al regenerarlos.
+const dataText = `A menos de ${zone.km} km hay ${truckParkings} parkings de camiones${
+  certified.length
+    ? ` y ${certified.length === 1 ? 'un aparcamiento certificado' : `${certified.length} aparcamientos certificados`} por la UE: ${certified.map((p) => p.name).join(', ')}.`
+    : '. Ninguno está certificado por la UE.'
+}`;
+
+const site = Astro.site?.origin ?? 'https://geomachine.es';
+const hub = '/es/parking-camiones/';
+const pageUrl = `${site}${hub}${zone.slug}/`;
+const title = `Parking de camiones en ${zone.name}`;
+const description = `${listed.length} parkings de camiones y áreas de servicio a menos de ${zone.km} km de ${zone.from}${certified.length ? `, ${certified.length} de ellos certificados como seguros por la UE` : ''}. Con distancias y cómo llegar.`;
+const orgId = buildOrgId(site);
+---
+
+<Base
+  lang="es"
+  title={title}
+  description={description}
+  pageUrl={pageUrl}
+  hreflangAlternates={[{ hreflang: 'es', href: pageUrl }, { hreflang: 'x-default', href: pageUrl }]}
+  schema="none"
+  manifest={`${hub}manifest.webmanifest`}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: title,
+          description,
+          inLanguage: 'es',
+          isPartOf: { '@id': orgId },
+          breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${pageUrl}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Parking de camiones', item: `${site}${hub}` },
+            { '@type': 'ListItem', position: 2, name: zone.name, item: pageUrl },
+          ],
+        },
+        {
+          '@type': 'ItemList',
+          name: title,
+          itemListElement: listed
+            .filter((p) => p.name)
+            .map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: parkingFacility(p) })),
+        },
+      ],
+    })} />
+  </Fragment>
+
+  <nav class="crumbs shell" aria-label="breadcrumb">
+    <ol>
+      <li><a href={hub}>Parking de camiones</a></li>
+      <li aria-current="page">{zone.name}</li>
+    </ol>
+  </nav>
+
+  <section class="hero app-hero shell">
+    <p class="hero__eyebrow">Parking de camiones</p>
+    <h1 class="hero__title">{title}</h1>
+    <p class="hero__body">{zone.intro} {dataText}</p>
+    <div class="app-hero__downloads">
+      <a href={hub} class="app-download app-download--primary">Buscar cerca de mí</a>
+    </div>
+  </section>
+
+  <section class="shell app-section" aria-labelledby="pk-zone-list">
+    <h2 class="app-section__title" id="pk-zone-list">
+      {listed.length} sitios para aparcar a menos de {zone.km} km de {zone.from}
+    </h2>
+    <ul class="pk-list">
+      {listed.map((p) => <ParkingItem p={p} km={p.km} from={zone.from} />)}
+    </ul>
+    <p class="app-panel__text case-note">
+      {restAreas > 0 && `Además hay ${restAreas} áreas de descanso en la zona; salen en «Buscar cerca de mí». `}
+      Distancias en línea recta. Que un sitio sea vigilado solo se sabe con certeza en los certificados y en los que lo
+      indican en el mapa: si no pone nada, no lo sabemos. Antes de parar, compruébalo.
+    </p>
+  </section>
+
+  <section class="shell app-section" aria-labelledby="pk-zones-title">
+    <h2 class="app-section__title" id="pk-zones-title">Otras zonas</h2>
+    <ul class="intents__list">
+      {[...others.map((z) => ({ href: `${hub}${z.slug}/`, name: z.name })), { href: hub, name: 'Toda España: buscar cerca de mí' }].map((l) => (
+        <li class="intents__item"><a class="intents__link" href={l.href}><span class="intents__name">{l.name}</span></a></li>
+      ))}
+    </ul>
+    <p class="app-panel__text case-note">
+      Datos de la <a href="/es/servicios/optimus/">app de navegación para camiones</a> de GeoMachine Developer Group, a partir de
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de
+      OpenStreetMap</a> (licencia ODbL), de la
+      <a href="https://eu-parkings.eu/sstpas/sstpas-list/" target="_blank" rel="noopener">lista oficial de la UE</a> de
+      aparcamientos seguros y de las webs de los propios parkings, enlazadas en cada uno. Actualizado el {data.generated}.
+    </p>
+  </section>
+</Base>

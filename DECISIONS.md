@@ -14,6 +14,33 @@ Descartado: [la alternativa y por qué perdió]
 Condicionante: [lo que obligó, si lo hubo]
 ```
 
+## 2026-12-05 — Parking de camiones como mini app web en `/es/parking-camiones/`
+Por qué: ~31.000 búsquedas al mes de aparcar camiones en España, casi todas KD 0 y en aumento («parking camiones»
+9.900 → 14.800/mes en un año); en Google salen directorios flojos. Lo que buscan es «cerca de mí» y «vigilado»: la
+página lo resuelve sin instalar nada y lleva a la app de navegación. Datos: el extractor de OSM de la app
+(`Navegacion/scripts/osm_pois.py`, mismo criterio) y la lista UE de aparcamientos seguros, revisada a mano: dos
+coordenadas oficiales no cuadraban con su dirección y se corrigieron con ella (marcadas `approx`).
+Descartado: una página por parking o por zona en la fase 1 (sin datos suficientes serían páginas vacías; van en las
+fases 2 y 3) y datos de terceros (DKV, directorios) que no son abiertos.
+Fase 2 (mismo día): una página por zona (`src/data/parking-zonas.ts`) solo donde hay búsquedas y datos: Gipuzkoa,
+Álava, Barcelona, La Jonquera, Valencia y Madrid. Zona = radio desde un centro, sin geocodificar. Fuera por pocos
+datos: Alcázar de San Juan (2.400 búsquedas de un parking concreto que no está en el mapa), Almería, Huesca, Sevilla.
+Condicionante: los datos de OSM se generan en local y se suben (`scripts/parkings-datos.mjs`): Vercel no los tiene.
+La ubicación del usuario solo se usa en su navegador. OSM exige citarlo (ODbL).
+Añadidos a mano (mismo día, `src/data/parkings-manuales.json`, 117 sitios, generado con
+`scripts/parkings-manuales.py`): Madrid y Valencia, las zonas más buscadas, no tenían casi parkings de camiones en OSM.
+Solo entra lo que publica el propio parking, su red o un organismo, con esa página como enlace («Más información»): las
+redes mowiz TRUCK y Moeve Truck Village (coordenadas de sus fichas) y, confirmados uno a uno, Alcázar (Torrejón, 80
+plazas), Logival (Silla), Parcava (Paterna), el municipal de Sagunto (SAG), Mercamadrid (web de Mercamadrid), el
+municipal de Valdemoro (web de turismo del ayuntamiento), el del Centro de Transportes de Coslada (prensa de 2016: sin
+«Vigilado» hasta tener una fuente actual) y Campa Nules. Cuando la fuente no da coordenadas se toman de la ficha de
+Google Maps del negocio, comprobando que cae en la calle que da su web. Lo que está a menos de 500 m de un certificado o
+de otro ya añadido es el mismo sitio y se descarta. Manda la lista UE, luego lo añadido a mano y luego OSM; OSM no se
+fusiona consigo mismo (las áreas de cada lado de la autovía son sitios distintos). En las zonas van primero los
+parkings y luego las áreas; Madrid pasa a 45 km. El texto de cada zona solo lleva geografía: cuántos parkings y
+certificados hay lo escribe la página con los datos, para que no se desfase.
+Descartado: copiar fichas de directorios (truckfly, parkingtruck.es: bases de datos protegidas).
+
 ## 2026-10-31 — El precio estándar se muestra como precio futuro, sin tachar
 Por qué: nunca se ha cobrado; tacharlo lo presentaba como una rebaja. Fuente: `docs/NOTAS-ESTADO.md` («Tarifa»).
 

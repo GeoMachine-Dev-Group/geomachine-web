@@ -1,0 +1,233 @@
+---
+/**
+ * Parking de camiones (fase 1): «cerca de mí» con filtros, sobre los datos de
+ * src/data/parkings.json (OSM + lista UE de aparcamientos seguros; ver
+ * scripts/parkings-datos.mjs). Solo en español: las búsquedas medidas son de España
+ * (registro de investigación de OpenSEO, 05-dic-2026). Se instala como app con su
+ * propio manifest y funciona sin cobertura gracias a sw.js.
+ */
+import Base from '../../../layouts/Base.astro';
+import ParkingItem from '../../../components/ParkingItem.astro';
+import { orgId as buildOrgId } from '../../../data/organization';
+import { zones } from '../../../data/parking-zonas';
+import data from '../../../data/parkings.json';
+import { parkingFacility, type Parking } from '../../../lib/parkings';
+
+const parkings = data.parkings as Parking[];
+const certified = parkings.filter((p) => p.kind === 'certified');
+const count = (k: Parking['kind']) => parkings.filter((p) => p.kind === k).length.toLocaleString('es-ES');
+
+const site = Astro.site?.origin ?? 'https://geomachine.es';
+const hub = '/es/parking-camiones/';
+const pageUrl = `${site}${hub}`;
+const title = 'Parking de camiones cerca de mí: vigilados y gratis';
+const description = `Parkings para camiones cerca de ti en España: ${certified.length} aparcamientos seguros certificados por la UE, ${count('truck_parking')} parkings de camiones y las áreas de servicio y de descanso. Sin instalar nada.`;
+const orgId = buildOrgId(site);
+---
+
+<Base
+  lang="es"
+  title={title}
+  description={description}
+  pageUrl={pageUrl}
+  hreflangAlternates={[{ hreflang: 'es', href: pageUrl }, { hreflang: 'x-default', href: pageUrl }]}
+  schema="none"
+  manifest={`${hub}manifest.webmanifest`}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: title,
+          description,
+          inLanguage: 'es',
+          isPartOf: { '@id': orgId },
+          mainEntity: { '@id': `${pageUrl}#certificados` },
+        },
+        {
+          '@type': 'ItemList',
+          '@id': `${pageUrl}#certificados`,
+          name: 'Aparcamientos seguros para camiones certificados por la UE en España',
+          itemListElement: certified.map((p, i) => ({ '@type': 'ListItem', position: i + 1, item: parkingFacility(p) })),
+        },
+      ],
+    })} />
+  </Fragment>
+
+  <section class="hero app-hero shell">
+    <p class="hero__eyebrow">Parking de camiones</p>
+    <h1 class="hero__title">Parking para camiones cerca de ti</h1>
+    <p class="hero__body">
+      Pulsa el botón y te enseño los parkings, áreas de servicio y aparcamientos vigilados más cercanos, con cómo llegar.
+      Tu ubicación se usa solo en tu móvil: no se envía a ningún sitio.
+    </p>
+    <div class="app-hero__downloads">
+      <button type="button" class="app-download app-download--primary pk-near" id="pk-near">Buscar cerca de mí</button>
+    </div>
+  </section>
+
+  <section class="shell app-section" aria-labelledby="pk-results-title">
+    <h2 class="app-section__title" id="pk-results-title">Los más cercanos</h2>
+    <fieldset class="pk-filters">
+      <legend class="pk-filters__legend">Filtrar</legend>
+      <label><input type="checkbox" id="pk-secure" /> Solo vigilados o certificados</label>
+      <label><input type="checkbox" id="pk-free" /> Solo gratis</label>
+      <label><input type="checkbox" id="pk-rest" /> Incluir áreas de descanso</label>
+    </fieldset>
+    <p class="app-panel__text" id="pk-status" role="status" aria-live="polite">
+      Pulsa «Buscar cerca de mí» para ver la lista ordenada por distancia.
+    </p>
+    <ol class="pk-list" id="pk-list"></ol>
+    <p class="app-panel__text case-note">
+      Distancias en línea recta. Que un sitio sea vigilado solo se sabe con certeza en los {certified.length} certificados
+      y en los pocos que lo indican en OpenStreetMap: si no pone nada, no lo sabemos. Antes de parar, compruébalo.
+    </p>
+  </section>
+
+  <section class="shell app-section" aria-labelledby="pk-cert-title">
+    <h2 class="app-section__title" id="pk-cert-title">Aparcamientos seguros certificados por la UE en España</h2>
+    <p class="app-panel__text">
+      Tienen vallado, vigilancia y servicios auditados según el estándar europeo de aparcamientos seguros (Reglamento
+      Delegado (UE) 2022/1012). El nivel va de bronce a platino.
+    </p>
+    <ul class="pk-list">
+      {certified.map((p) => <ParkingItem p={p} />)}
+    </ul>
+  </section>
+
+  <section class="shell app-section" aria-labelledby="pk-zones-title">
+    <h2 class="app-section__title" id="pk-zones-title">Parking de camiones por zonas</h2>
+    <ul class="intents__list">
+      {zones.map((z) => (
+        <li class="intents__item"><a class="intents__link" href={`${hub}${z.slug}/`}><span class="intents__name">{z.name}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="shell app-section">
+    <div class="app-panel">
+      <div>
+        <h2 class="app-panel__title">¿Quieres llegar sin puentes bajos?</h2>
+        <p class="app-panel__text">
+          Estamos haciendo una app de navegación para camiones que calcula la ruta según el alto, el peso y los ejes de tu
+          camión, y te avisa de cortes y restricciones.
+        </p>
+        <p class="app-panel__text"><a href="/es/servicios/optimus/">Ver la app de navegación para camiones →</a></p>
+      </div>
+      <div>
+        <h2 class="app-panel__title">De dónde salen los datos</h2>
+        <p class="app-panel__text">
+          Datos de la <a href="/es/servicios/optimus/">app de navegación para camiones</a> de GeoMachine Developer Group:
+          {count('truck_parking')} parkings de camiones, {count('services')} áreas de servicio y {count('rest_area')} áreas
+          de descanso, a partir de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">©
+          colaboradores de OpenStreetMap</a> (licencia ODbL), y los aparcamientos certificados de la
+          <a href="https://eu-parkings.eu/sstpas/sstpas-list/" target="_blank" rel="noopener">lista oficial de la UE</a>,
+          revisados uno a uno. Los parkings que faltan en el mapa se añaden desde su propia web, enlazada en cada uno.
+          Actualizado el {data.generated}.
+        </p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import {
+    APPROX_NOTE,
+    KIND_LABEL,
+    LINK_LABEL,
+    directionsUrl,
+    matches,
+    nearest,
+    tags,
+    type Parking,
+    type Point,
+  } from '../../../lib/parkings';
+
+  const SHOW = 30;
+  const HUB = '/es/parking-camiones/';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const list = $<HTMLOListElement>('pk-list');
+  const status = $<HTMLParagraphElement>('pk-status');
+  const near = $<HTMLButtonElement>('pk-near');
+  const boxes = ['pk-secure', 'pk-free', 'pk-rest'].map((id) => $<HTMLInputElement>(id));
+
+  let all: Parking[] | null = null;
+  let origin: Point | null = null;
+
+  const el = (tag: string, cls: string, text?: string) => {
+    const e = document.createElement(tag);
+    e.className = cls;
+    if (text !== undefined) e.textContent = text; // nunca innerHTML: los nombres vienen de OSM
+    return e;
+  };
+  const link = (href: string, text: string) => {
+    const a = el('a', '', `${text} ↗`) as HTMLAnchorElement;
+    a.href = href;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    return a;
+  };
+
+  function render() {
+    if (!all || !origin) return;
+    const [secure, free, restAreas] = boxes.map((b) => b.checked);
+    const rows = nearest(all.filter((p) => matches(p, { secure, free, restAreas })), origin, SHOW);
+    list.replaceChildren(
+      ...rows.map((p) => {
+        const li = el('li', 'pk-item');
+        li.append(el('h3', 'pk-item__name', p.name ?? KIND_LABEL[p.kind]));
+        const meta = el('p', 'pk-item__meta');
+        meta.append(el('span', 'pk-tag pk-tag--km', `${p.km.toLocaleString('es-ES', { maximumFractionDigits: 1 })} km`));
+        for (const t of tags(p)) meta.append(el('span', t.secure ? 'pk-tag pk-tag--secure' : 'pk-tag', t.text));
+        li.append(meta);
+        if (p.address) li.append(el('p', 'pk-item__text', p.address));
+        if (p.approx) li.append(el('p', 'pk-item__text case-note', APPROX_NOTE));
+        const links = el('p', 'pk-item__links');
+        links.append(link(directionsUrl(p), 'Cómo llegar'));
+        if (p.url) links.append(link(p.url, LINK_LABEL[p.source]));
+        li.append(links);
+        return li;
+      }),
+    );
+    status.textContent = rows.length
+      ? `Los ${rows.length} más cercanos a ti.`
+      : 'No hay ninguno con esos filtros. Quita alguno.';
+  }
+
+  near.addEventListener('click', async () => {
+    if (!('geolocation' in navigator)) {
+      status.textContent = 'Este navegador no puede darnos tu ubicación.';
+      return;
+    }
+    status.textContent = 'Buscando tu ubicación…';
+    near.disabled = true;
+    try {
+      const [pos, parkings] = await Promise.all([
+        new Promise<GeolocationPosition>((ok, ko) =>
+          navigator.geolocation.getCurrentPosition(ok, ko, { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 }),
+        ),
+        all ?? fetch(`${HUB}datos.json`).then((r) => r.json()).then((j) => j.parkings as Parking[]),
+      ]);
+      all = parkings;
+      origin = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+      render();
+      list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      const denied = (err as GeolocationPositionError)?.code === 1;
+      status.textContent = denied
+        ? 'No nos has dado permiso para ver tu ubicación. Actívalo en el navegador y vuelve a pulsar.'
+        : 'No hemos podido obtener tu ubicación o los datos. Vuelve a intentarlo.';
+    } finally {
+      near.disabled = false;
+    }
+  });
+
+  boxes.forEach((b) => b.addEventListener('change', render));
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(`${HUB}sw.js`);
+</script>
+
