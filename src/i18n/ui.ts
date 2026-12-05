@@ -34,6 +34,20 @@ export const kadriLabCasePath: Record<Lang, string> = {
   ka: `${servicesPath.ka}case-kadrilab/`,
 };
 
+/** Productos propios: la app de escritorio y la app de navegación de camiones. */
+export const accountsPath: Record<Lang, string> = {
+  es: `${servicesPath.es}app-cuentas/`,
+  ru: `${servicesPath.ru}app-accounts/`,
+  en: `${servicesPath.en}app-accounts/`,
+  ka: `${servicesPath.ka}app-accounts/`,
+};
+export const optimusPath: Record<Lang, string> = {
+  es: `${servicesPath.es}optimus/`,
+  ru: `${servicesPath.ru}optimus/`,
+  en: `${servicesPath.en}optimus/`,
+  ka: `${servicesPath.ka}optimus/`,
+};
+
 /** Páginas por intención (IntentPage.astro, B5), en los cuatro idiomas. */
 export type IntentLang = 'es' | 'ru' | 'en' | 'ka';
 export type TaxiAppLang = IntentLang;
@@ -196,6 +210,11 @@ export const ui = {
     legalCookies: 'Cookies',
     legalNav: 'Información legal',
     aboutNav: 'Sobre mí',
+    navMain: 'Navegación principal',
+    navMenu: 'Menú',
+    navSolutions: 'Soluciones',
+    navProducts: 'Productos',
+    navCases: 'Casos',
     formConsentBefore: 'He leído la ',
     formConsentLink: 'política de privacidad',
     formConsentAfter: ' y acepto que mis datos se envíen por Telegram (fuera de la UE) para responder a mi solicitud.',
@@ -225,7 +244,6 @@ export const ui = {
     aiNote: 'Cómo escribo: me ayudo de IA para redactar y traducir; la experiencia, los datos y la revisión final son míos.',
     blogUpdated: 'actualizado el',
     blogSeeService: 'Ver en el catálogo',
-    blogNavLabel: 'Navegación principal',
     blogBreadcrumbLabel: 'Migas de pan',
   },
   ru: {
@@ -315,6 +333,11 @@ export const ui = {
     legalCookies: 'Cookies',
     legalNav: 'Правовая информация',
     aboutNav: 'Обо мне',
+    navMain: 'Основная навигация',
+    navMenu: 'Меню',
+    navSolutions: 'Решения',
+    navProducts: 'Продукты',
+    navCases: 'Кейсы',
     formConsentBefore: 'Я прочитал(а) ',
     formConsentLink: 'политику конфиденциальности',
     formConsentAfter: ' и согласен(на), что мои данные будут переданы через Telegram (за пределами ЕС) для ответа на мой запрос.',
@@ -343,7 +366,6 @@ export const ui = {
     aiNote: 'Как я пишу: ИИ помогает мне с текстом и переводом, а опыт, данные и финальная проверка — мои.',
     blogUpdated: 'обновлено',
     blogSeeService: 'Смотреть в каталоге',
-    blogNavLabel: 'Основная навигация',
     blogBreadcrumbLabel: 'Навигационная цепочка',
   },
   en: {
@@ -449,7 +471,6 @@ export const ui = {
     navServices: 'Services',
     navContact: 'Contact',
     blogSeeService: 'See it in the catalogue',
-    blogNavLabel: 'Main navigation',
     blogBreadcrumbLabel: 'Breadcrumb',
     readingTimeSuffix: 'min read',
     footer: 'GeoMachine Developer Group',
@@ -458,6 +479,11 @@ export const ui = {
     legalCookies: 'Cookies',
     legalNav: 'Legal information',
     aboutNav: 'About me',
+    navMain: 'Main navigation',
+    navMenu: 'Menu',
+    navSolutions: 'Solutions',
+    navProducts: 'Products',
+    navCases: 'Case studies',
     formConsentBefore: 'I have read the ',
     formConsentLink: 'privacy policy',
     formConsentAfter: ' and agree that my data will be sent via Telegram (outside the EU) to reply to my request.',
@@ -565,6 +591,14 @@ export const ui = {
     legalNav: 'სამართლებრივი ინფორმაცია',
     // aboutNav enlaza a la página inglesa (no hay «Sobre mí» en ka).
     aboutNav: 'ჩემ შესახებ',
+    // ka sin revisar: textos del menú (5 dic 2026).
+    navMain: 'მთავარი ნავიგაცია',
+    navMenu: 'მენიუ',
+    navServices: 'სერვისები',
+    navSolutions: 'გადაწყვეტები',
+    navProducts: 'პროდუქტები',
+    navCases: 'ქეისები',
+    navContact: 'კონტაქტი',
     formConsentBefore: 'წავიკითხე ',
     formConsentLink: 'კონფიდენციალურობის პოლიტიკა (ინგლისურად)',
     formConsentAfter: ' და ვეთანხმები, რომ ჩემი მონაცემები გაიგზავნოს Telegram-ით (ევროკავშირის გარეთ) ჩემს მოთხოვნაზე პასუხის გასაცემად.',

@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
-import { ui, servicesPath, blogPath, aboutPath, aboutLangFor, languages, hasBlog, type Lang } from '../i18n/ui';
+import {
+  ui, servicesPath, blogPath, aboutPath, aboutLangFor, languages, hasBlog, kadriLabCasePath, accountsPath, optimusPath,
+  type Lang,
+} from '../i18n/ui';
+import { intents } from '../data/intents';
 import { DEFAULT_TIER, LANG_CURRENCY } from '../data/catalog';
 import { buildOrganization, buildWebSite, CONTACT_EMAIL } from '../data/organization';
 import { legalPath, legalLangFor } from '../data/legal';
@@ -65,6 +69,12 @@ const hreflangAlternates: HreflangAlt[] =
     ...Object.entries(servicesPath).map(([code, path]) => ({ hreflang: code, href: site + path })),
     { hreflang: 'x-default', href: site + servicesPath.es },
   ];
+const home = servicesPath[lang];
+/** El cambio de idioma lleva a esta misma página en el otro idioma; si no existe, a su portada. */
+const langHref = (l: Lang) => {
+  const alt = hreflangAlternates.find((a) => a.hreflang === l);
+  return alt ? new URL(alt.href, site).pathname : servicesPath[l];
+};
 /** Fuente del H1 (elemento LCP) que se precarga en cada idioma.
     Al añadir un idioma, apunta aquí a la cara que realmente use su alfabeto:
     el georgiano usa Noto Sans Georgian, no Outfit (que no tiene esos glifos). */
@@ -168,6 +178,8 @@ const preloadFont: Record<Lang, string> = {
       try {
         document.documentElement.dataset.cardstyle = 'tilt';
       } catch (e) {}
+      // Con JS, el menú del móvil empieza plegado (sin JS se ve entero).
+      document.documentElement.classList.add('js');
     </script>
 
     {schema === 'catalog' && <Schema lang={lang} />}
@@ -181,25 +193,37 @@ const preloadFont: Record<Lang, string> = {
           <Logo class="plate__logo" width="28" height="28" />
           <span class="plate__mark">GEO<span>·</span>MACHINE</span>
         </a>
-        <span>{t.plate}</span>
-        <nav class="plate__links">
+        <button type="button" class="plate__toggle" aria-expanded="false" aria-controls="site-nav">{t.navMenu}</button>
+        <nav class="plate__links" id="site-nav" aria-label={t.navMain}>
+          <a href={`${home}#catalogo`}>{t.navServices}</a>
+          <details class="plate__menu" name="plate-menu">
+            <summary>{t.navSolutions}</summary>
+            <ul class="plate__drop">
+              {intents.map((i) => <li><a href={i.paths[lang]}>{i.title[lang]}</a></li>)}
+            </ul>
+          </details>
+          <details class="plate__menu" name="plate-menu">
+            <summary>{t.navProducts}</summary>
+            <ul class="plate__drop">
+              <li><a href={optimusPath[lang]}>Optimus</a></li>
+              <li><a href={accountsPath[lang]}>GeoMachine Accounts</a></li>
+            </ul>
+          </details>
+          <a href={kadriLabCasePath[lang]}>{t.navCases}</a>
+          {hasBlog(lang) && <a href={blogPath[lang]}>{t.blogTitle}</a>}
           <a href={aboutPath[aboutLangFor(lang)]} hreflang={aboutLangFor(lang)}>{t.aboutNav}</a>
-          {
-            hasBlog(lang) && (
-              <a href={blogPath[lang]} class="plate__blog-link">
-                {t.blogTitle}
-              </a>
-            )
-          }
-          {
-            (Object.keys(languages) as Lang[])
-              .filter((l) => l !== lang)
-              .map((l) => (
-                <a href={servicesPath[l]} hreflang={l} lang={l}>
-                  {languages[l]}
-                </a>
-              ))
-          }
+          <a class="plate__cta" href={`${home}#contacto`}>{t.navContact}</a>
+          <span class="plate__langs">
+            {
+              (Object.keys(languages) as Lang[])
+                .filter((l) => l !== lang)
+                .map((l) => (
+                  <a href={langHref(l)} hreflang={l} lang={l}>
+                    {languages[l]}
+                  </a>
+                ))
+            }
+          </span>
         </nav>
       </div>
     </header>
@@ -283,6 +307,39 @@ const preloadFont: Record<Lang, string> = {
       } catch (e) {}
 
       paint();
+
+      /* Menú de cabecera: botón del móvil, desplegables que se cierran solos y
+         alto de las barras fijas para que los anclajes no queden debajo. */
+      const plate = document.querySelector<HTMLElement>('.plate');
+      const navToggle = plate?.querySelector<HTMLButtonElement>('.plate__toggle');
+      const menus = [...document.querySelectorAll<HTMLDetailsElement>('.plate__menu')];
+      const navOpen = () => navToggle?.getAttribute('aria-expanded') === 'true';
+      const setNav = (open: boolean) => navToggle?.setAttribute('aria-expanded', String(open));
+      navToggle?.addEventListener('click', () => setNav(!navOpen()));
+      document.addEventListener('click', (e) => {
+        const t = e.target as Element | null;
+        if (t?.closest('.plate__links a')) setNav(false);
+        if (!t?.closest('.plate__menu')) menus.forEach((m) => (m.open = false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = menus.find((m) => m.open);
+        if (open) {
+          open.open = false;
+          open.querySelector('summary')?.focus();
+        } else if (navOpen()) {
+          setNav(false);
+          navToggle?.focus();
+        }
+      });
+      // Con el menú del móvil abierto la cabecera mide casi la pantalla: esa altura no vale para los anclajes.
+      const bars = new ResizeObserver((entries) => {
+        for (const { target, borderBoxSize } of entries) {
+          if (target === plate && navOpen()) continue;
+          root.style.setProperty(target === plate ? '--plate-h' : '--bar-h', `${borderBoxSize[0].blockSize}px`);
+        }
+      });
+      [plate, document.querySelector('.catalog-bar')].forEach((el) => el && bars.observe(el));
 
       /* Modal de contacto profesional: <dialog> nativo (Catalog.astro). */
       const modal = document.getElementById('contact-modal') as HTMLDialogElement | null;

@@ -14,6 +14,15 @@ Descartado: [la alternativa y por qué perdió]
 Condicionante: [lo que obligó, si lo hubo]
 ```
 
+## 2026-12-05 — Menú fijo con las secciones de la web y pestañas del catálogo fijas dentro del catálogo
+Por qué: la cabecera solo tenía «Sobre mí», «Blog» e idiomas; en una portada de ~7.400 px no había forma de ir a
+servicios, soluciones, productos, casos o contacto. Ahora la cabecera es fija y lleva todo eso (en el móvil, tras un
+botón «Menú»); el cambio de idioma lleva a la misma página en el otro idioma (sus hreflang) y, si no existe, a su
+portada. Las pestañas WEB…PACK vuelven a ser fijas, pero solo mientras se recorre el catálogo (`#catalogo`) y en una
+fila que se desliza: la barra fija que se quitó en `1228c21` seguía al visitante por toda la página.
+Descartado: `popover` para el menú del móvil (en escritorio el menú tiene que verse siempre) y una página aparte de
+productos (dos productos; van en un desplegable).
+
 ## 2026-12-05 — Parking de camiones como mini app web en `/es/parking-camiones/`
 Por qué: ~31.000 búsquedas al mes de aparcar camiones en España, casi todas KD 0 y en aumento («parking camiones»
 9.900 → 14.800/mes en un año); en Google salen directorios flojos. Lo que buscan es «cerca de mí» y «vigilado»: la
