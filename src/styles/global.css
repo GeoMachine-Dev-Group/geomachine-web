@@ -8,6 +8,10 @@
 @import './fonts.css';
 
 :root {
+  /* Alto de la cabecera y de las pestañas fijas del catálogo: el script de Base.astro
+     los mide; estos valores son los de escritorio para antes de que corra (o sin JS). */
+  --plate-h: 3.5rem;
+  --bar-h: 4.25rem;
   --paper: #10160f;
   --panel: #182016;
   --panel-2: #212b1d;
@@ -92,6 +96,7 @@
    (guía customize-scrollbar-color-and-thickness). */
 html {
   -webkit-text-size-adjust: 100%; scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--plate-h) + var(--space-4)); /* bajo la cabecera fija */
   color-scheme: dark;
   scrollbar-color: color-mix(in srgb, var(--accent) 70%, var(--paper)) var(--paper);
 }
@@ -120,14 +125,13 @@ a { color: inherit; }
 
 /* --- Placa de cabecera ---------------------------------------------------- */
 
-.plate { border-bottom: 1px solid var(--rule); background: var(--panel); }
+.plate { position: sticky; top: 0; z-index: 80; border-bottom: 1px solid var(--rule); background: var(--panel); }
 .plate__row {
-  display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: baseline;
+  display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); align-items: center;
   justify-content: space-between; padding-block: var(--space-3);
   font-family: var(--data); font-size: var(--fs-3xs); letter-spacing: .14em;
   text-transform: uppercase; color: var(--ink-soft);
 }
-.plate__brand { display: flex; align-items: baseline; gap: var(--space-3); }
 .plate__logo-link {
   display: inline-flex;
   align-items: center;
@@ -151,14 +155,36 @@ a { color: inherit; }
 }
 .plate__mark:hover { letter-spacing: .3em; }
 .plate__mark span { color: var(--stamp); margin: 0 .1em; }
-.plate__sub { text-transform: none; color: var(--stamp); font-weight: 500; letter-spacing: .06em; font-size: .78em; }
-.plate__pulse {
-  display: inline-block; width: 5px; height: 5px; border-radius: 50%;
-  background: var(--accent); margin-left: var(--space-2); animation: plate-pulse 2s infinite ease-in-out;
+.plate__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.plate__links a, .plate__menu summary { color: var(--ink-soft); text-decoration: none; }
+.plate__links a:hover, .plate__menu summary:hover, .plate__menu[open] summary { color: var(--accent); }
+.plate__menu { position: relative; }
+.plate__menu summary { cursor: pointer; list-style: none; }
+.plate__menu summary::-webkit-details-marker { display: none; }
+.plate__menu summary::after { content: ' ▾'; }
+.plate__drop {
+  position: absolute; top: calc(100% + var(--space-3)); left: calc(-1 * var(--space-3)); min-width: 16rem;
+  margin: 0; padding: var(--space-2); list-style: none; background: var(--panel); border: 1px solid var(--rule);
+  border-radius: var(--radius-sm); font-family: var(--body); font-size: var(--fs-sm); letter-spacing: normal; text-transform: none;
 }
-@keyframes plate-pulse { 0%,100% { box-shadow: 0 0 0 0 var(--accent-soft); opacity: 1; } 50% { box-shadow: 0 0 0 5px transparent; opacity: .6; } }
-.plate__links a { text-decoration: underline 1px var(--rule); text-underline-offset: .3em; color: var(--ink-soft); }
-.plate__links a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.plate__drop a { display: block; padding: var(--space-2) var(--space-3); color: var(--ink); }
+.plate__drop a:hover { background: var(--panel-2); }
+.plate__links .plate__cta { color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: var(--space-1) var(--space-3); }
+.plate__links .plate__cta:hover { background: var(--panel-2); }
+.plate__langs { display: flex; gap: var(--space-3); }
+.plate__toggle { display: none; }
+@media (max-width: 860px) {
+  .js .plate__toggle {
+    display: inline-flex; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--ink);
+    background: none; border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); cursor: pointer;
+  }
+  .plate__links { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; max-height: calc(100svh - var(--plate-h)); overflow-y: auto; }
+  .js .plate__toggle[aria-expanded='false'] + .plate__links { display: none; }
+  html:not(.js) .plate { position: static; } /* sin JS el menú va entero: fijo taparía la pantalla */
+  .plate__links > a, .plate__menu summary, .plate__langs { padding-block: var(--space-3); border-top: 1px solid var(--rule-soft); }
+  .plate__drop { position: static; min-width: 0; padding: 0 0 var(--space-2) var(--space-4); border: 0; background: none; }
+  .plate__links > .plate__cta { align-self: flex-start; margin-block: var(--space-3); padding: var(--space-2) var(--space-4); }
+}
 
 /* --- Hero (base: la comparte AppAccountsPage.astro) ------------------------ */
 
@@ -279,9 +305,20 @@ a { color: inherit; }
 
 /* --- Panel de control (tarifa/moneda/paleta/tarjetas) --------------------- */
 
-/* Barra del catálogo: navegación por líneas + selector de moneda. NO es fija:
-   antes era sticky y seguía al visitante por toda la página. */
-.catalog-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); padding-block: var(--space-6) 0; }
+/* Barra del catálogo: pestañas por línea + selector de moneda. Fija solo mientras se recorre el
+   catálogo (va dentro de #catalogo); la antigua barra fija seguía al visitante por toda la página. */
+.catalog-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-6);
+  position: sticky; top: var(--plate-h); z-index: 70; margin-top: var(--space-3); padding-block: var(--space-3);
+  background: var(--paper); border-bottom: 1px solid var(--rule-soft);
+}
+/* Fija al bajar: una sola fila de pestañas que se desliza en horizontal, para no tapar el catálogo. */
+.catalog-bar .jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.catalog-bar .jump__link, .catalog-bar .control { flex: none; }
+@media (max-width: 720px) {
+  .catalog-bar { flex-wrap: wrap; gap: var(--space-2); }
+  .catalog-bar .jump { flex-basis: 100%; }
+}
 .control { display: flex; align-items: center; gap: var(--space-3); }
 .control__label { font-family: var(--data); font-size: var(--fs-3xs); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
 .switch { display: flex; border: 1px solid var(--rule); background: var(--paper); padding: 4px; gap: 4px; border-radius: var(--radius-sm); }
@@ -313,13 +350,11 @@ a { color: inherit; }
 }
 .jump__link:hover, .jump__link:focus-visible { border-color: var(--accent); background: var(--panel-2); color: var(--ink); }
 .jump__code { font-family: var(--data); font-size: var(--fs-3xs); font-weight: 600; letter-spacing: .14em; color: var(--accent); }
-.line, .bundles { scroll-margin-top: 5.5rem; }  /* alto de la placa fija: no es espaciado de layout */
+.line, .bundles { scroll-margin-top: var(--bar-h); }  /* bajo las pestañas fijas del catálogo */
 .line__head { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: var(--space-6); align-items: start; margin-bottom: var(--space-2); }
 .line__prefix { font-family: var(--data); font-size: var(--fs-2xs); font-weight: 600; letter-spacing: .16em; color: var(--paper); background: var(--accent); padding: .3rem var(--space-2); justify-self: start; height: fit-content; }
 .line__title { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3.2vw, 2.1rem); letter-spacing: -.02em; line-height: 1.1; margin: 0; }
 .line__note { margin: var(--space-2) 0 0; max-width: 54ch; color: var(--ink-soft); font-size: var(--fs-md); }
-.plate__blog-link { color: var(--accent); font-weight: 600; padding: var(--space-1) var(--space-2); border: 1px solid var(--rule-soft); border-radius: var(--radius-xs); text-decoration: none; transition: border-color .15s, background .15s; }
-.plate__blog-link:hover { border-color: var(--accent); background: var(--panel-2); }
 .line__blog-badge { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--data); font-size: var(--fs-xs); font-weight: 600; color: var(--accent); text-decoration: none; border: 1px solid var(--rule); padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); background: var(--panel); justify-self: end; transition: all .2s ease; }
 .line__blog-badge:hover { background: var(--panel-2); border-color: var(--accent); transform: translateX(2px); }
 @media (max-width: 720px) { .line__head { grid-template-columns: 1fr; gap: var(--space-3); } .line__blog-badge { justify-self: start; margin-top: var(--space-2); } }
@@ -711,8 +746,8 @@ html[data-priceanim='blur'] .price-value {
 .close__steps div { flex: 1; border-top: 1px solid var(--rule-soft); padding-top: var(--space-3); }
 @media (max-width: 480px) { .close__steps { flex-direction: column; gap: var(--space-4); margin: var(--space-6) 0; } }
 /* Las condiciones acompanan al formulario en vez de quedarse arriba con un
-   hueco debajo. 5.5rem es el alto de la placa fija de cabecera. */
-.terms { align-self: start; position: sticky; top: calc(5.5rem + var(--space-4)); }
+   hueco debajo, justo bajo la cabecera fija. */
+.terms { align-self: start; position: sticky; top: calc(var(--plate-h) + var(--space-4)); }
 @media (max-width: 860px) { .terms { position: static; } }
 .terms__label { font-family: var(--data); font-size: var(--fs-3xs); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 var(--space-4); }
 .terms__list { margin: 0; padding: 0; list-style: none; counter-reset: term; font-size: var(--fs-sm); color: var(--ink-soft); }
@@ -723,12 +758,6 @@ html[data-priceanim='blur'] .price-value {
 /* --- Navegación y migas de pan del blog -------------------------------------- */
 
 .blog-chrome { padding-top: var(--space-7); }
-.blog-nav { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-bottom: var(--space-3); }
-.blog-nav a {
-  font-family: var(--data); font-size: var(--fs-2xs); letter-spacing: .1em; text-transform: uppercase;
-  color: var(--ink-soft); text-decoration: underline 1px transparent; text-underline-offset: .3em;
-}
-.blog-nav a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .breadcrumbs {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2);
   font-size: var(--fs-xs); color: var(--ink-soft); margin-bottom: var(--space-6);

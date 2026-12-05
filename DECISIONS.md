@@ -14,6 +14,15 @@ Descartado: [la alternativa y por qué perdió]
 Condicionante: [lo que obligó, si lo hubo]
 ```
 
+## 2026-12-05 — Menú fijo con las secciones de la web y pestañas del catálogo fijas dentro del catálogo
+Por qué: la cabecera solo tenía «Sobre mí», «Blog» e idiomas; en una portada de ~7.400 px no había forma de ir a
+servicios, soluciones, productos, casos o contacto. Ahora la cabecera es fija y lleva todo eso (en el móvil, tras un
+botón «Menú»); el cambio de idioma lleva a la misma página en el otro idioma (sus hreflang) y, si no existe, a su
+portada. Las pestañas WEB…PACK vuelven a ser fijas, pero solo mientras se recorre el catálogo (`#catalogo`) y en una
+fila que se desliza: la barra fija que se quitó en `1228c21` seguía al visitante por toda la página.
+Descartado: `popover` para el menú del móvil (en escritorio el menú tiene que verse siempre) y una página aparte de
+productos (dos productos; van en un desplegable).
+
 ## 2026-10-31 — El precio estándar se muestra como precio futuro, sin tachar
 Por qué: nunca se ha cobrado; tacharlo lo presentaba como una rebaja. Fuente: `docs/NOTAS-ESTADO.md` («Tarifa»).
 

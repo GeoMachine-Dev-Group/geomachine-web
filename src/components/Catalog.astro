@@ -12,7 +12,7 @@ import {
   type Currency,
 } from '../data/catalog';
 import { getCollection } from 'astro:content';
-import { ui, blogPath, kadriLabCasePath, hasBlog, type Lang } from '../i18n/ui';
+import { ui, blogPath, kadriLabCasePath, accountsPath, optimusPath, hasBlog, type Lang } from '../i18n/ui';
 import { intents, intentUi } from '../data/intents';
 import { isPublished } from '../lib/blog';
 import ServiceCard from './ServiceCard.astro';
@@ -172,21 +172,6 @@ function initialWas(item: { launch: Item['launch']; standard: Item['standard'] }
 const MARK_WORD = 'GeoMachine';
 const markLetters = [...MARK_WORD].map((ch, i) => ({ ch, delay: `${(0.6 + i * 0.085).toFixed(3)}s` }));
 
-/** Página de GeoMachine Accounts en cada idioma (el slug español es distinto). */
-const optimusHref: Record<Lang, string> = {
-  es: '/es/servicios/optimus/',
-  en: '/en/services/optimus/',
-  ru: '/ru/uslugi/optimus/',
-  ka: '/ka/momsakhurebebi/optimus/',
-};
-
-const accountsHref: Record<Lang, string> = {
-  es: '/es/servicios/app-cuentas/',
-  en: '/en/services/app-accounts/',
-  ru: '/ru/uslugi/app-accounts/',
-  ka: '/ka/momsakhurebebi/app-accounts/',
-};
-
 const heroAnchors = ['WEB', 'APP', 'IA']
   .map((prefix) => lines.find((l) => l.prefix === prefix))
   .filter((l): l is (typeof lines)[number] => Boolean(l))
@@ -280,11 +265,11 @@ const featuredMap: Record<string, Record<Lang, string>> = {
     </li>
     <li>
       <span class="proof__tag">{t.proofDesktopApp}</span>
-      <a href={accountsHref[lang]}>GeoMachine Accounts</a>
+      <a href={accountsPath[lang]}>GeoMachine Accounts</a>
     </li>
     <li>
       <span class="proof__tag">{t.proofTruckApp}</span>
-      <a href={optimusHref[lang]}>Optimus</a>
+      <a href={optimusPath[lang]}>Optimus</a>
     </li>
     <li>
       <span class="proof__tag">{t.statusDev}</span>
@@ -293,28 +278,9 @@ const featuredMap: Record<string, Record<Lang, string>> = {
   </ul>
 </div>
 
-{
-  (
-    <section class="intents shell" aria-labelledby="intents-title">
-      <h2 class="intents__title" id="intents-title">{intentUi[lang].sectionTitle}</h2>
-      <p class="intents__lead">{intentUi[lang].sectionLead}</p>
-      <ul class="intents__list">
-        {intents.map((i) => (
-          <li class="intents__item">
-            <a class="intents__link" href={i.paths[lang]}>
-              <span class="intents__name">{i.title[lang]}</span>
-              <span class="intents__text">{i.text[lang]}</span>
-              <span class="intents__more">{intentUi[lang].more} →</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
+<div id="catalogo">
 <div class="catalog-bar shell">
-  <nav class="jump" aria-label={t.bundlesTitle}>
+  <nav class="jump" aria-label={t.navServices}>
     {
       lines.map((line) => (
         <a class="jump__link" href={`#${line.prefix.toLowerCase()}`}>
@@ -357,7 +323,7 @@ const featuredMap: Record<string, Record<Lang, string>> = {
           </a>
         )}
         {line.prefix === 'APP' && (
-          <a href={accountsHref[lang]} class="line__blog-badge">
+          <a href={accountsPath[lang]} class="line__blog-badge">
             <span>{t.proofDesktopApp}: GeoMachine Accounts ↗</span>
           </a>
         )}
@@ -430,6 +396,23 @@ const featuredMap: Record<string, Record<Lang, string>> = {
       {t.showMore}
     </button>
   )}
+</section>
+</div>
+
+<section class="intents shell" aria-labelledby="intents-title">
+  <h2 class="intents__title" id="intents-title">{intentUi[lang].sectionTitle}</h2>
+  <p class="intents__lead">{intentUi[lang].sectionLead}</p>
+  <ul class="intents__list">
+    {intents.map((i) => (
+      <li class="intents__item">
+        <a class="intents__link" href={i.paths[lang]}>
+          <span class="intents__name">{i.title[lang]}</span>
+          <span class="intents__text">{i.text[lang]}</span>
+          <span class="intents__more">{intentUi[lang].more} →</span>
+        </a>
+      </li>
+    ))}
+  </ul>
 </section>
 
 <section class="faq shell">

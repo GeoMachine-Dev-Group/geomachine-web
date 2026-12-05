@@ -40,8 +40,8 @@ Historial reciente, todo por fast-forward y con la rama borrada después:
      ha cobrado, así que tacharlo lo presentaba como rebaja); al llenarse, la web pasa sola a
      precio estándar. Para actualizar las plazas, editar `LAUNCH_SLOTS`.
    - **Moneda** inicial por idioma (`LANG_CURRENCY`: ru → rublos, ka → lari,
-     es/en → euros). El selector ya no es fijo al hacer scroll: va en
-     `.catalog-bar`, encima del catálogo.
+     es/en → euros). El selector va en `.catalog-bar`, con las pestañas
+     del catálogo: fija solo mientras se recorre el catálogo (desde el 5 dic 2026).
    - **Hero "atelier privado"** (`.hero--atelier`): marca animada
      `[GeoMachine▪]` con "Developer Group" debajo a la derecha, línea de
      plazas, botón "Solicitar plaza", tres precios de entrada y una franja

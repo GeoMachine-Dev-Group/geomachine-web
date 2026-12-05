@@ -10,7 +10,7 @@
  * vacías, su bloque no se pinta; nada de texto de relleno.
  */
 import Base from '../layouts/Base.astro';
-import { servicesPath, blogPath, aboutPath, kadriLabCasePath, taxiAppPath, type AboutLang } from '../i18n/ui';
+import { servicesPath, blogPath, aboutPath, kadriLabCasePath, taxiAppPath, accountsPath, optimusPath, type AboutLang } from '../i18n/ui';
 import { orgId as buildOrgId, buildFounder } from '../data/organization';
 import { legalPath } from '../data/legal';
 
@@ -192,24 +192,14 @@ const BLOG_CASES: Partial<Record<AboutLang, { gagra: string; abhaz: string }>> =
   ru: { gagra: 'gagraservis-realnyy-keys', abhaz: 'abhazservis-realnyy-keys' },
 };
 const blogCase = BLOG_CASES[lang];
-const accountsHref: Record<AboutLang, string> = {
-  es: '/es/servicios/app-cuentas/',
-  ru: '/ru/uslugi/app-accounts/',
-  en: '/en/services/app-accounts/',
-};
-const optimusHref: Record<AboutLang, string> = {
-  es: '/es/servicios/optimus/',
-  ru: '/ru/uslugi/optimus/',
-  en: '/en/services/optimus/',
-};
 
 const work = [
   { name: 'ГаграЛЁТ · gagraservis', href: blogCase ? `${blogPath[lang]}${blogCase.gagra}/` : null, text: t.work.gagra },
   { name: 'KADRI LAB · kadrilab.com', href: kadriLabCasePath[lang], text: t.work.kadrilab },
   { name: 'abhazservis.com', href: blogCase ? `${blogPath[lang]}${blogCase.abhaz}/` : 'https://abhazservis.com/', text: t.work.abhaz },
   { name: 'Abhazservis Taxi', href: taxiAppPath[lang], text: t.work.taxi },
-  { name: 'GeoMachine Accounts', href: accountsHref[lang], text: t.work.accounts },
-  { name: 'Optimus', href: optimusHref[lang], text: t.work.optimus },
+  { name: 'GeoMachine Accounts', href: accountsPath[lang], text: t.work.accounts },
+  { name: 'Optimus', href: optimusPath[lang], text: t.work.optimus },
 ];
 
 const contact = [
