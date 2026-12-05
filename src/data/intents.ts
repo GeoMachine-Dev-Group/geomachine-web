@@ -61,9 +61,9 @@ export const intents: IntentInfo[] = [
   {
     key: 'multilingual',
     paths: multilingualPath,
-    title: { es: 'Web multiidioma', ru: 'Многоязычный сайт', en: 'Multilingual website', ka: 'მრავალენოვანი საიტი' },
+    title: { es: 'Traducción de páginas web', ru: 'Многоязычный сайт', en: 'Multilingual website', ka: 'მრავალენოვანი საიტი' },
     text: {
-      es: 'Tu web en varios idiomas, bien montada para Google y Yandex.',
+      es: 'Tu web traducida a varios idiomas, bien montada para Google y Yandex.',
       ru: 'Сайт на нескольких языках, правильно настроенный для Google и Яндекса.',
       en: 'Your site in several languages, set up properly for Google and Yandex.',
       ka: 'თქვენი საიტი რამდენიმე ენაზე, სწორად აწყობილი Google-ისა და Yandex-ისთვის.',
@@ -74,7 +74,7 @@ export const intents: IntentInfo[] = [
   {
     key: 'privateAi',
     paths: privateAiPath,
-    title: { es: 'IA privada', ru: 'Приватный ИИ', en: 'Private AI', ka: 'პირადი AI' },
+    title: { es: 'IA local y privada', ru: 'Приватный ИИ', en: 'Private AI', ka: 'პირადი AI' },
     text: {
       es: 'Una IA que responde con tus documentos en tu propio equipo, sin sacar los datos.',
       ru: 'ИИ, который отвечает по вашим документам на вашем сервере, данные не уходят наружу.',
@@ -87,9 +87,9 @@ export const intents: IntentInfo[] = [
   {
     key: 'messaging',
     paths: messagingPath,
-    title: { es: 'WhatsApp y Telegram', ru: 'WhatsApp и Telegram', en: 'WhatsApp and Telegram', ka: 'WhatsApp და Telegram' },
+    title: { es: 'Chatbot de WhatsApp y Telegram', ru: 'WhatsApp и Telegram', en: 'WhatsApp and Telegram', ka: 'WhatsApp და Telegram' },
     text: {
-      es: 'Formularios que llegan a tu Telegram, avisos y botones para que te escriban.',
+      es: 'Un chatbot para las preguntas repetidas, formularios que llegan a tu Telegram y avisos.',
       ru: 'Заявки с сайта в ваш Telegram, уведомления и кнопки, чтобы вам писали.',
       en: 'Site forms delivered to your Telegram, alerts and buttons so customers message you.',
       ka: 'საიტის ფორმები თქვენს Telegram-ში, გაფრთხილებები და ღილაკები, რომ კლიენტებმა მოგწერონ.',

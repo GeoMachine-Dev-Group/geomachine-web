@@ -17,7 +17,7 @@ Aquí van cinco tareas concretas que probablemente sigues haciendo manualmente, 
 
 ## 1. Responder las preguntas que te hacen siempre las mismas
 
-Precio, horario, disponibilidad, si haces envíos, si aceptas tal forma de pago — si llevas un tiempo con tu negocio, sabes exactamente qué te preguntan el 80% de las veces. Un asistente conectado a WhatsApp o a tu web puede responder eso solo, con tus datos reales, a cualquier hora, incluso cuando tú ya has cerrado.
+Precio, horario, disponibilidad, si haces envíos, si aceptas tal forma de pago — si llevas un tiempo con tu negocio, sabes exactamente qué te preguntan el 80% de las veces. Un asistente conectado a WhatsApp o a tu web (un [chatbot de WhatsApp](/es/servicios/whatsapp-telegram/)) puede responder eso solo, con tus datos reales, a cualquier hora, incluso cuando tú ya has cerrado.
 
 No sustituye una conversación de verdad cuando el cliente necesita algo específico — pero filtra las preguntas repetitivas para que tú solo entres cuando hace falta de verdad.
 
@@ -69,4 +69,4 @@ No automatizo nada a ciegas — primero hago una [auditoría de procesos](/es/se
 
 ---
 
-**¿Tienes alguna de estas cinco en tu día a día?** Escríbeme cuál te quita más tiempo y te digo si merece la pena automatizarla. [Mira los servicios de IA aquí](/es/servicios/#ia), o [formularios y avisos por WhatsApp y Telegram](/es/servicios/whatsapp-telegram/).
+**¿Tienes alguna de estas cinco en tu día a día?** Escríbeme cuál te quita más tiempo y te digo si merece la pena automatizarla. [Mira los servicios de IA aquí](/es/servicios/#ia), o [chatbot, formularios y avisos por WhatsApp y Telegram](/es/servicios/whatsapp-telegram/).

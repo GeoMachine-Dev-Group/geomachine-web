@@ -100,4 +100,4 @@ Antes de que compres nada, reviso qué quieres hacer con la IA y te digo qué ta
 
 ---
 
-**¿Estás valorando montar tu propia IA?** Cuéntame qué quieres que haga y te digo qué hardware necesitas de verdad. [Mira el servicio aquí](/es/servicios/#sys).
+**¿Estás valorando montar tu propia IA?** Cuéntame qué quieres que haga y te digo qué hardware necesitas de verdad. [Mira el servicio aquí](/es/servicios/#sys), o cómo monto una [IA local y privada para empresas](/es/servicios/ia-privada/).

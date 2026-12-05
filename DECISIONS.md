@@ -14,6 +14,17 @@ Descartado: [la alternativa y por qué perdió]
 Condicionante: [lo que obligó, si lo hubo]
 ```
 
+## 2026-12-05 — Una página de servicio por búsqueda con demanda; «consultor», no «agencia»
+Por qué: Search Console (sep–dic) da ~1.200 impresiones y 3 clics, casi todo del blog; las páginas de servicio no
+salen por nada. Cada página apunta ahora a una búsqueda medida (registro de investigación de OpenSEO, 05-dic):
+`web-multiidioma` → «traducir página web» (1.000/mes), `ia-privada` → «ia local» (480), `whatsapp-telegram` →
+«chatbot whatsapp» (480). Siguen, por este orden: «Diseño web en Madrid» con sección de la Sierra (2.400), «Desarrollo
+de aplicaciones web» (880, KD 4), mantenimiento, automatización con IA, tiendas online, software a medida y SEO.
+Descartado: una página por municipio o por «Comunidad de Madrid»/«España» (sin búsquedas: serían páginas puerta), y
+presentarse como agencia («agencia seo» KD 50 frente a «consultor seo» KD 0, y choca con el posicionamiento).
+Condicionante: las URL no cambian (solo títulos, H1 y textos en español); la página de SEO, cuando el sitio tenga
+resultados propios que enseñar.
+
 ## 2026-12-05 — Menú fijo con las secciones de la web y pestañas del catálogo fijas dentro del catálogo
 Por qué: la cabecera solo tenía «Sobre mí», «Blog» e idiomas; en una portada de ~7.400 px no había forma de ir a
 servicios, soluciones, productos, casos o contacto. Ahora la cabecera es fija y lleva todo eso (en el móvil, tras un

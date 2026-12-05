@@ -8,7 +8,7 @@ relatedService: "WEB-04"
 draft: false
 ---
 
-**Respuesta corta:** para leer una web en otro idioma, en Chrome haz clic derecho en la página y elige «Traducir a español»; en el móvil, menú ⋮ → «Traducir…» (Android) o botón «aA» → «Traducir» (iPhone). Es gratis. Si la web es tuya y quieres clientes en otro idioma, necesitas páginas reales por idioma, revisadas por alguien que lo hable: un botón de traducción automática no lo ve Google.
+**Respuesta corta:** para leer una web en otro idioma, en Chrome haz clic derecho en la página y elige «Traducir a español»; en el móvil, menú ⋮ → «Traducir…» (Android) o botón «aA» → «Traducir» (iPhone). Es gratis. Si la web es tuya y quieres clientes en otro idioma, necesitas páginas reales por idioma, revisadas por alguien que lo hable: un botón de traducción automática no lo ve Google. Es lo que hago en mi [servicio de traducción de páginas web](/es/servicios/web-multiidioma/).
 
 «Cómo traducir una página web» puede querer decir dos cosas muy distintas:
 
