@@ -207,6 +207,7 @@ const preloadFont: Record<Lang, string> = {
             <ul class="plate__drop">
               <li><a href={optimusPath[lang]}>Optimus</a></li>
               <li><a href={accountsPath[lang]}>GeoMachine Accounts</a></li>
+              {lang === 'es' && <li><a href="/es/parking-camiones/">Parking de camiones</a></li>}
             </ul>
           </details>
           <a href={kadriLabCasePath[lang]}>{t.navCases}</a>
