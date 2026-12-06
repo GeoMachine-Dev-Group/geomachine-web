@@ -14,6 +14,14 @@ Descartado: [la alternativa y por qué perdió]
 Condicionante: [lo que obligó, si lo hubo]
 ```
 
+## 2026-12-06 — Tanda 2: seis páginas de servicio solo en español
+Por qué: «diseño web Madrid» (2.400/mes), «desarrollo de aplicaciones web» (880), mantenimiento web, automatización con
+IA, tienda online y software a medida: búsquedas que solo existen en español. Las páginas por intención admiten ahora idiomas que faltan:
+sin ruta en un idioma, no salen en su menú, su catálogo ni en «otros servicios». Los planes mensuales y la bolsa de horas
+muestran «/mes» y «/h». La Sierra va como sección de la página de Madrid (El Escorial es donde trabajo), no como página propia.
+Descartado: traducirla a ru/en/ka (nadie busca «diseño web Madrid» en esos idiomas, y el ka quedaría sin revisar) y
+una página por municipio de la Sierra (páginas puerta). La de SEO sigue aplazada hasta tener resultados propios.
+
 ## 2026-12-05 — Una página de servicio por búsqueda con demanda; «consultor», no «agencia»
 Por qué: Search Console (sep–dic) da ~1.200 impresiones y 3 clics, casi todo del blog; las páginas de servicio no
 salen por nada. Cada página apunta ahora a una búsqueda medida (registro de investigación de OpenSEO, 05-dic):

@@ -26,3 +26,16 @@ test('la cabecera lleva las secciones de la web en todas las páginas', () => {
     for (const d of drops) assert.match(d, /<li><a /, `${path}: desplegable vacío`);
   }
 });
+
+test('una página solo en español sale en el menú en español y no en los demás idiomas', () => {
+  assert.ok(header(page('/es/servicios/')).includes('/es/servicios/diseno-web-madrid/"'));
+  for (const path of ['/ru/uslugi/', '/en/services/', '/ka/momsakhurebebi/']) {
+    assert.ok(!page(path).includes('diseno-web-madrid'), `${path} enlaza a una página que no existe en su idioma`);
+  }
+});
+
+test('las páginas de servicio dicen si el precio es por mes o por hora', () => {
+  assert.match(page('/es/servicios/mantenimiento-web/'), /Basic: 25 €\/mes/);
+  assert.match(page('/es/servicios/software-a-medida/'), /Bolsa de horas: 22–30 €\/h/);
+  assert.match(page('/es/servicios/tienda-online/'), /Tienda online: 1\.200–2\.200 €</);
+});

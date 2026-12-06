@@ -17,16 +17,24 @@ import {
   privateAiPath,
   messagingPath,
   tourismPath,
+  webMadridPath,
+  webAppsPath,
+  maintenancePath,
+  aiAutomationPath,
+  onlineStorePath,
+  customSoftwarePath,
   type IntentLang,
+  type IntentPaths,
 } from '../i18n/ui';
 
-export type IntentKey = 'taxi' | 'directory' | 'multilingual' | 'privateAi' | 'messaging' | 'tourism';
+export type IntentKey = 'taxi' | 'directory' | 'multilingual' | 'privateAi' | 'messaging' | 'tourism' | 'webMadrid' | 'webApps' | 'maintenance' | 'aiAutomation' | 'onlineStore' | 'customSoftware';
 
 export interface IntentInfo {
   key: IntentKey;
-  paths: Record<IntentLang, string>;
-  title: Record<IntentLang, string>;
-  text: Record<IntentLang, string>;
+  /** Sin versión en un idioma, la página no sale en el menú ni en el catálogo de ese idioma. */
+  paths: IntentPaths;
+  title: { es: string } & Partial<Record<IntentLang, string>>;
+  text: { es: string } & Partial<Record<IntentLang, string>>;
   related: IntentKey[];
   blogCodes: string[];
 }
@@ -108,6 +116,55 @@ export const intents: IntentInfo[] = [
       ka: 'ტრანსფერები, განთავსება ან ექსკურსიები, გასაგები ფასებით და პირდაპირი კონტაქტით.',
     },
     related: ['directory', 'messaging'],
+    blogCodes: [],
+  },
+  {
+    key: 'webMadrid',
+    paths: webMadridPath,
+    title: { es: 'Diseño web en Madrid' },
+    text: { es: 'Landing o web de empresa desde El Escorial, con precio cerrado y en persona si estás en la Sierra.' },
+    related: ['multilingual', 'messaging', 'directory'],
+    blogCodes: [],
+  },
+  {
+    key: 'webApps',
+    paths: webAppsPath,
+    title: { es: 'Desarrollo de aplicaciones web' },
+    text: { es: 'Cuentas, base de datos y panel de gestión, también en el móvil como app. Como abhazservis.com.' },
+    related: ['taxi', 'directory', 'webMadrid'],
+    blogCodes: [],
+  },
+  {
+    key: 'maintenance',
+    paths: maintenancePath,
+    title: { es: 'Mantenimiento web' },
+    text: { es: 'Alojamiento, copias que se prueban y aviso si la web se cae, desde 25 € al mes.' },
+    related: ['webMadrid', 'webApps', 'multilingual'],
+    // Los artículos de copias y caídas llevan aquí en vez de al ancla del catálogo.
+    blogCodes: ['MNT-01', 'MNT-02', 'MNT-03', 'MNT-04'],
+  },
+  {
+    key: 'aiAutomation',
+    paths: aiAutomationPath,
+    title: { es: 'Automatización con IA' },
+    text: { es: 'Presupuestos, correos e informes que se hacen solos, con una persona revisando al final.' },
+    related: ['messaging', 'privateAi', 'webApps'],
+    blogCodes: [],
+  },
+  {
+    key: 'onlineStore',
+    paths: onlineStorePath,
+    title: { es: 'Tienda online' },
+    text: { es: 'Catálogo, pagos y panel de pedidos, o te digo si te conviene más Shopify.' },
+    related: ['webMadrid', 'webApps', 'maintenance'],
+    blogCodes: [],
+  },
+  {
+    key: 'customSoftware',
+    paths: customSoftwarePath,
+    title: { es: 'Software a medida' },
+    text: { es: 'Programas de escritorio, apps y servidores, por proyecto cerrado o por bolsa de horas.' },
+    related: ['webApps', 'aiAutomation', 'privateAi'],
     blogCodes: [],
   },
 ];

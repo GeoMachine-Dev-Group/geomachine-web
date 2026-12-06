@@ -1,0 +1,84 @@
+---
+/**
+ * Página por intención (tanda 2 de SEO, 2026-12-06): «automatización con IA».
+ * Solo en español, como WebMadridPage. Los hechos salen del artículo
+ * 5-tareas-automatizar-ia (avisos del taxi, formulario a Telegram, las
+ * descripciones de abhazservis descartadas). Precio: IA-01 e IA-03 en
+ * catalog.ts. Sin blogCodes: IA-03 ya lleva a la página de mensajería.
+ * Plantilla: IntentPage.astro.
+ */
+import IntentPage, { type IntentContent } from './IntentPage.astro';
+import { aiAutomationPath, blogPath, messagingPath, privateAiPath } from '../i18n/ui';
+
+const content: IntentContent = {
+  title: 'Automatización con IA para negocios pequeños, con precio cerrado',
+  description:
+    'Automatización con IA: presupuestos, correos, informes y avisos que se hacen solos. Primero miramos qué compensa automatizar; desde 150 € la auditoría.',
+  tagline: 'Automatización con IA',
+  headline: 'Automatización con IA: que las tareas repetidas se hagan solas',
+  lead: 'Si una tarea te lleva más de media hora a la semana y siempre sigue el mismo patrón, probablemente compensa automatizarla: el presupuesto que copias de otro, el correo de siempre, el informe del lunes, ordenar lo que te llega. Primero miro contigo dónde se te va el tiempo y te digo qué compensa; luego lo monto.',
+  honest:
+    'A clientes todavía no les he entregado una automatización con IA. Lo que tengo funcionando es mío: los mensajes de esta web me llegan a Telegram ordenados, y el taxi me avisa solo si falla el cálculo de rutas. Y una que descarté: generar las descripciones de las fichas de abhazservis salió bien en 2 de 11 casos, así que no la automaticé.',
+  visit: '',
+  quick: {
+    question: '¿Qué tareas de mi negocio puedo automatizar con IA?',
+    answer:
+      'Las que se repiten con la misma estructura: redactar presupuestos, escribir los correos de siempre, generar informes periódicos y clasificar lo que te llega. Una automatización así cuesta de 350 a 900 € montarla, más 30–60 € al mes de servidor y mantenimiento. Si no sabes por dónde empezar, la auditoría de procesos (150–300 €) te lo deja por escrito.',
+    caption: 'Qué conviene automatizar y qué no',
+    yesTitle: 'Sí compensa',
+    noTitle: 'Todavía no',
+    rows: [
+      { yes: 'Presupuestos que siguen siempre la misma plantilla', no: 'Lo que haces una vez cada dos meses y cambia cada vez' },
+      { yes: 'El informe semanal que sale de los mismos datos', no: 'Decisiones con dinero o clientes sin que nadie las revise' },
+      { yes: 'Ordenar y avisar de lo que te llega por la web o el correo', no: 'Textos que tienen que sonar a ti y salen todos del mismo molde' },
+    ],
+  },
+  partsTitle: 'Cómo lo hago',
+  parts: [
+    {
+      title: 'Primero, dónde se va el tiempo',
+      text: 'Me enseñas cómo trabajas una semana normal. Te devuelvo por escrito qué tareas compensa automatizar, en qué orden y cuánto te ahorraría cada una.',
+    },
+    {
+      title: 'Lo más sencillo que funcione',
+      text: 'No todo necesita IA. Que el formulario de la web llegue a Telegram con la fecha y el idioma no lleva inteligencia artificial, y resuelve el problema.',
+    },
+    {
+      title: 'Siempre con una persona al final',
+      text: 'La IA prepara el presupuesto o el correo y tú lo revisas antes de que salga. Lo que va a un cliente o mueve dinero no sale solo.',
+    },
+    {
+      title: 'Avisos cuando algo falla',
+      text: 'Una automatización que se para sin avisar es peor que no tenerla. Como en el taxi, si una tarea se atasca, te llega un mensaje.',
+    },
+  ],
+  priceTitle: 'Precio',
+  priceTimeLabel: 'Plazo:',
+  priceLaterLabel: 'Precio estándar después del lanzamiento:',
+  priceNote:
+    'La cuota mensual cubre el servidor y que la automatización siga funcionando. Si tus datos no pueden salir de la empresa, la IA puede correr en tu propio equipo.',
+  afterTitle: 'Cuándo no te lo recomiendo',
+  after: [
+    'Si la tarea te quita diez minutos a la semana. Montarla y mantenerla te costará más de lo que ahorras.',
+    'Si el proceso cambia cada vez. Primero hay que ordenarlo; automatizar el desorden solo lo hace más rápido.',
+    'Si nadie va a revisar lo que sale. Una IA que escribe a tus clientes sin supervisión acaba diciendo algo que no dirías.',
+  ],
+  afterNote: 'Te lo digo antes de presupuestar, no después.',
+  asideTitle: '5 tareas que ya puedes automatizar',
+  asideText:
+    'En el blog explico cinco tareas de un negocio pequeño que la IA ya hace sola, cuánto cuesta cada una y qué no deberías automatizar todavía.',
+  asideLink: 'Leer «5 tareas de tu negocio que ya puedes automatizar con IA»',
+  asideHref: `${blogPath.es}5-tareas-automatizar-ia/`,
+  readTitle: 'Para seguir',
+  read: [
+    { text: 'Chatbot de WhatsApp y Telegram', href: messagingPath.es },
+    { text: 'IA local y privada, en tu propio equipo', href: privateAiPath.es },
+    { text: 'IA privada o ChatGPT: qué le conviene a tu negocio', href: `${blogPath.es}ia-privada-vs-chatgpt/` },
+  ],
+  ctaTitle: 'Cuéntame qué tarea te quita más tiempo',
+  ctaButton: 'Pedir presupuesto',
+  backToHome: 'Volver al catálogo',
+};
+---
+
+<IntentPage lang="es" paths={aiAutomationPath} itemCodes={['IA-01', 'IA-03']} content={content} />

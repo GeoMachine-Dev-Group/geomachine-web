@@ -1,0 +1,89 @@
+---
+/**
+ * Página local (tanda 2 de SEO, 2026-12-06): «diseño web Madrid» (2.400/mes,
+ * OpenSEO 05-dic), con una sección para la Sierra de Guadarrama, que es donde
+ * trabajo (El Escorial). Solo en español: la búsqueda no existe en otros
+ * idiomas y una página por municipio sería página puerta (DECISIONS.md).
+ * Precio: WEB-01, WEB-02 y WEB-05 en catalog.ts. Plantilla: IntentPage.astro.
+ */
+import IntentPage, { type IntentContent } from './IntentPage.astro';
+import { blogPath, kadriLabCasePath, webMadridPath } from '../i18n/ui';
+
+const content: IntentContent = {
+  title: 'Diseño web en Madrid, desde El Escorial y con precio cerrado',
+  description:
+    'Diseño web en Madrid: landing desde 250 € y web de empresa desde 550 €, con precio cerrado antes de empezar. Trabajo desde El Escorial, en la Sierra.',
+  tagline: 'Diseño web en Madrid',
+  headline: 'Diseño web en Madrid, hecho por una persona y con precio cerrado',
+  lead: 'Soy Romeo Mikava y trabajo desde El Escorial. Hago la web de tu negocio de principio a fin: textos, diseño, formulario de contacto, Google y analítica. Te digo el precio antes de empezar, hablas siempre con quien la hace y la web es tuya, con su dominio y su código.',
+  honest:
+    'Lo que puedes abrir hoy: kadrilab.com, la web de un estudio de foto de Tiflis, en inglés y georgiano, y esta misma web, en cuatro idiomas. Todavía no tengo un cliente en Madrid que enseñarte; por eso el precio de lanzamiento es más bajo que el estándar.',
+  visit: 'Ver kadrilab.com',
+  quick: {
+    question: '¿Cuánto cuesta una página web en Madrid?',
+    answer:
+      'Conmigo, una landing (una página con formulario) cuesta de 250 a 400 € y tarda 1–2 días; una web de empresa de cinco páginas con blog, de 550 a 900 € en 3–5 días. Son precios de lanzamiento, cerrados antes de empezar: no hay horas extra ni cuota obligatoria.',
+    caption: 'Qué entra en el precio y qué no',
+    yesTitle: 'Entra',
+    noTitle: 'No entra',
+    rows: [
+      { yes: 'Textos escritos contigo, para tus clientes', no: 'Fotos profesionales (uso las tuyas o de banco)' },
+      { yes: 'Formulario que te llega al correo o a Telegram', no: 'El dominio y el alojamiento, que pagas tú y quedan a tu nombre' },
+      { yes: 'Ficha de Google y analítica instaladas', no: 'Mantenimiento mensual, salvo que lo pidas' },
+    ],
+  },
+  partsTitle: 'Cómo trabajo una web en Madrid',
+  parts: [
+    {
+      title: 'Precio cerrado antes de empezar',
+      text: 'Primero me cuentas qué vendes y a quién; te devuelvo qué páginas haría, el precio y el plazo. Si algo cambia por el camino, te lo digo antes de hacerlo.',
+    },
+    {
+      title: 'Pensada para que te encuentren',
+      text: 'Cada página con su título y descripción, rápida en el móvil, y tu negocio dado de alta en Google con la zona donde trabajas. Sin eso, una web bonita no trae a nadie.',
+    },
+    {
+      title: 'Tuya de verdad',
+      text: 'Dominio y alojamiento a tu nombre, y el código entregado. Si mañana quieres que la lleve otra persona, se la llevas sin pedirme permiso.',
+    },
+    {
+      title: 'Si estás en la Sierra, nos vemos',
+      text: 'Trabajo desde El Escorial. Si tu negocio está en San Lorenzo, Guadarrama, Collado Villalba, Galapagar o alrededores, la primera reunión puede ser en persona; en el resto de Madrid, por videollamada.',
+    },
+  ],
+  priceTitle: 'Precio',
+  priceTimeLabel: 'Plazo:',
+  priceLaterLabel: 'Precio estándar después del lanzamiento:',
+  priceNote:
+    'Si ya tienes una web y no te trae clientes, el rediseño conserva lo que Google ya conoce de ella: mismas direcciones o redirecciones, para no empezar de cero.',
+  afterTitle: 'Cuándo no te lo recomiendo',
+  after: [
+    'Si solo necesitas que te encuentren en el mapa. Para un bar o una peluquería, una ficha de Google bien hecha trae más que una web; empieza por ahí.',
+    'Si quieres una tienda con cientos de productos y stock que cambia a diario. Ahí te conviene una plataforma de tienda, no una web a medida.',
+    'Si buscas una agencia con equipo y gestor de cuenta. Soy una persona: hablas conmigo y lo hago yo.',
+  ],
+  afterNote: 'Te lo digo antes de presupuestar, no después.',
+  asideTitle: 'Cuánto cuesta de verdad una landing',
+  asideText:
+    'En el blog desgloso qué se paga en una landing page en 2026, de qué depende el precio y qué no hace falta pagar.',
+  asideLink: 'Leer «Cuánto cuesta una landing page en 2026»',
+  asideHref: `${blogPath.es}cuanto-cuesta-landing-page-2026/`,
+  readTitle: 'Antes de encargar tu web',
+  read: [
+    { text: 'Caso: kadrilab.com, web de un estudio de foto', href: kadriLabCasePath.es },
+    { text: 'Dominio, hosting y web: qué es cada cosa', href: `${blogPath.es}dominio-hosting-y-web-que-es-cada-cosa/` },
+    { text: 'Por qué mi web no aparece en Google', href: `${blogPath.es}por-que-mi-web-no-aparece-google/` },
+  ],
+  ctaTitle: 'Cuéntame qué vendes y dónde',
+  ctaButton: 'Pedir presupuesto',
+  backToHome: 'Volver al catálogo',
+};
+---
+
+<IntentPage
+  lang="es"
+  paths={webMadridPath}
+  itemCodes={['WEB-01', 'WEB-02', 'WEB-05']}
+  proofUrl="https://kadrilab.com/"
+  content={content}
+/>

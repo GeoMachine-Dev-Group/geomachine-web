@@ -1,0 +1,90 @@
+---
+/**
+ * Página por intención (tanda 2 de SEO, 2026-12-06): «desarrollo de
+ * aplicaciones web» (880/mes, KD 4, OpenSEO 05-dic). Solo en español, como
+ * WebMadridPage. Lo que cuenta sale de abhazservis.com (directorio con panel de
+ * administración) y de la app de taxi. Precio: APP-01, APP-04 y APP-05 en
+ * catalog.ts. Plantilla: IntentPage.astro.
+ */
+import IntentPage, { type IntentContent } from './IntentPage.astro';
+import { blogPath, taxiAppPath, webAppsPath, directoryPath } from '../i18n/ui';
+
+const content: IntentContent = {
+  title: 'Desarrollo de aplicaciones web a medida, con precio cerrado',
+  description:
+    'Desarrollo de aplicaciones web: usuarios, base de datos y panel de gestión, desde 1.800 € en 2–4 semanas. Como abhazservis.com o una app de taxi.',
+  tagline: 'Desarrollo de aplicaciones web',
+  headline: 'Desarrollo de aplicaciones web: de la idea a algo que la gente usa',
+  lead: 'Una aplicación web es una web que hace cosas: la gente entra con su cuenta, guarda datos, reserva, pide o gestiona, y tú lo ves todo en un panel. He hecho abhazservis.com, un directorio con 284 fichas y su panel de administración, y una app de taxi con pasajero, conductor y panel. Te hago la tuya, de principio a fin y con precio cerrado.',
+  honest:
+    'abhazservis.com no ha facturado nada todavía, y la app de taxi, a diciembre de 2026, se ha probado de principio a fin con un coche en la calle pero sin pasajeros reales. La parte técnica la puedes abrir y comprobar; el negocio de cada una es otra historia, y la cuento en el blog.',
+  visit: 'Ver abhazservis.com',
+  quick: {
+    question: '¿Cuánto cuesta desarrollar una aplicación web?',
+    answer:
+      'Una primera versión que funciona (usuarios, base de datos y panel de gestión) cuesta de 1.800 a 4.500 € y tarda 2–4 semanas. Si además tiene que instalarse en el móvil y avisar, como una app, súmale una PWA; si tiene que hablar con tu CRM, tus pagos o tus reservas, una integración. Te cierro el precio antes de empezar.',
+    caption: 'Aplicación web o algo más sencillo',
+    yesTitle: 'Necesitas una aplicación web si…',
+    noTitle: 'Te basta algo más sencillo si…',
+    rows: [
+      { yes: 'Tus clientes o tu equipo entran con su cuenta', no: 'Solo quieres que te conozcan y te escriban: una web' },
+      { yes: 'Guardas datos que cambian: pedidos, reservas, fichas', no: 'Los datos caben en una hoja de cálculo que lleva una persona' },
+      { yes: 'Hay un panel para gestionar sin tocar código', no: 'Ya existe una herramienta que lo hace y te vale tal cual' },
+    ],
+  },
+  partsTitle: 'Qué entra en una aplicación web',
+  parts: [
+    {
+      title: 'Cuentas y permisos',
+      text: 'Quién entra y qué puede ver o cambiar cada uno: cliente, empleado, administrador. En la app de taxi, pasajero, conductor y panel ven cosas distintas del mismo viaje.',
+    },
+    {
+      title: 'Base de datos y panel',
+      text: 'Tus datos en una base de datos tuya, y un panel para darlos de alta, corregirlos y buscarlos. El de abhazservis estaba listo a los ocho días del primer commit.',
+    },
+    {
+      title: 'En el móvil sin tiendas',
+      text: 'Una PWA se instala desde el navegador, funciona con mala cobertura y envía avisos, sin pasar por Apple ni Google. Si de verdad necesitas una app de tienda, te lo digo antes.',
+    },
+    {
+      title: 'Conectada a lo que ya usas',
+      text: 'Pagos, reservas, tu CRM o un aviso a Telegram. Si una herramienta que ya pagas hace la mitad del trabajo, la conecto en vez de rehacerla.',
+    },
+  ],
+  priceTitle: 'Precio',
+  priceTimeLabel: 'Plazo:',
+  priceLaterLabel: 'Precio estándar después del lanzamiento:',
+  priceNote:
+    'El precio se cierra cuando acordamos qué hace la primera versión. Lo que no entra en ella se apunta para después, con su precio, en vez de crecer por el camino.',
+  afterTitle: 'Cuándo no te lo recomiendo',
+  after: [
+    'Si una herramienta que ya existe hace lo que necesitas. Pagar una suscripción es más barato que pagar un desarrollo y mantenerlo.',
+    'Si aún no sabes quién la va a usar. Antes de programar, habla con cinco clientes: te ahorra semanas de trabajo en lo que nadie pide.',
+    'Si quieres todo en la primera versión. Empieza por lo que resuelve el problema principal y añade lo demás cuando lo pidan los usuarios.',
+  ],
+  afterNote: 'Te lo digo antes de presupuestar, no después.',
+  asideTitle: 'Qué es un MVP y por qué empezar por ahí',
+  asideText:
+    'En el blog explico qué es una primera versión mínima, qué lleva y qué se deja fuera para tener algo en uso en semanas y no en meses.',
+  asideLink: 'Leer «Qué es un MVP»',
+  asideHref: `${blogPath.es}que-es-un-mvp/`,
+  readTitle: 'Aplicaciones que he hecho',
+  read: [
+    { text: 'abhazservis: el caso real, con cifras', href: `${blogPath.es}abhazservis-caso-real/` },
+    { text: 'App de taxi: pasajero, conductor y panel', href: taxiAppPath.es },
+    { text: 'Directorio local como abhazservis', href: directoryPath.es },
+    { text: 'App nativa o PWA: cuál te conviene', href: `${blogPath.es}app-nativa-o-pwa/` },
+  ],
+  ctaTitle: 'Cuéntame qué tiene que hacer tu aplicación',
+  ctaButton: 'Pedir presupuesto',
+  backToHome: 'Volver al catálogo',
+};
+---
+
+<IntentPage
+  lang="es"
+  paths={webAppsPath}
+  itemCodes={['APP-01', 'APP-04', 'APP-05']}
+  proofUrl="https://abhazservis.com/"
+  content={content}
+/>

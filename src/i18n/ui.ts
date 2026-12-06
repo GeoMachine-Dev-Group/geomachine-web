@@ -87,6 +87,15 @@ export const tourismPath: Record<IntentLang, string> = {
   en: `${servicesPath.en}abkhazia-tourism-website/`,
   ka: `${servicesPath.ka}abkhazia-tourism-website/`,
 };
+/** Página local: solo en español (la búsqueda «diseño web Madrid» solo existe en español). */
+export const webMadridPath: IntentPaths = { es: `${servicesPath.es}diseno-web-madrid/` };
+export const maintenancePath: IntentPaths = { es: `${servicesPath.es}mantenimiento-web/` };
+export const aiAutomationPath: IntentPaths = { es: `${servicesPath.es}automatizacion-ia/` };
+export const onlineStorePath: IntentPaths = { es: `${servicesPath.es}tienda-online/` };
+export const customSoftwarePath: IntentPaths = { es: `${servicesPath.es}software-a-medida/` };
+export const webAppsPath: IntentPaths = { es: `${servicesPath.es}desarrollo-aplicaciones-web/` };
+/** Rutas de una página por intención: siempre en español; los demás idiomas, si existen. */
+export type IntentPaths = { es: string } & Partial<Record<IntentLang, string>>;
 
 /**
  * El blog existe en es, ru y en. En georgiano no: el `ka` del sitio está

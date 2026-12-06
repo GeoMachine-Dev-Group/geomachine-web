@@ -1,0 +1,89 @@
+---
+/**
+ * Página por intención (tanda 2 de SEO, 2026-12-06): «software a medida».
+ * Solo en español, como WebMadridPage. Lo que cuenta sale de proyectos que se
+ * pueden abrir: GeoMachine Accounts (escritorio), Optimus/NavCam (Android) y
+ * el servidor de la app de taxi. Precio: APP-02 y APP-03 en catalog.ts.
+ * Plantilla: IntentPage.astro.
+ */
+import IntentPage, { type IntentContent } from './IntentPage.astro';
+import { accountsPath, blogPath, customSoftwarePath, optimusPath, taxiAppPath } from '../i18n/ui';
+
+const content: IntentContent = {
+  title: 'Software a medida para tu empresa, por proyecto o por horas',
+  description:
+    'Software a medida: programas de escritorio, apps y servidores hechos para tu forma de trabajar. Por proyecto cerrado o por bolsa de horas, desde 22 €/h.',
+  tagline: 'Software a medida',
+  headline: 'Software a medida, cuando ningún programa hace lo que necesitas',
+  lead: 'A veces el programa que necesitas no existe, o los que hay te obligan a trabajar a su manera. Entonces se hace a medida. He hecho GeoMachine Accounts, un programa de escritorio para inventario y beneficio por producto que funciona sin nube; Optimus, una app Android de rutas para camiones; y el servidor de una app de taxi que asigna el coche más cercano.',
+  honest:
+    'Los tres son proyectos propios, no encargos: GeoMachine Accounts y Optimus los puedes descargar y probar, y el taxi, a diciembre de 2026, se ha probado con un coche en la calle pero sin pasajeros reales. Por eso te los enseño: es el código que puedes juzgar antes de encargarme el tuyo.',
+  visit: 'Ver GeoMachine Accounts',
+  quick: {
+    question: '¿Cuánto cuesta un software a medida?',
+    answer:
+      'Depende de lo que haga, así que trabajo de dos maneras. Por proyecto cerrado, cuando el alcance está claro: un servidor completo con base de datos, de 2.500 a 5.500 € en 3–5 semanas. O por bolsa de horas (mínimo diez, a 22–30 €/h), que no caducan y se descuentan por el tiempo real, con un registro de en qué se ha ido cada una.',
+    caption: 'Proyecto cerrado o bolsa de horas',
+    yesTitle: 'Proyecto cerrado si…',
+    noTitle: 'Bolsa de horas si…',
+    rows: [
+      { yes: 'Sabes qué tiene que hacer la primera versión', no: 'Son mejoras sueltas en algo que ya funciona' },
+      { yes: 'Quieres un precio y una fecha antes de empezar', no: 'Prefieres pagar solo el tiempo real que se dedica' },
+      { yes: 'Es un programa o un servidor nuevo', no: 'Necesitas a alguien a mano unas horas al mes' },
+    ],
+  },
+  partsTitle: 'Qué tipo de software hago',
+  parts: [
+    {
+      title: 'Programas de escritorio',
+      text: 'Como GeoMachine Accounts: se instala en tu ordenador, tus datos se quedan en él y no hay suscripción. Útil cuando no quieres depender de internet ni de un proveedor.',
+    },
+    {
+      title: 'Apps de móvil',
+      text: 'Como Optimus, para Android, que calcula la ruta con las medidas y el peso de cada camión. Si basta con una app web instalable, te lo digo: es más barata.',
+    },
+    {
+      title: 'Servidores y bases de datos',
+      text: 'La parte que no se ve: usuarios, datos y cálculos. El del taxi asigna el coche más cercano en tiempo real sin guardar el rastro GPS más de lo necesario.',
+    },
+    {
+      title: 'Conectar lo que ya tienes',
+      text: 'Muchas veces no hace falta un programa nuevo, sino que los que usas se pasen datos entre sí. Es más rápido y más barato.',
+    },
+  ],
+  priceTitle: 'Precio',
+  priceTimeLabel: 'Plazo:',
+  priceLaterLabel: 'Precio estándar después del lanzamiento:',
+  priceNote:
+    'El código es tuyo y te lo entrego. Si mañana quieres que lo lleve otra persona, se lo llevas sin pedirme permiso.',
+  afterTitle: 'Cuándo no te lo recomiendo',
+  after: [
+    'Si un programa que ya existe hace el 80 % de lo que necesitas. Adáptate a él: el 20 % que falta rara vez justifica un desarrollo.',
+    'Si nadie en tu empresa va a usarlo cada semana. El software a medida se amortiza con el uso, no con tenerlo.',
+    'Si no puedes dedicar tiempo a explicarme cómo trabajas. Sin eso, lo que sale es software a mi medida, no a la tuya.',
+  ],
+  afterNote: 'Te lo digo antes de presupuestar, no después.',
+  asideTitle: 'Cómo elegir a un desarrollador freelance',
+  asideText:
+    'Antes de encargar software a alguien, mira qué ha hecho, cómo presupuesta y qué pasa con el código. En el blog cuento qué preguntar.',
+  asideLink: 'Leer «Cómo elegir desarrollador freelance»',
+  asideHref: `${blogPath.es}como-elegir-desarrollador-freelance/`,
+  readTitle: 'Proyectos que puedes abrir',
+  read: [
+    { text: 'GeoMachine Accounts: inventario y beneficio sin nube', href: accountsPath.es },
+    { text: 'Optimus: rutas para camiones en Android', href: optimusPath.es },
+    { text: 'App de taxi: pasajero, conductor y panel', href: taxiAppPath.es },
+  ],
+  ctaTitle: 'Cuéntame qué tiene que hacer tu programa',
+  ctaButton: 'Pedir presupuesto',
+  backToHome: 'Volver al catálogo',
+};
+---
+
+<IntentPage
+  lang="es"
+  paths={customSoftwarePath}
+  itemCodes={['APP-02', 'APP-03']}
+  proofUrl={`https://geomachine.es${accountsPath.es}`}
+  content={content}
+/>

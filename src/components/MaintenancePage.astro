@@ -1,0 +1,89 @@
+---
+/**
+ * Página por intención (tanda 2 de SEO, 2026-12-06): «mantenimiento web».
+ * Solo en español, como WebMadridPage. Los hechos salen de los artículos
+ * copias-de-seguridad-regla-3-2-1 y que-pasa-si-tu-web-se-cae-sin-mantenimiento
+ * (abhazservis y el servidor del taxi). Precio: MNT-01 a MNT-03 en catalog.ts.
+ * Plantilla: IntentPage.astro.
+ */
+import IntentPage, { type IntentContent } from './IntentPage.astro';
+import { blogPath, maintenancePath } from '../i18n/ui';
+
+const content: IntentContent = {
+  title: 'Mantenimiento web: copias probadas y caídas vigiladas, desde 25 €/mes',
+  description:
+    'Mantenimiento web desde 25 € al mes: alojamiento, copias que se prueban, certificado y aviso si la web se cae. Con fechas: así mantengo mis proyectos.',
+  tagline: 'Mantenimiento web',
+  headline: 'Mantenimiento web: que tu web no se caiga sin que nadie se entere',
+  lead: 'Una web no se rompe de golpe: se cae un sábado por la noche, le caduca el certificado o descubres que la copia de seguridad no existía el día que la necesitas. El mantenimiento es que alguien vigile eso por ti y lo arregle antes de que lo note un cliente. Te cuento cómo lo hago en mis propios proyectos, con fechas.',
+  honest:
+    'También se me han caído cosas. El 22 de septiembre de 2026 el robot de Yandex se encontró abhazservis.com sin responder antes que yo, y el 27 de octubre el servidor del taxi desapareció; lo recuperé en otro con la copia del día anterior. De cada fallo salió una vigilancia o una copia que antes no había.',
+  visit: 'Ver abhazservis.com',
+  quick: {
+    question: '¿Cuánto cuesta el mantenimiento de una página web?',
+    answer:
+      'Conmigo, desde 25 € al mes con la tarifa de lanzamiento: alojamiento, copias de seguridad, certificado y aviso si la web se cae. Con dos horas de cambios al mes e informe, 55 €; con cinco horas, SEO básico y respuesta en menos de 24 horas, 110 €. El precio de tu plan no sube mientras sigas de alta.',
+    caption: 'Con mantenimiento y sin él',
+    yesTitle: 'Con mantenimiento',
+    noTitle: 'Sin mantenimiento',
+    rows: [
+      { yes: 'Si la web se cae, me llega un aviso y la levanto', no: 'Te enteras cuando un cliente te dice «tu web no va»' },
+      { yes: 'El certificado se renueva solo y se comprueba', no: 'Un día sale «la conexión no es privada» y la gente se va' },
+      { yes: 'Copias diarias, y alguna restaurada para ver que sirven', no: 'Crees que hay copias hasta el día que las necesitas' },
+    ],
+  },
+  partsTitle: 'Qué hago cada mes',
+  parts: [
+    {
+      title: 'Copias que se prueban',
+      text: 'abhazservis se copia cada noche, y una copia cifrada sale fuera de casa. Si la última tiene más de 36 horas, salta un aviso. El 1 de noviembre de 2026 restauramos una para comprobar que los datos estaban.',
+    },
+    {
+      title: 'Vigilancia de caídas',
+      text: 'Un sistema comprueba que la web responde y me avisa en cuanto deja de hacerlo. La caída se arregla antes de que la vea un cliente, no el lunes.',
+    },
+    {
+      title: 'Certificado y actualizaciones',
+      text: 'El candado del navegador se renueva y se comprueba. Las actualizaciones se publican sin cortar la web: en abhazservis, publicar un cambio daba errores unos segundos, y dejó de darlos.',
+    },
+    {
+      title: 'Cambios pequeños sin reabrir el proyecto',
+      text: 'Desde el plan Pro, horas al mes para cambiar una foto, un precio o un texto. En el informe mensual ves en qué se han ido.',
+    },
+  ],
+  priceTitle: 'Precio',
+  priceTimeLabel: 'Plazo:',
+  priceLaterLabel: 'Precio estándar después del lanzamiento:',
+  priceNote:
+    'Si tu web la hizo otra persona, primero la reviso y te digo qué tiene y qué le falta antes de darte precio.',
+  afterTitle: 'Cuándo no te lo recomiendo',
+  after: [
+    'Si tu web está en una plataforma que ya lo hace todo (Wix, Shopify, Squarespace). Ya pagas por que vigilen, copien y actualicen.',
+    'Si es una web que ya no usas. Mejor dejarla en una sola página con tu contacto, o quitarla, que pagar por mantenerla.',
+    'Si solo cambias algo dos veces al año. Te basta el plan Basic, o pedirme esos cambios sueltos cuando hagan falta.',
+  ],
+  afterNote: 'Te lo digo antes de presupuestar, no después.',
+  asideTitle: 'Qué pasa si tu web se cae y nadie la mantiene',
+  asideText:
+    'En el blog cuento lo que le pasa de verdad a una web sin mantenimiento, con las caídas de mis propios proyectos y lo que cambié después de cada una.',
+  asideLink: 'Leer «Qué pasa si tu web se cae y nadie la mantiene»',
+  asideHref: `${blogPath.es}que-pasa-si-tu-web-se-cae-sin-mantenimiento/`,
+  readTitle: 'Para saber más',
+  read: [
+    { text: 'Copias de seguridad: la regla 3-2-1 y cómo la aplico yo', href: `${blogPath.es}copias-de-seguridad-regla-3-2-1/` },
+    { text: 'VPS o hosting compartido: cuándo merece la pena el salto', href: `${blogPath.es}vps-vs-hosting-compartido/` },
+    { text: 'Cómo migrar una web sin perder el SEO', href: `${blogPath.es}como-migrar-web-sin-perder-seo/` },
+  ],
+  ctaTitle: 'Dime qué web tienes y dónde está',
+  ctaButton: 'Pedir presupuesto',
+  backToHome: 'Volver al catálogo',
+};
+---
+
+<IntentPage
+  lang="es"
+  paths={maintenancePath}
+  itemCodes={['MNT-01', 'MNT-02', 'MNT-03']}
+  proofUrl="https://abhazservis.com/"
+  content={content}
+/>

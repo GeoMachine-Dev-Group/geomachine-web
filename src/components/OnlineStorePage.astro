@@ -1,0 +1,82 @@
+---
+/**
+ * Página por intención (tanda 2 de SEO, 2026-12-06): «tienda online». Solo en
+ * español, como WebMadridPage. No hay tienda entregada que enseñar: la página
+ * lo dice y cuenta cuándo conviene una plataforma en vez de una tienda a
+ * medida. Precio: WEB-03 en catalog.ts. Plantilla: IntentPage.astro.
+ */
+import IntentPage, { type IntentContent } from './IntentPage.astro';
+import { blogPath, onlineStorePath, webAppsPath } from '../i18n/ui';
+
+const content: IntentContent = {
+  title: 'Crear una tienda online: a medida o en plataforma, y cuándo cada una',
+  description:
+    'Tienda online con catálogo, pagos y panel de pedidos, desde 1.200 € en 1–2 semanas. Y cuándo te conviene más Shopify o WooCommerce que una a medida.',
+  tagline: 'Tienda online',
+  headline: 'Tu tienda online, montada para vender y fácil de llevar',
+  lead: 'Una tienda online es catálogo, carrito, pago y un panel donde ves los pedidos y cambias precios sin tocar código. Te la monto de principio a fin, con tus productos cargados, el pago funcionando y tu tienda dada de alta en Google. Y antes de empezar te digo si te conviene una plataforma como Shopify o una tienda hecha a medida.',
+  honest:
+    'Todavía no he entregado ninguna tienda online, y por eso el precio de lanzamiento es más bajo que el estándar. Lo que sí puedes abrir es el panel de gestión de abhazservis.com, con 284 fichas que se dan de alta y se corrigen sin tocar código: es la misma pieza que lleva una tienda.',
+  visit: 'Ver abhazservis.com',
+  quick: {
+    question: '¿Cuánto cuesta crear una tienda online?',
+    answer:
+      'Conmigo, de 1.200 a 2.200 € con la tarifa de lanzamiento, en 1–2 semanas: catálogo, pagos y panel para gestionar pedidos. Aparte van la plataforma de pago (que cobra una comisión por venta), el dominio y el alojamiento, que quedan a tu nombre.',
+    caption: 'A medida o en plataforma',
+    yesTitle: 'Te conviene a medida si…',
+    noTitle: 'Te conviene una plataforma si…',
+    rows: [
+      { yes: 'Vendes pocos productos con algo especial: reservas, encargos, configurador', no: 'Tienes cientos de productos y stock que cambia cada día' },
+      { yes: 'No quieres pagar una cuota mensual por cada función', no: 'Quieres añadir tú mismo funciones con extensiones' },
+      { yes: 'La tienda tiene que conectarse con algo que ya usas', no: 'Necesitas vender ya en marketplaces y redes desde el mismo sitio' },
+    ],
+  },
+  partsTitle: 'Qué entra en la tienda',
+  parts: [
+    {
+      title: 'Catálogo que se gestiona solo',
+      text: 'Productos, fotos, precios y existencias desde un panel. Cambiar un precio es cambiar un número, no llamarme.',
+    },
+    {
+      title: 'Pagos con tarjeta y Bizum',
+      text: 'El pago va por una pasarela conocida (Stripe, Redsys o la de tu banco): el dinero llega a tu cuenta y los datos de tarjeta no pasan por tu web.',
+    },
+    {
+      title: 'Pedidos que te avisan',
+      text: 'Cada pedido te llega al correo o a Telegram, y el cliente recibe su confirmación. Los ves todos en el panel, con su estado.',
+    },
+    {
+      title: 'Encontrable desde el primer día',
+      text: 'Cada producto con su título, descripción y foto bien puestos, la tienda rápida en el móvil y dada de alta en Google con tu zona.',
+    },
+  ],
+  priceTitle: 'Precio',
+  priceTimeLabel: 'Plazo:',
+  priceLaterLabel: 'Precio estándar después del lanzamiento:',
+  priceNote:
+    'Los textos legales de la tienda (condiciones de venta, devoluciones, privacidad) dependen de tu negocio: te digo qué hace falta, pero la redacción final conviene que la revise un gestor o un abogado.',
+  afterTitle: 'Cuándo no te lo recomiendo',
+  after: [
+    'Si tienes cientos de productos y quieres gestionarlo todo tú. Shopify o WooCommerce te dan eso hecho por una cuota mensual.',
+    'Si aún no has vendido nada fuera de internet. Prueba antes con una página y un formulario de pedido: es más barato y te dice si hay demanda.',
+    'Si no vas a tener tiempo de preparar los pedidos. Una tienda que vende y luego tarda una semana en enviar hace más daño que no tenerla.',
+  ],
+  afterNote: 'Te lo digo antes de presupuestar, no después.',
+  asideTitle: 'Dominio, hosting y web: qué es cada cosa',
+  asideText:
+    'Antes de montar una tienda conviene saber qué se paga y a quién: el dominio, el alojamiento, la plataforma de pago. En el blog lo explico sin jerga.',
+  asideLink: 'Leer «Dominio, hosting y web: qué es cada cosa»',
+  asideHref: `${blogPath.es}dominio-hosting-y-web-que-es-cada-cosa/`,
+  readTitle: 'Para seguir',
+  read: [
+    { text: 'Desarrollo de aplicaciones web a medida', href: webAppsPath.es },
+    { text: 'abhazservis: el caso real del panel de gestión', href: `${blogPath.es}abhazservis-caso-real/` },
+    { text: 'Por qué mi web no aparece en Google', href: `${blogPath.es}por-que-mi-web-no-aparece-google/` },
+  ],
+  ctaTitle: 'Cuéntame qué vendes y cuántos productos tienes',
+  ctaButton: 'Pedir presupuesto',
+  backToHome: 'Volver al catálogo',
+};
+---
+
+<IntentPage lang="es" paths={onlineStorePath} itemCodes={['WEB-03']} proofUrl="https://abhazservis.com/" content={content} />

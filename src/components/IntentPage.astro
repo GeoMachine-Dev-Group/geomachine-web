@@ -13,7 +13,7 @@
  * y revisado por Romeo Mikava.
  */
 import Base from '../layouts/Base.astro';
-import { servicesPath, ui, type IntentLang } from '../i18n/ui';
+import { servicesPath, ui, type IntentLang, type IntentPaths } from '../i18n/ui';
 import { orgId as buildOrgId } from '../data/organization';
 import { bundles, lines, LAUNCH_OPEN, LANG_CURRENCY } from '../data/catalog';
 import { intents, intentByKey, intentUi } from '../data/intents';
@@ -61,7 +61,7 @@ export interface IntentContent {
 
 interface Props {
   lang: IntentLang;
-  paths: Record<IntentLang, string>;
+  paths: IntentPaths;
   /** Un paquete (precio cerrado)… */
   packCode?: string;
   /** …o servicios sueltos, que se pintan con su rango («150–250 €»). */
@@ -95,12 +95,15 @@ const priceLater = pack && LAUNCH_OPEN ? range(pack.standard[currency]) : null;
 // Servicios con cuota (IA): «1.500–3.500 € + 90–200 €/mes». Sin la cuota, el precio engañaría.
 const withMonthly = (once: string, recurring?: typeof bundles[number]['launch']) =>
   recurring ? `${once} + ${range(recurring[currency])}${ui[lang].perMonth}` : once;
+// Cuotas y horas: «25 €/mes», «22–30 €/h», no «25 €».
+const perUnit = (i: { unit?: string }, p: string) =>
+  i.unit === 'month' ? `${p}${ui[lang].perMonth}` : i.unit === 'hour' ? `${p}${ui[lang].perHour}` : p;
 const itemRows = items.map((i) => ({
   name: i.name[lang],
   spec: i.spec[lang],
   time: i.time?.[lang],
-  price: withMonthly(range(tierOf(i)), LAUNCH_OPEN ? i.launchRecurring : i.standardRecurring),
-  later: LAUNCH_OPEN ? withMonthly(range(i.standard[currency]), i.standardRecurring) : null,
+  price: withMonthly(perUnit(i, range(tierOf(i))), LAUNCH_OPEN ? i.launchRecurring : i.standardRecurring),
+  later: LAUNCH_OPEN ? withMonthly(perUnit(i, range(i.standard[currency])), i.standardRecurring) : null,
 }));
 // Para el JSON-LD: el precio más bajo de lo que se ofrece.
 const amount = Math.min(...(pack ? [tierOf(pack)[0]!] : items.map((i) => tierOf(i)[0]!)));
@@ -109,7 +112,7 @@ const serviceName = pack ? pack.name[lang] : items.map((i) => i.name[lang]).join
 const site = 'https://geomachine.es';
 const hreflangAlternates = [
   { hreflang: 'x-default', href: `${site}${paths.es}` },
-  ...(Object.keys(paths) as IntentLang[]).map((l) => ({ hreflang: l, href: `${site}${paths[l]}` })),
+  ...(Object.keys(paths) as IntentLang[]).filter((l) => paths[l]).map((l) => ({ hreflang: l, href: `${site}${paths[l]}` })),
 ];
 const pageUrl = `${site}${paths[lang]}`;
 const orgId = buildOrgId(site);
@@ -117,7 +120,7 @@ const external = t.asideHref.startsWith('http');
 // Ruta de navegación y «otros servicios»: salen de intents.ts por la ruta de esta página.
 const self = intents.find((i) => i.paths.es === paths.es);
 if (!self) throw new Error(`IntentPage: ${paths.es} no está en src/data/intents.ts`);
-const related = self.related.map((k) => intentByKey[k]);
+const related = self.related.map((k) => intentByKey[k]).filter((i) => i.paths[lang]);
 const iu = intentUi[lang];
 const homeUrl = `${site}${servicesPath[lang]}`;
 ---
