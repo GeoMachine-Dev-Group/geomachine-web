@@ -74,6 +74,7 @@ const VA = 'https://vercel.com/docs/analytics/privacy-policy';
 const VSI = 'https://vercel.com/docs/speed-insights/privacy-policy';
 const VDPA = 'https://vercel.com/legal/dpa';
 const VPRIV = 'https://vercel.com/legal/privacy-policy';
+const CFWA = 'https://www.cloudflare.com/web-analytics/';
 const TGPRIV = 'https://telegram.org/privacy';
 const AEPD = 'https://www.aepd.es';
 
@@ -384,6 +385,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
         ] },
         { h: 'Estadísticas sin cookies', p: [
           'Para contar visitas se usa Vercel Web Analytics y, para medir la velocidad de carga, Vercel Speed Insights. Según su documentación, no usan cookies: cada visita se identifica con un resumen (hash) de la propia petición que se descarta a las 24 horas, y solo se obtienen datos agregados que no permiten identificarte (' + a(VA, 'Vercel Web Analytics', true) + ', ' + a(VSI, 'Vercel Speed Insights', true) + ').',
+          'También se usa Cloudflare Web Analytics para contar visitas. Según Cloudflare, no usa cookies ni almacenamiento local y no sigue a nadie entre webs: solo da datos agregados (' + a(CFWA, 'Cloudflare Web Analytics', true) + ').',
         ] },
         { h: 'Enlaces a otros servicios', p: [
           'Los botones de Telegram, WhatsApp y GitHub son enlaces normales: no cargan nada de esos servicios hasta que haces clic. Al abrirlos, se aplican sus propias políticas.',
@@ -408,6 +410,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
         ] },
         { h: 'Статистика без cookies', p: [
           'Для подсчёта посещений используется Vercel Web Analytics, для измерения скорости загрузки — Vercel Speed Insights. Согласно их документации, они не используют cookies: посещение определяется по хешу самого запроса, который удаляется через 24 часа, и собираются только суммарные данные, не позволяющие установить вашу личность (' + a(VA, 'Vercel Web Analytics', true) + ', ' + a(VSI, 'Vercel Speed Insights', true) + ').',
+          'Для подсчёта посещений также используется Cloudflare Web Analytics. По данным Cloudflare, он не использует cookies и локальное хранилище и не отслеживает посетителей между сайтами: собираются только суммарные данные (' + a(CFWA, 'Cloudflare Web Analytics', true) + ').',
         ] },
         { h: 'Ссылки на другие сервисы', p: [
           'Кнопки Telegram, WhatsApp и GitHub — обычные ссылки: они ничего не загружают с этих сервисов, пока вы не нажмёте. После перехода действуют их собственные правила.',
@@ -432,6 +435,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
         ] },
         { h: 'Cookie-free statistics', p: [
           'Vercel Web Analytics is used to count visits and Vercel Speed Insights to measure loading speed. According to their documentation, they do not use cookies: each visit is identified by a hash of the request itself, discarded after 24 hours, and only aggregated data that cannot identify you is collected (' + a(VA, 'Vercel Web Analytics', true) + ', ' + a(VSI, 'Vercel Speed Insights', true) + ').',
+          'Cloudflare Web Analytics is also used to count visits. According to Cloudflare, it uses no cookies or local storage and does not track visitors across websites: it only collects aggregated data (' + a(CFWA, 'Cloudflare Web Analytics', true) + ').',
         ] },
         { h: 'Links to other services', p: [
           'The Telegram, WhatsApp and GitHub buttons are plain links: nothing is loaded from those services until you click. Once you open them, their own policies apply.',

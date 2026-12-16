@@ -456,5 +456,14 @@ const preloadFont: Record<Lang, string> = {
         que sustituye. */}
     {analytics && <Analytics />}
     {analytics && <SpeedInsights />}
+    {/* Cloudflare Web Analytics: sin cookies; el DNS no pasa por Cloudflare, así que solo mide con este beacon. */}
+    {analytics && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{"token": "2cf1a399340e4902a1a4bffd9bec0ba5"}'
+      ></script>
+    )}
   </body>
 </html>
