@@ -1,0 +1,89 @@
+---
+/* Banner de consentimiento para Google Analytics 4.
+   GA4 no se carga hasta que la persona pulsa «Aceptar»; «Rechazar» pesa lo mismo
+   (criterio de la AEPD). La elección se guarda en localStorage («gm-consent») y
+   se puede cambiar desde el pie con el botón [data-cookie-prefs]. */
+import type { Lang } from '../i18n/ui';
+import { legalPath } from '../data/legal';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const GA_ID = 'G-VBGXN2J274';
+
+const text = {
+  es: { msg: 'Usamos Google Analytics, que pone cookies, para saber cuánta gente visita la web y qué páginas sirven. Solo si aceptas.', more: 'Política de cookies', yes: 'Aceptar', no: 'Rechazar', label: 'Consentimiento de cookies' },
+  ru: { msg: 'Мы используем Google Analytics (он ставит cookies), чтобы понимать, сколько людей заходит на сайт и какие страницы полезны. Только с вашего согласия.', more: 'Политика cookies', yes: 'Принять', no: 'Отклонить', label: 'Согласие на cookies' },
+  en: { msg: 'We use Google Analytics, which sets cookies, to learn how many people visit and which pages help. Only if you accept.', more: 'Cookie policy', yes: 'Accept', no: 'Reject', label: 'Cookie consent' },
+  ka: { msg: 'ვიყენებთ Google Analytics-ს (იყენებს cookies-ს), რომ გავიგოთ რამდენი ადამიანი სტუმრობს საიტს. მხოლოდ თქვენი თანხმობით.', more: 'Cookie policy', yes: 'ვეთანხმები', no: 'უარი', label: 'Cookie consent' },
+}[lang];
+---
+<div id="gm-consent" class="consent" role="dialog" aria-live="polite" aria-label={text.label} hidden>
+  <p>{text.msg} <a href={legalPath('cookies', lang)}>{text.more}</a></p>
+  <div class="consent__btns">
+    <button type="button" data-choice="denied">{text.no}</button>
+    <button type="button" data-choice="granted">{text.yes}</button>
+  </div>
+</div>
+
+<script is:inline define:vars={{ GA_ID }}>
+  (function () {
+    var KEY = 'gm-consent';
+    var box = document.getElementById('gm-consent');
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+    function loadGA() {
+      if (window.gtag) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', GA_ID);
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+      document.head.appendChild(s);
+    }
+    function choose(v) {
+      set(v);
+      box.hidden = true;
+      if (v === 'granted') loadGA();
+      // Retirar el consentimiento: GA deja de medir en las páginas siguientes; sus cookies se borran.
+      if (v === 'denied' && window.gtag) {
+        document.cookie.split(';').forEach(function (c) {
+          var n = c.split('=')[0].trim();
+          if (n.indexOf('_ga') === 0) document.cookie = n + '=; Max-Age=0; path=/; domain=.geomachine.es';
+        });
+        location.reload();
+      }
+    }
+    box.querySelectorAll('[data-choice]').forEach(function (b) {
+      b.addEventListener('click', function () { choose(b.getAttribute('data-choice')); });
+    });
+    document.querySelectorAll('[data-cookie-prefs]').forEach(function (b) {
+      b.addEventListener('click', function () { box.hidden = false; });
+    });
+    var saved = get();
+    if (saved === 'granted') loadGA();
+    else if (saved !== 'denied') box.hidden = false;
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem;
+    max-width: 38rem; margin-inline: auto; padding: 1rem 1.1rem;
+    background: var(--panel-2); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: .75rem;
+    box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .45);
+    font: .92rem/1.45 var(--body);
+  }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0 0 .8rem; }
+  .consent a { color: var(--accent); }
+  .consent__btns { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; }
+  .consent button {
+    flex: 1 1 8rem; min-height: 2.75rem; padding: .55rem 1rem;
+    border: 1px solid var(--rule); border-radius: .5rem;
+    background: var(--panel); color: var(--ink); font: 600 .95rem var(--body); cursor: pointer;
+  }
+  .consent button:hover, .consent button:focus-visible { border-color: var(--accent); outline: none; }
+</style>

@@ -24,7 +24,7 @@ export type LegalDoc = 'notice' | 'privacy' | 'cookies';
 
 /** Fecha de la versión vigente. Viaja con cada envío del formulario como
     prueba de qué texto aceptó quien escribe. Cambiarla al tocar los textos. */
-export const LEGAL_VERSION = '2026-10-24';
+export const LEGAL_VERSION = '2026-12-16';
 
 export const HOLDER = {
   name: 'Romeo Mikava',
@@ -214,7 +214,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     es: {
       title: 'Política de privacidad',
       description: 'Qué datos trata geomachine.es, para qué, cuánto tiempo, a quién llegan (Telegram, Vercel) y cómo ejercer tus derechos.',
-      updated: 'Última actualización: 24 de octubre de 2026.',
+      updated: 'Última actualización: 16 de diciembre de 2026.',
       sections: [
         { h: 'Responsable del tratamiento', p: [
           ...idLines.es,
@@ -224,7 +224,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           '<strong>Formulario de contacto:</strong> nombre, el dato de contacto que elijas (email, usuario de Telegram o teléfono), el servicio que te interesa, el presupuesto orientativo si lo indicas y tu mensaje. Junto al envío se registran la fecha y la versión de esta política que aceptaste.',
           '<strong>Mensajes directos:</strong> lo que envíes si escribes por email, Telegram o WhatsApp.',
           '<strong>Datos técnicos:</strong> el proveedor de alojamiento registra, como cualquier servidor, la dirección IP y datos del navegador para servir la página y protegerla frente a abusos.',
-          '<strong>Estadísticas:</strong> recuentos agregados y anónimos de visitas, sin cookies (ver la ' + a('/es/cookies/', 'política de cookies') + ').',
+          '<strong>Estadísticas:</strong> recuentos de visitas sin cookies (Vercel y Cloudflare) y, solo si lo aceptas en el aviso de cookies, Google Analytics, que usa cookies e identificadores de tu navegador (ver la ' + a('/es/cookies/', 'política de cookies') + ').',
         ] },
         { h: 'Para qué y con qué base legal', p: [
           '<strong>Responder a tu consulta y preparar un presupuesto:</strong> tu consentimiento, que das al marcar la casilla del formulario (art. 6.1.a RGPD), y la aplicación de medidas precontractuales a tu petición (art. 6.1.b).',
@@ -240,6 +240,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
         { h: 'Otros destinatarios y proveedores', p: [
           '<strong>Vercel Inc.</strong> (Estados Unidos) aloja el sitio y ejecuta la función que envía el formulario, como encargado del tratamiento. Vercel aplica las cláusulas contractuales tipo de la Comisión Europea y otras garantías recogidas en su ' + a(VDPA, 'acuerdo de tratamiento de datos', true) + ' (' + a(VPRIV, 'política de privacidad de Vercel', true) + ').',
           '<strong>Correo electrónico:</strong> los emails a ' + HOLDER.email + ' se reciben por reenvío en un buzón de ' + HOLDER.mailProvider + ', país con decisión de adecuación de la Comisión Europea.',
+          '<strong>Google Ireland Ltd.</strong> recibe los datos de Google Analytics solo si lo aceptas (base legal: tu consentimiento, art. 6.1.a RGPD). Puede haber transferencias a Google LLC (Estados Unidos), adherida al Marco de Privacidad de Datos UE-EE. UU. Cómo usa Google estos datos: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
           'Fuera de esto, tus datos no se ceden a terceros, salvo obligación legal.',
         ] },
         { h: 'Cuánto tiempo se conservan', p: [
@@ -266,7 +267,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     ru: {
       title: 'Политика конфиденциальности',
       description: 'Какие данные обрабатывает geomachine.es, зачем, как долго, кому они передаются (Telegram, Vercel) и как реализовать ваши права.',
-      updated: 'Последнее обновление: 24 октября 2026 г.',
+      updated: 'Последнее обновление: 16 декабря 2026 г.',
       sections: [
         { h: 'Кто обрабатывает данные', p: [
           ...idLines.ru,
@@ -276,7 +277,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           '<strong>Форма обратной связи:</strong> имя, выбранный вами контакт (email, ник в Telegram или телефон), интересующая услуга, ориентировочный бюджет (если укажете) и сообщение. Вместе с заявкой фиксируются дата и версия этой политики, которую вы приняли.',
           '<strong>Прямые сообщения:</strong> то, что вы отправите по email, в Telegram или WhatsApp.',
           '<strong>Технические данные:</strong> хостинг-провайдер, как любой сервер, фиксирует IP-адрес и данные браузера, чтобы показать страницу и защитить её от злоупотреблений.',
-          '<strong>Статистика:</strong> обезличенные суммарные данные о посещениях, без cookies (см. ' + a('/ru/cookies/', 'политику cookies') + ').',
+          '<strong>Статистика:</strong> подсчёт посещений без cookies (Vercel и Cloudflare) и, только если вы согласитесь в уведомлении о cookies, Google Analytics, который использует cookies и идентификаторы браузера (см. ' + a('/ru/cookies/', 'политику cookies') + ').',
         ] },
         { h: 'Цели и правовые основания', p: [
           '<strong>Ответ на ваш запрос и подготовка сметы:</strong> ваше согласие, которое вы даёте, отмечая флажок в форме (ст. 6.1.a GDPR), и преддоговорные действия по вашей просьбе (ст. 6.1.b).',
@@ -292,6 +293,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
         { h: 'Другие получатели и поставщики', p: [
           '<strong>Vercel Inc.</strong> (США) размещает сайт и выполняет функцию отправки формы в качестве обработчика данных. Vercel применяет стандартные договорные положения Еврокомиссии и другие гарантии из своего ' + a(VDPA, 'соглашения об обработке данных', true) + ' (' + a(VPRIV, 'политика конфиденциальности Vercel', true) + ').',
           '<strong>Электронная почта:</strong> письма на ' + HOLDER.email + ' пересылаются в почтовый ящик Proton AG (Швейцария) — страна, в отношении которой Еврокомиссия признала адекватный уровень защиты данных.',
+          '<strong>Google Ireland Ltd.</strong> получает данные Google Analytics только с вашего согласия (ст. 6.1.a GDPR). Возможна передача в Google LLC (США), участника EU-U.S. Data Privacy Framework. Как Google использует эти данные: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
           'Кроме этого, ваши данные третьим лицам не передаются, если этого не требует закон.',
         ] },
         { h: 'Сроки хранения', p: [
@@ -318,7 +320,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     en: {
       title: 'Privacy policy',
       description: 'What data geomachine.es processes, why, for how long, who receives it (Telegram, Vercel) and how to exercise your rights.',
-      updated: 'Last updated: 24 October 2026.',
+      updated: 'Last updated: 16 December 2026.',
       sections: [
         { h: 'Data controller', p: [
           ...idLines.en,
@@ -328,7 +330,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           '<strong>Contact form:</strong> your name, the contact detail you choose (email, Telegram username or phone), the service you are interested in, your indicative budget if you give one, and your message. The date and the version of this policy you accepted are recorded with each submission.',
           '<strong>Direct messages:</strong> whatever you send by email, Telegram or WhatsApp.',
           '<strong>Technical data:</strong> like any server, the hosting provider logs IP addresses and browser data to deliver the page and protect it from abuse.',
-          '<strong>Statistics:</strong> anonymous, aggregated visit counts without cookies (see the ' + a('/en/cookies/', 'cookie policy') + ').',
+          '<strong>Statistics:</strong> cookie-free visit counts (Vercel and Cloudflare) and, only if you accept it in the cookie notice, Google Analytics, which uses cookies and browser identifiers (see the ' + a('/en/cookies/', 'cookie policy') + ').',
         ] },
         { h: 'Purposes and legal bases', p: [
           '<strong>Replying to your enquiry and preparing a quote:</strong> your consent, given by ticking the box on the form (Art. 6(1)(a) GDPR), and pre-contractual steps taken at your request (Art. 6(1)(b)).',
@@ -344,6 +346,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
         { h: 'Other recipients and providers', p: [
           '<strong>Vercel Inc.</strong> (United States) hosts the website and runs the function that sends the form, as a data processor. Vercel applies the European Commission’s standard contractual clauses and other safeguards set out in its ' + a(VDPA, 'data processing addendum', true) + ' (' + a(VPRIV, 'Vercel privacy policy', true) + ').',
           '<strong>Email:</strong> messages to ' + HOLDER.email + ' are forwarded to a mailbox at Proton AG (Switzerland), a country covered by an EU adequacy decision.',
+          '<strong>Google Ireland Ltd.</strong> receives Google Analytics data only if you accept it (legal basis: your consent, Art. 6.1.a GDPR). Data may be transferred to Google LLC (United States), which is certified under the EU-U.S. Data Privacy Framework. How Google uses this data: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
           'Apart from this, your data is not shared with third parties unless required by law.',
         ] },
         { h: 'How long data is kept', p: [
@@ -373,11 +376,11 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
   cookies: {
     es: {
       title: 'Política de cookies',
-      description: 'geomachine.es no usa cookies. Solo guarda en tu navegador la moneda que eliges, y sus estadísticas no usan cookies.',
-      updated: 'Última actualización: 29 de septiembre de 2026.',
+      description: 'geomachine.es solo usa cookies de Google Analytics si las aceptas. Qué guarda tu navegador y cómo cambiar tu elección.',
+      updated: 'Última actualización: 16 de diciembre de 2026.',
       sections: [
-        { h: 'Esta web no usa cookies', p: [
-          'geomachine.es no instala cookies propias ni de terceros. Por eso no verás ningún aviso ni banner de cookies.',
+        { h: 'Cookies de Google Analytics, solo si aceptas', p: [
+          'Si pulsas «Aceptar» en el aviso, se carga Google Analytics, que instala las cookies <code>_ga</code> y <code>_ga_*</code> (duran hasta 2 años) para contar visitas y saber qué páginas se usan. Si pulsas «Rechazar» o no eliges, no se carga y no se instala ninguna cookie. Tu elección se guarda en el almacenamiento local con la clave <code>gm-consent</code>, y puedes cambiarla cuando quieras con «Preferencias de cookies», al pie de cada página. Información de Google: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
         ] },
         { h: 'Lo único que se guarda en tu navegador', p: [
           'Si cambias la moneda de los precios (euros, rublos o lari), la web recuerda tu elección en el almacenamiento local del navegador (<code>localStorage</code>), con la clave <code>gm-currency</code>. No se envía a ningún servidor, no te identifica y no caduca sola.',
@@ -391,18 +394,18 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           'Los botones de Telegram, WhatsApp y GitHub son enlaces normales: no cargan nada de esos servicios hasta que haces clic. Al abrirlos, se aplican sus propias políticas.',
         ] },
         { h: 'Cambios e idioma', p: [
-          'Si en el futuro se añadiera alguna cookie que no sea técnica, se pediría tu consentimiento antes de instalarla y se actualizaría esta página.',
+          'Si se añadiera cualquier otra cookie que no sea técnica, se pediría tu consentimiento antes de instalarla y se actualizaría esta página.',
           prevails.es,
         ] },
       ],
     },
     ru: {
       title: 'Политика cookies',
-      description: 'geomachine.es не использует cookies. В браузере сохраняется только выбранная валюта, а статистика работает без cookies.',
-      updated: 'Последнее обновление: 29 сентября 2026 г.',
+      description: 'geomachine.es использует cookies Google Analytics только с вашего согласия. Что хранится в браузере и как изменить выбор.',
+      updated: 'Последнее обновление: 16 декабря 2026 г.',
       sections: [
-        { h: 'Сайт не использует cookies', p: [
-          'geomachine.es не устанавливает ни собственных cookies, ни cookies третьих лиц. Поэтому на сайте нет уведомления или баннера о cookies.',
+        { h: 'Cookies Google Analytics — только с вашего согласия', p: [
+          'Если вы нажмёте «Принять», загружается Google Analytics и устанавливает cookies <code>_ga</code> и <code>_ga_*</code> (хранятся до 2 лет), чтобы считать посещения и понимать, какие страницы полезны. Если вы нажмёте «Отклонить» или ничего не выберете, он не загружается и cookies не ставятся. Выбор сохраняется в локальном хранилище под ключом <code>gm-consent</code>; изменить его можно в любой момент кнопкой «Настройки cookies» внизу страницы. Информация Google: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
         ] },
         { h: 'Что сохраняется в вашем браузере', p: [
           'Если вы меняете валюту цен (евро, рубли или лари), сайт запоминает выбор в локальном хранилище браузера (<code>localStorage</code>) под ключом <code>gm-currency</code>. Эти данные не отправляются на сервер, не идентифицируют вас и не удаляются автоматически.',
@@ -416,18 +419,18 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           'Кнопки Telegram, WhatsApp и GitHub — обычные ссылки: они ничего не загружают с этих сервисов, пока вы не нажмёте. После перехода действуют их собственные правила.',
         ] },
         { h: 'Изменения и язык', p: [
-          'Если в будущем появятся нетехнические cookies, ваше согласие будет запрошено до их установки, а эта страница будет обновлена.',
+          'Если появятся другие нетехнические cookies, ваше согласие будет запрошено до их установки, а эта страница будет обновлена.',
           prevails.ru,
         ] },
       ],
     },
     en: {
       title: 'Cookie policy',
-      description: 'geomachine.es does not use cookies. It only stores the currency you choose in your browser, and its statistics are cookie-free.',
-      updated: 'Last updated: 29 September 2026.',
+      description: 'geomachine.es only uses Google Analytics cookies if you accept them. What your browser stores and how to change your choice.',
+      updated: 'Last updated: 16 December 2026.',
       sections: [
-        { h: 'This website does not use cookies', p: [
-          'geomachine.es does not set any first-party or third-party cookies. That is why you will not see a cookie notice or banner.',
+        { h: 'Google Analytics cookies, only if you accept', p: [
+          'If you click “Accept” in the notice, Google Analytics loads and sets the <code>_ga</code> and <code>_ga_*</code> cookies (kept for up to 2 years) to count visits and learn which pages are used. If you click “Reject” or make no choice, it does not load and no cookie is set. Your choice is saved in local storage under the key <code>gm-consent</code>, and you can change it at any time with “Cookie settings” at the bottom of every page. Google information: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
         ] },
         { h: 'The only thing stored in your browser', p: [
           'If you change the price currency (euros, roubles or lari), the website remembers your choice in your browser’s local storage (<code>localStorage</code>) under the key <code>gm-currency</code>. It is not sent to any server, does not identify you and does not expire on its own.',
@@ -441,7 +444,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
           'The Telegram, WhatsApp and GitHub buttons are plain links: nothing is loaded from those services until you click. Once you open them, their own policies apply.',
         ] },
         { h: 'Changes and language', p: [
-          'If any non-technical cookie is added in the future, your consent will be requested before it is set and this page will be updated.',
+          'If any other non-technical cookie is added, your consent will be requested before it is set and this page will be updated.',
           prevails.en,
         ] },
       ],

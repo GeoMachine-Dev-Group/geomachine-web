@@ -10,6 +10,7 @@ import { buildOrganization, buildWebSite, CONTACT_EMAIL } from '../data/organiza
 import { legalPath, legalLangFor } from '../data/legal';
 import Schema from '../components/Schema.astro';
 import FloatingChat from '../components/FloatingChat.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import Logo from '../components/Logo.astro';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
@@ -241,6 +242,7 @@ const preloadFont: Record<Lang, string> = {
           <a href={legalPath('notice', lang)} hreflang={legalLangFor(lang)}>{t.legalNotice}</a>
           <a href={legalPath('privacy', lang)} hreflang={legalLangFor(lang)}>{t.legalPrivacy}</a>
           <a href={legalPath('cookies', lang)} hreflang={legalLangFor(lang)}>{t.legalCookies}</a>
+          {analytics && <button type="button" class="foot__prefs" data-cookie-prefs>{{ es: 'Preferencias de cookies', ru: 'Настройки cookies', en: 'Cookie settings', ka: 'Cookie settings' }[lang]}</button>}
         </nav>
       </div>
     </footer>
@@ -456,6 +458,7 @@ const preloadFont: Record<Lang, string> = {
         que sustituye. */}
     {analytics && <Analytics />}
     {analytics && <SpeedInsights />}
+    {analytics && <CookieConsent lang={lang} />}
     {/* Cloudflare Web Analytics: sin cookies; el DNS no pasa por Cloudflare, así que solo mide con este beacon. */}
     {analytics && (
       <script
