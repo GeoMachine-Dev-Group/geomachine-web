@@ -48,6 +48,8 @@ const text = {
       if (v === 'granted') loadGA();
       // Retirar el consentimiento: GA deja de medir en las páginas siguientes; sus cookies se borran.
       if (v === 'denied' && window.gtag) {
+        // Sin esto gtag reescribe _ga_<ID> al salir de la página, justo después de borrarla.
+        window['ga-disable-' + GA_ID] = true;
         document.cookie.split(';').forEach(function (c) {
           var n = c.split('=')[0].trim();
           if (n.indexOf('_ga') === 0) document.cookie = n + '=; Max-Age=0; path=/; domain=.geomachine.es';
