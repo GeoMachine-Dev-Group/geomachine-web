@@ -1,248 +1,45 @@
 ---
 /**
- * Página de producto de Optimus (app Android para camioneros) con
- * descarga directa del APK. Es un enlace que se comparte: no está en el menú
- * ni en la portada. Reutiliza las clases .app-* de AppAccountsPage.
- * ka y ru: público principal; texto por IA, ka revisado por Romeo Mikava el 2026-11-24.
+ * Página de Optimus (app Android para camioneros) con descarga directa del APK. Lleva los colores de la app y no los
+ * de GeoMachine: se cambian las variables de `:root` solo aquí, así la cabecera, el pie y el aviso de cookies van a juego.
+ * Textos en `data/optimusPage.ts`; versión, tamaño y novedades, del manifiesto que publica el servidor.
  */
+import { existsSync } from 'node:fs';
+import QRCode from 'qrcode';
 import Base from '../layouts/Base.astro';
 import { type Lang } from '../i18n/ui';
 import { orgId as buildOrgId } from '../data/organization';
 import { legalPath } from '../data/legal';
 import { APK_URL, MANIFEST_URL, loadManifest, novedadesFor, formatFecha, mb } from '../data/optimusManifest';
+import { optimusPage, VOICE, VOICE_KA } from '../data/optimusPage';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const t = optimusPage[lang];
 
 const APK = APK_URL;
-const { manifest } = await loadManifest();
 const SHA_URL = 'https://app.geomachine.es/descarga/optimus.apk.sha256.txt';
 const TELEGRAM = 'https://t.me/geomachine';
-const APP_LANGS = 'ქართული, Русский, English, Español, Română, Polski, Українська, Български, Português';
+const APP_LANGS = '34';
+const { manifest } = await loadManifest();
+const metaText = t.meta
+  .replace('{mb}', String(mb(manifest.bytes)))
+  .replace('{version}', manifest.version)
+  .replace('{fecha}', formatFecha(manifest.fecha, lang));
+const news = novedadesFor(manifest, lang);
+const qr = await QRCode.toString('https://geomachine.es/optimus/', { type: 'svg', margin: 0, errorCorrectionLevel: 'M', color: { dark: '#12161e', light: '#0000' } });
 
-const content = {
-  es: {
-    title: 'Optimus — navegador para camioneros',
-    description: 'App Android gratuita para camioneros: rutas con las medidas y el peso de tu camión por toda la UE, avisos en vivo y aparcamientos. Descarga directa del APK.',
-    tagline: 'App Android para camioneros · versión de prueba',
-    headline: 'Optimus: el navegador que conoce tu camión',
-    lead: 'Calcula la ruta con el alto, ancho, largo, peso, ejes y ADR de TU camión, para evitar puentes bajos, límites de peso y calles prohibidas. Cubre la Unión Europea.',
-    download: 'Descargar APK · {mb} MB',
-    meta: 'Versión {version} · {fecha} · Android 7.0 o superior · solo Android, no iPhone por ahora',
-    newsTitle: 'Novedades de esta versión',
-    qrLink: 'QR para imprimir',
-    shaIntro: 'Huella SHA-256 del fichero, por si quieres comprobarla (el valor oficial se lee en',
-    shaOutro: ').',
-    warnTitle: 'Aviso: versión de prueba',
-    warn: [
-      'Esta es una versión de prueba. Es una ayuda para conducir: no sustituye al navegador de tu empresa ni a las señales.',
-      'Las señales de la carretera mandan siempre.',
-      'No toques el móvil mientras el camión está en marcha.',
-    ],
-    featuresTitle: 'Qué hace',
-    features: [
-      { title: 'Ruta a la medida de tu camión', desc: 'Pones alto, ancho, largo, peso, ejes y ADR, y la ruta evita puentes bajos, límites de peso y calles prohibidas para ti.' },
-      { title: 'Avisos en vivo', desc: 'Obras, cortes, restricciones y zonas de bajas emisiones en tu camino.' },
-      { title: 'Aparcamientos y áreas para camiones', desc: 'Encuentra dónde parar y descansar, con buscador incluido.' },
-      { title: 'Toda la Unión Europea', desc: 'Una sola app para tus viajes por los países de la UE, en nueve idiomas.' },
-    ],
-    langsLabel: 'Idiomas de la app',
-    installTitle: 'Cómo instalarla',
-    installSteps: [
-      '1. Abre esta página en tu móvil Android y pulsa «Descargar APK».',
-      '2. Abre el fichero descargado. Android te pedirá permitir «instalar apps de origen desconocido» para el navegador: permítelo solo para esta instalación.',
-      '3. Pulsa «Instalar».',
-      '4. Abre Optimus y elige tu idioma.',
-    ],
-    startTitle: 'Cómo empezar',
-    startText: [
-      'Abre la app y pulsa «Soy nuevo: darme de alta».',
-      'Escribe tu nombre y las medidas del camión CARGADO: alto, ancho, largo, peso, ejes, carga por eje y si llevas ADR. Acepta el aviso de privacidad y pulsa empezar. No hace falta pedirnos nada.',
-      'Si tu empresa ya te dio un código de 6 dígitos, tecléalo en «Vincular móvil».',
-      'Después, en Ajustes → «Comprobaciones para la carretera» se revisa que todo funciona.',
-    ],
-    whatsappText: 'Hola, tengo una pregunta sobre Optimus. Mi nombre: ',
-    privacyTitle: 'Privacidad',
-    privacyText: 'La ubicación se usa para guiarte y para mejorar los avisos. Los datos se guardan en servidores de la UE, se borran a los 90 días y no se venden ni se ceden.',
-    privacyLink: 'Política de privacidad',
-    faqTitle: 'Preguntas',
-    faq: [
-      { q: '¿Cuesta dinero?', a: 'No. Es gratis durante la prueba.' },
-      { q: '¿Funciona sin internet?', a: 'Necesita datos móviles para calcular la ruta y recibir avisos.' },
-      { q: '¿Y en iPhone?', a: 'Todavía no. Por ahora solo Android.' },
-    ],
-    backToHome: 'Volver a GeoMachine',
-  },
-  ru: {
-    title: 'Optimus — навигатор для дальнобойщиков',
-    description: 'Бесплатное Android-приложение для водителей грузовиков: маршрут с размерами и весом вашего грузовика по всему ЕС, оповещения и стоянки. Скачать APK.',
-    tagline: 'Android-приложение для водителей · тестовая версия',
-    headline: 'Optimus: навигатор, который знает ваш грузовик',
-    lead: 'Строит маршрут с учётом высоты, ширины, длины, веса, осей и ADR именно вашего грузовика. Обходит низкие мосты, ограничения по весу и закрытые для грузовиков улицы. Работает по всему Европейскому союзу.',
-    download: 'Скачать APK · {mb} МБ',
-    meta: 'Версия {version} · {fecha} · Android 7.0 и выше · только Android, iPhone пока нет',
-    newsTitle: 'Что нового в этой версии',
-    qrLink: 'QR для печати',
-    shaIntro: 'Контрольная сумма SHA-256 файла, если хотите проверить (официальное значение читается по адресу',
-    shaOutro: ').',
-    warnTitle: 'Внимание: тестовая версия',
-    warn: [
-      'Это тестовая версия. Она помогает в пути, но не заменяет навигатор вашей компании и дорожные знаки.',
-      'Дорожные знаки главнее всегда.',
-      'Не трогайте телефон, пока грузовик едет.',
-    ],
-    featuresTitle: 'Что умеет',
-    features: [
-      { title: 'Маршрут под ваш грузовик', desc: 'Вы вводите высоту, ширину, длину, вес, оси и ADR. Маршрут обходит низкие мосты, ограничения по весу и запрещённые улицы.' },
-      { title: 'Оповещения в реальном времени', desc: 'Ремонт дорог, перекрытия, ограничения и зоны низких выбросов на вашем пути.' },
-      { title: 'Стоянки и площадки для грузовиков', desc: 'Найдите, где остановиться и отдохнуть. Есть поиск.' },
-      { title: 'Весь Европейский союз', desc: 'Одно приложение для рейсов по странам ЕС, на девяти языках.' },
-    ],
-    langsLabel: 'Языки приложения',
-    installTitle: 'Как установить',
-    installSteps: [
-      '1. Откройте эту страницу на телефоне с Android и нажмите «Скачать APK».',
-      '2. Откройте скачанный файл. Android попросит разрешить браузеру «установку приложений из неизвестных источников». Разрешите только для этой установки.',
-      '3. Нажмите «Установить».',
-      '4. Откройте Optimus и выберите язык.',
-    ],
-    startTitle: 'Как начать',
-    startText: [
-      'Откройте приложение и нажмите «Я новый: зарегистрируйте меня».',
-      'Укажите имя и размеры ГРУЖЁНОГО грузовика: высоту, ширину, длину, вес, оси, нагрузку на ось и есть ли ADR. Примите условия конфиденциальности и начните. Ничего запрашивать у нас не нужно.',
-      'Если компания уже дала вам 6-значный код, введите его в «Привязать телефон».',
-      'Потом в Настройках → «Проверки для дороги» можно убедиться, что всё работает.',
-    ],
-    whatsappText: 'Здравствуйте, у меня вопрос об Optimus. Моё имя: ',
-    privacyTitle: 'Конфиденциальность',
-    privacyText: 'Местоположение нужно, чтобы вести вас по маршруту и улучшать оповещения. Данные хранятся на серверах в ЕС, удаляются через 90 дней, не продаются и не передаются.',
-    privacyLink: 'Политика конфиденциальности',
-    faqTitle: 'Вопросы',
-    faq: [
-      { q: 'Это платно?', a: 'Нет. Во время теста бесплатно.' },
-      { q: 'Работает без интернета?', a: 'Нужен мобильный интернет: для расчёта маршрута и оповещений.' },
-      { q: 'А на iPhone?', a: 'Пока нет. Сейчас только Android.' },
-    ],
-    backToHome: 'Назад в GeoMachine',
-  },
-  en: {
-    title: 'Optimus — truck navigation app for Android',
-    description: 'Free Android app for truck drivers: routes built around your truck height, width and weight across the EU, live alerts and truck parking. Direct APK download.',
-    tagline: 'Android app for truck drivers · test version',
-    headline: 'Optimus: the navigator that knows your truck',
-    lead: 'It plans the route with the height, width, length, weight, axles and ADR of YOUR truck, to avoid low bridges, weight limits and streets closed to trucks. It covers the European Union.',
-    download: 'Download APK · {mb} MB',
-    meta: 'Version {version} · {fecha} · Android 7.0 or newer · Android only, no iPhone for now',
-    newsTitle: "What's new in this version",
-    qrLink: 'Printable QR',
-    shaIntro: 'SHA-256 fingerprint of the file, if you want to check it (the official value is read at',
-    shaOutro: ').',
-    warnTitle: 'Notice: test version',
-    warn: [
-      'This is a test version. It is a driving aid: it does not replace your company navigator or the road signs.',
-      'Road signs always come first.',
-      'Do not touch your phone while the truck is moving.',
-    ],
-    featuresTitle: 'What it does',
-    features: [
-      { title: 'Routes made for your truck', desc: 'Enter height, width, length, weight, axles and ADR, and the route avoids low bridges, weight limits and streets banned for you.' },
-      { title: 'Live alerts', desc: 'Roadworks, closures, restrictions and low-emission zones on your way.' },
-      { title: 'Truck parking and rest areas', desc: 'Find where to stop and rest, with a built-in search.' },
-      { title: 'The whole European Union', desc: 'One app for your trips across EU countries, in nine languages.' },
-    ],
-    langsLabel: 'App languages',
-    installTitle: 'How to install',
-    installSteps: [
-      '1. Open this page on your Android phone and tap “Download APK”.',
-      '2. Open the downloaded file. Android will ask you to allow “install unknown apps” for your browser: allow it only for this installation.',
-      '3. Tap “Install”.',
-      '4. Open Optimus and choose your language.',
-    ],
-    startTitle: 'Getting started',
-    startText: [
-      "Open the app and tap “I'm new: sign me up”.",
-      'Enter your name and the dimensions of your LOADED truck: height, width, length, weight, axles, axle load and whether you carry ADR. Accept the privacy notice and start. No need to ask us for anything.',
-      'If your company already gave you a 6-digit code, type it in “Pair phone”.',
-      'Then, in Settings → “Checks for the road”, you can confirm that everything works.',
-    ],
-    whatsappText: 'Hi, I have a question about Optimus. My name: ',
-    privacyTitle: 'Privacy',
-    privacyText: 'Your location is used to guide you and to improve the alerts. Data is stored on servers in the EU, deleted after 90 days, and never sold or shared.',
-    privacyLink: 'Privacy policy',
-    faqTitle: 'Questions',
-    faq: [
-      { q: 'Does it cost money?', a: 'No. It is free during the test.' },
-      { q: 'Does it work offline?', a: 'It needs mobile data to plan the route and receive alerts.' },
-      { q: 'What about iPhone?', a: 'Not yet. Android only for now.' },
-    ],
-    backToHome: 'Back to GeoMachine',
-  },
-  // ka: público principal; traducido por IA y revisado por Romeo Mikava el 2026-11-24.
-  ka: {
-    title: 'Optimus — ნავიგატორი სატვირთო მძღოლებისთვის',
-    description: 'უფასო Android აპი სატვირთო მძღოლებისთვის: მარშრუტი თქვენი სატვირთოს ზომითა და წონით მთელ ევროკავშირში, ცოცხალი შეტყობინებები და პარკინგები. APK პირდაპირ.',
-    tagline: 'Android აპი სატვირთო მძღოლებისთვის · სატესტო ვერსია',
-    headline: 'Optimus: ნავიგატორი, რომელმაც იცის თქვენი სატვირთო',
-    lead: 'მარშრუტს ითვლის თქვენი სატვირთოს სიმაღლით, სიგანით, სიგრძით, წონით, ღერძებით და ADR-ით. თავს არიდებს დაბალ ხიდებს, წონის შეზღუდვებს და სატვირთოებისთვის აკრძალულ ქუჩებს. მოიცავს ევროკავშირს.',
-    download: 'APK-ს ჩამოტვირთვა · {mb} მბ',
-    meta: 'ვერსია {version} · {fecha} · Android 7.0 ან უფრო ახალი · მხოლოდ Android, iPhone-ზე ჯერ არა',
-    newsTitle: 'რა არის ახალი ამ ვერსიაში',
-    qrLink: 'QR დასაბეჭდად',
-    shaIntro: 'ფაილის SHA-256 კონტროლური ჯამი, თუ გინდათ შეამოწმოთ (ოფიციალური მნიშვნელობა იკითხება მისამართზე',
-    shaOutro: ').',
-    warnTitle: 'ყურადღება: სატესტო ვერსია',
-    warn: [
-      'ეს სატესტო ვერსიაა. ის გზაზე დამხმარეა და არ ცვლის თქვენი კომპანიის ნავიგატორს და საგზაო ნიშნებს.',
-      'საგზაო ნიშნები ყოველთვის წინაა.',
-      'არ შეეხოთ ტელეფონს, სანამ სატვირთო მოძრაობს.',
-    ],
-    featuresTitle: 'რას აკეთებს',
-    features: [
-      { title: 'მარშრუტი თქვენი სატვირთოსთვის', desc: 'შეიყვანეთ სიმაღლე, სიგანე, სიგრძე, წონა, ღერძები და ADR. მარშრუტი ავლის დაბალ ხიდებს, წონის შეზღუდვებს და თქვენთვის აკრძალულ ქუჩებს.' },
-      { title: 'ცოცხალი შეტყობინებები', desc: 'სამუშაოები გზაზე, გადაკეტვები, შეზღუდვები და დაბალი ემისიის ზონები თქვენს გზაზე.' },
-      { title: 'პარკინგები და სატვირთოების უბნები', desc: 'იპოვეთ, სად გაჩერდეთ და დაისვენოთ. ძიებაც არის.' },
-      { title: 'მთელი ევროკავშირი', desc: 'ერთი აპი ევროკავშირის ქვეყნებში მგზავრობისთვის, ცხრა ენაზე.' },
-    ],
-    langsLabel: 'აპის ენები',
-    installTitle: 'როგორ დავაყენოთ',
-    installSteps: [
-      '1. გახსენით ეს გვერდი Android ტელეფონზე და დააჭირეთ „APK-ს ჩამოტვირთვას“.',
-      '2. გახსენით ჩამოტვირთული ფაილი. Android მოგთხოვთ ბრაუზერისთვის „უცნობი წყაროდან აპების დაყენების“ ნებართვას. მიეცით ნებართვა მხოლოდ ამ დაყენებისთვის.',
-      '3. დააჭირეთ „დაყენებას“.',
-      '4. გახსენით Optimus და აირჩიეთ ენა.',
-    ],
-    startTitle: 'როგორ დავიწყოთ',
-    startText: [
-      'გახსენით აპი და დააჭირეთ „ახალი ვარ: რეგისტრაცია“.',
-      'ჩაწერეთ თქვენი სახელი და დატვირთული სატვირთოს ზომები: სიმაღლე, სიგანე, სიგრძე, წონა, ღერძები, დატვირთვა ღერძზე და გაქვთ თუ არა ADR. დაეთანხმეთ კონფიდენციალურობის პირობებს და დაიწყეთ. ჩვენთან არაფრის მოთხოვნა არ გჭირდებათ.',
-      'თუ კომპანიამ უკვე მოგცათ 6-ციფრიანი კოდი, ჩაწერეთ ის „ტელეფონის დაკავშირებაში“.',
-      'ამის შემდეგ, პარამეტრებში → „შემოწმება გზაზე გასვლამდე“ ნახავთ, რომ ყველაფერი მუშაობს.',
-    ],
-    whatsappText: 'გამარჯობა, მაქვს კითხვა Optimus-ზე. ჩემი სახელია: ',
-    privacyTitle: 'კონფიდენციალურობა',
-    privacyText: 'მდებარეობა გვჭირდება, რომ გზაზე გიმძღვანოთ და შეტყობინებები გავაუმჯობესოთ. მონაცემები ინახება ევროკავშირის სერვერებზე, იშლება 90 დღეში და არ იყიდება და არავის გადაეცემა.',
-    privacyLink: 'კონფიდენციალურობის პოლიტიკა',
-    faqTitle: 'კითხვები',
-    faq: [
-      { q: 'ფასიანია?', a: 'არა. ტესტის დროს უფასოა.' },
-      { q: 'მუშაობს ინტერნეტის გარეშე?', a: 'მობილური ინტერნეტი სჭირდება მარშრუტის გამოსათვლელად და შეტყობინებების მისაღებად.' },
-      { q: 'iPhone-ზე?', a: 'ჯერ არა. ამჟამად მხოლოდ Android.' },
-    ],
-    backToHome: 'GeoMachine-ზე დაბრუნება',
-  },
+/** Captura en el idioma de la página; si no la hay, la española. */
+const shot = (name: string) => {
+  const own = `/optimus/pantallas/${name}-${lang}.webp`;
+  return existsSync(`./public${own}`) ? own : `/optimus/pantallas/${name}-es.webp`;
 };
 
-const t = content[lang];
-const fill = (tpl: string, m: typeof manifest) =>
-  tpl.replace('{mb}', String(mb(m.bytes))).replace('{version}', m.version).replace('{fecha}', formatFecha(m.fecha, lang));
-const downloadText = fill(t.download, manifest);
-const metaText = fill(t.meta, manifest);
-const news = novedadesFor(manifest, lang);
-const qrHref = '/optimus/qr/';
-const site = 'https://geomachine.es';
+const SHOT_H: Record<string, number> = { limites: 750, ruta: 750, corte: 650, radar: 650, parking: 650 };
 
+const site = 'https://geomachine.es';
 const hreflangAlternates = [
   { hreflang: 'x-default', href: `${site}/es/servicios/optimus/` },
   { hreflang: 'es', href: `${site}/es/servicios/optimus/` },
@@ -253,6 +50,15 @@ const hreflangAlternates = [
 const pageUrl = hreflangAlternates.find((a) => a.hreflang === lang)!.href;
 const orgId = buildOrgId(site);
 const whatsappHref = `https://wa.me/34620811739?text=${encodeURIComponent(t.whatsappText)}`;
+
+const signs = [
+  { kind: 'h', v: 3.8 },
+  { kind: 'w', v: 26 },
+  { kind: 'h', v: 4.2 },
+  { kind: 'w', v: 7.5 },
+];
+const num = (n: number) => String(n).replace('.', t.dec);
+const wheels = [88, 112, 136, 272, 322];
 ---
 
 <Base
@@ -298,135 +104,208 @@ const whatsappHref = `https://wa.me/34620811739?text=${encodeURIComponent(t.what
     })} />
   </Fragment>
 
-  <section class="hero app-hero shell">
-    <img class="optimus-logo" src="/optimus/logotipo-sobre-oscuro.svg" alt="Optimus" width="308" height="90" />
-    <p class="hero__eyebrow">{t.tagline}</p>
-    <h1 class="hero__title">{t.headline}</h1>
-    <p class="hero__body">{t.lead}</p>
-
-    <div class="app-hero__downloads">
-      <a href={APK} download class="app-download app-download--primary" id="optimus-download">{downloadText}</a>
-    </div>
-    <p class="hero__note navcam-meta" id="optimus-meta">{metaText}</p>
-    <p class="hero__note navcam-meta">
-      {t.shaIntro} <a href={SHA_URL} rel="noopener">{SHA_URL.replace('https://', '')}</a>{t.shaOutro}
-    </p>
-  </section>
-
-  <section class="shell app-section">
-    <div class="app-panel">
-      <div>
-        <h2 class="app-panel__title app-panel__title--stamp">⚠️ {t.warnTitle}</h2>
-        <ul class="app-panel__steps">
-          {t.warn.map((line) => <li>{line}</li>)}
-        </ul>
-      </div>
-    </div>
-
-    <div class="app-panel" id="optimus-news" hidden={news.length === 0}>
-      <div>
-        <h2 class="app-panel__title">{t.newsTitle}</h2>
-        <ul class="app-panel__steps" id="optimus-news-list">
-          {news.map((line) => <li>{line}</li>)}
-        </ul>
-      </div>
-    </div>
-
-    <h2 class="app-section__title">{t.featuresTitle}</h2>
-    <div class="app-features">
-      {t.features.map(({ title, desc }) => (
-        <div class="app-feature">
-          <h3 class="app-feature__title">{title}</h3>
-          <p class="app-feature__text">{desc}</p>
+  <div class="opt">
+    <section class="o-hero">
+      <div class="o-wrap o-hero__grid">
+        <div class="o-hero__text">
+          <img class="o-logo" src="/optimus/logotipo-sobre-oscuro.svg" alt="Optimus" width="308" height="90" />
+          <h1>{t.h1}</h1>
+          <p class="o-lead">{t.lead}</p>
+          <p class="o-lead o-punch">{t.punch}</p>
+          <div class="o-get">
+            <a href={APK} download class="o-btn" data-apk>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" /></svg>
+              {t.download}
+            </a>
+            <div class="o-qr"><span set:html={qr} /><p>{t.qr}</p></div>
+          </div>
+          <p class="o-meta" id="optimus-meta">{metaText}</p>
         </div>
-      ))}
-    </div>
-    <p class="app-panel__text navcam-langs"><strong>{t.langsLabel}:</strong> {APP_LANGS}</p>
-
-    <div class="app-panel">
-      <div>
-        <h2 class="app-panel__title">{t.installTitle}</h2>
-        <ul class="app-panel__steps">
-          {t.installSteps.map((s) => <li>{s}</li>)}
-        </ul>
-      </div>
-
-      <div>
-        <h2 class="app-panel__title">{t.startTitle}</h2>
-        <ul class="app-panel__steps">
-          {t.startText.map((s) => <li>{s}</li>)}
-        </ul>
-        <div class="app-hero__downloads">
-          <a href={whatsappHref} class="app-download" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href={TELEGRAM} class="app-download" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <div class="o-phone o-phone--hero">
+          <img src={shot('conducir')} alt={t.shotNav} width="720" height="1425" fetchpriority="high" />
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="app-panel">
-      <div>
-        <h2 class="app-panel__title">{t.privacyTitle}</h2>
-        <p class="app-panel__text">{t.privacyText}</p>
-        <p class="app-panel__text"><a href={legalPath('privacy', lang)}>{t.privacyLink}</a></p>
+    <section class="o-trip">
+      <div class="o-wrap">
+        <h2>{t.tripTitle}</h2>
+        <ol class="o-road">
+          {t.trip.map((s) => (
+            <li class:list={{ 'has-shot': !!s.shot }}>
+              <span class="o-stop" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  {s.icon === 'limit' && <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 7v5M12 16v.1" />}
+                  {s.icon === 'route' && <path d="M6 20V9a4 4 0 0 1 4-4h8m0 0-4-3m4 3-4 3M6 14h6a4 4 0 0 1 4 4v2" />}
+                  {s.icon === 'closed' && <path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM7 12h10" />}
+                  {s.icon === 'radar' && <path d="M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />}
+                  {s.icon === 'wind' && <path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7" />}
+                  {s.icon === 'parking' && <path d="M8 20V4h5a5 5 0 0 1 0 10H8" />}
+                  {s.icon === 'fuel' && <path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M3 20h13M8 8h3M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V9l-3-3" />}
+                </svg>
+              </span>
+              <div class="o-road__text">
+                <h3>{s.h}</h3>
+                <p>{s.p}</p>
+              </div>
+              {s.shot && <img class="o-crop" src={shot(s.shot)} alt={s.alt} width="900" height={SHOT_H[s.shot]} loading="lazy" />}
+            </li>
+          ))}
+        </ol>
       </div>
+    </section>
 
-      <div>
-        <h2 class="app-panel__title">{t.faqTitle}</h2>
-        <ul class="app-panel__steps">
-          {t.faq.map(({ q, a }) => <li><strong>{q}</strong> {a}</li>)}
+    <section class="o-fit" id="o-fit" data-dec={t.dec} data-pass={t.pass} data-around={t.around}>
+      <div class="o-wrap o-fit__grid">
+        <div class="o-fit__head">
+          <h2>{t.fitTitle}</h2>
+          <p>{t.fitText}</p>
+        </div>
+        <div class="o-ctrls">
+          <div class="o-ctrl">
+            <label for="o-h">{t.height}</label>
+            <output for="o-h" id="o-h-out">{num(4)} {t.m}</output>
+            <input id="o-h" type="range" min="2.8" max="4.4" step="0.05" value="4" />
+          </div>
+          <div class="o-ctrl">
+            <label for="o-w">{t.weight}</label>
+            <output for="o-w" id="o-w-out">40 {t.t}</output>
+            <input id="o-w" type="range" min="3.5" max="44" step="0.5" value="40" />
+          </div>
+        </div>
+        <div class="o-rig">
+          <svg class="o-truck" viewBox="58 26 292 116" aria-hidden="true">
+            <path d="M58 128.6H350" stroke="#171a20" stroke-width="1.4" />
+            <g id="o-box">
+              <rect x="68" y="44" width="210" height="58" rx="2" fill="#fffdf7" stroke="#171a20" stroke-width="1.2" />
+              <path d="M96 45v56M124 45v56M152 45v56M180 45v56M208 45v56M236 45v56M262 45v56" stroke="#171a20" stroke-opacity=".14" />
+            </g>
+            <path d="M68 97h210v6H68z" fill="#3a4350" />
+            <path d="M150 104h62v9h-62zM262 106h78v7h-78z" fill="#2a313c" />
+            <path d="M285 112V52q0-4 4-5l24-3q16-1 20 3 3 3 4 22l2 24v19z" fill="#12804a" />
+            <path d="M316 57h16q2 3 3 20h-19z" fill="#12161e" />
+            <path d="M312 58v46" stroke="#0a5a33" />
+            <path d="M337 58h4v16h-4zM328 104h13v9h-13z" fill="#1b2330" />
+            <path d="M333 95h6v6h-6z" fill="#ffe9c4" />
+            {wheels.map((x) => (
+              <g>
+                <circle cx={x} cy="118" r="10" fill="#171a20" />
+                <circle cx={x} cy="118" r="4.4" fill="#cfc8b8" />
+              </g>
+            ))}
+          </svg>
+        <ul class="o-signs">
+          {signs.map((s) => {
+            const ok = s.v > (s.kind === 'h' ? 4 : 39.99);
+            return (
+              <li data-kind={s.kind} data-v={s.v} class:list={{ no: !ok }}>
+                <svg viewBox="0 0 100 100" role="img" aria-label={`${s.kind === 'h' ? t.height : t.weight} ${num(s.v)} ${s.kind === 'h' ? t.m : t.t}`}>
+                  <circle cx="50" cy="50" r="43" fill="#fff" stroke="#c8102e" stroke-width="12" />
+                  {s.kind === 'h' && <path d="M50 17l8 11H42zM50 83l8-11H42z" fill="#171a20" />}
+                  <text x="50" y="60" text-anchor="middle" font-size={s.kind === 'h' ? 26 : 28} font-weight="800" fill="#171a20">{num(s.v)}{s.kind === 'h' ? ' m' : 't'}</text>
+                </svg>
+                <span>{ok ? t.pass : t.around}</span>
+              </li>
+            );
+          })}
         </ul>
+        </div>
+        <p class="o-fit__note">{t.fitNote}</p>
       </div>
-    </div>
+    </section>
 
-    <div class="app-back">
-      <a href="/">← {t.backToHome}</a>
-      <a href={qrHref} class="navcam-qr" rel="nofollow">{t.qrLink}</a>
-    </div>
-  </section>
+    <section class="o-voice">
+      <div class="o-wrap o-voice__grid">
+        <div>
+          <h2>{t.voiceTitle}</h2>
+          <p class="o-voice__ka" lang="ka">{VOICE_KA}</p>
+          <button type="button" class="o-btn o-btn--light" id="o-play" data-play={t.play} data-stop={t.stop}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l6 5V4L8 9zM17.5 8.5a5 5 0 0 1 0 7" /></svg>
+            <span>{t.play}</span>
+          </button>
+          <audio id="o-audio" src="/optimus/voz-ka.mp3" preload="none"></audio>
+          <p class="o-voice__text">{t.voiceText.replace('{n}', APP_LANGS)}</p>
+        </div>
+        <dl class="o-langs">
+          {VOICE.map(([code, name, phrase]) => (
+            <div><dt lang={code}>{name}</dt><dd lang={code}>{phrase}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="o-install">
+      <div class="o-wrap o-install__grid">
+        <div>
+          <h2>{t.getTitle}</h2>
+          <ol class="o-steps">
+            {t.steps.map(([h, p]) => <li><h3>{h}</h3><p>{p}</p></li>)}
+          </ol>
+          <a href={APK} download class="o-btn" data-apk>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" /></svg>
+            {t.download}
+          </a>
+        </div>
+        <div class="o-limits">
+          <h2>{t.limitsTitle}</h2>
+          <ul>{t.limits.map((l) => <li>{l}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="o-end">
+      <div class="o-wrap o-end__grid">
+        <div class="o-help">
+          <h2>{t.helpTitle}</h2>
+          <p>{t.helpText}</p>
+          <p class="o-help__links"><a href={whatsappHref} rel="noopener">WhatsApp</a><a href={TELEGRAM} rel="noopener">Telegram</a></p>
+        </div>
+        <div class="o-more">
+          <details id="optimus-news" hidden={news.length === 0}>
+            <summary>{t.newsTitle}</summary>
+            <ul id="optimus-news-list">{news.map((l) => <li>{l}</li>)}</ul>
+          </details>
+          <details>
+            <summary>{t.privacyTitle}</summary>
+            <p>{t.privacyText} <a href={legalPath('privacy', lang)}>{t.privacyLink}</a></p>
+          </details>
+          <details>
+            <summary>{t.shaTitle}</summary>
+            <p>{t.shaText} <a href={SHA_URL} rel="noopener">{SHA_URL.replace('https://', '')}</a></p>
+          </details>
+          <p class="o-print"><a href="/optimus/qr/">{t.qrLink}</a></p>
+        </div>
+      </div>
+    </section>
+  </div>
 </Base>
 
-<script
-  define:vars={{
-    lang,
-    manifestUrl: MANIFEST_URL,
-    tpl: { download: t.download, meta: t.meta },
-  }}
->
-  // El HTML del build ya trae los valores; esto solo los refresca si el
-  // manifiesto publicado ahora es distinto. Si falla, no se toca nada.
+<script is:inline define:vars={{ lang, url: MANIFEST_URL, tpl: t.meta }}>
+  // La web se publica menos que la app: la versión, el tamaño y las novedades se refrescan al abrir.
   (async () => {
     try {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 5000);
-      const res = await fetch(manifestUrl, { signal: ctrl.signal, cache: 'no-cache' });
+      const res = await fetch(url, { signal: ctrl.signal, cache: 'no-cache' });
       clearTimeout(timer);
       if (!res.ok) return;
       const m = await res.json();
       if (!m || typeof m.version !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(m.fecha) || !(m.bytes > 0)) return;
       const locales = { es: 'es-ES', ru: 'ru-RU', en: 'en-GB', ka: 'ka-GE' };
-      const fecha = new Intl.DateTimeFormat(locales[lang] || 'en-GB', {
+      const fecha = new Intl.DateTimeFormat([locales[lang], 'en-GB'], { // hay móviles sin georgiano
         day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
       }).format(new Date(m.fecha + 'T12:00:00Z')).replace(/\.(?=\s|$)/g, '');
-      const fill = (s) => s.replace('{mb}', String(Math.round(m.bytes / 1e6))).replace('{version}', m.version).replace('{fecha}', fecha);
-      const setText = (id, text) => {
-        const el = document.getElementById(id);
-        if (el && el.textContent !== text) el.textContent = text;
-      };
-      setText('optimus-download', fill(tpl.download));
-      setText('optimus-meta', fill(tpl.meta));
+      const meta = document.getElementById('optimus-meta');
+      if (meta) meta.textContent = tpl.replace('{mb}', String(Math.round(m.bytes / 1e6))).replace('{version}', m.version).replace('{fecha}', fecha);
       if (typeof m.apk === 'string' && m.apk.startsWith('https://')) {
-        const a = document.getElementById('optimus-download');
-        if (a && a.getAttribute('href') !== m.apk) a.setAttribute('href', m.apk);
+        document.querySelectorAll('[data-apk]').forEach((a) => a.setAttribute('href', m.apk));
       }
       const nov = m.novedades || {};
       const lines = (Array.isArray(nov[lang]) && nov[lang].length ? nov[lang] : nov.en) || [];
       const box = document.getElementById('optimus-news');
       const list = document.getElementById('optimus-news-list');
       if (box && list && Array.isArray(lines)) {
-        const current = Array.from(list.children).map((li) => li.textContent);
-        if (JSON.stringify(current) !== JSON.stringify(lines)) {
-          list.replaceChildren(...lines.map((l) => Object.assign(document.createElement('li'), { textContent: String(l) })));
-        }
+        list.replaceChildren(...lines.map((l) => Object.assign(document.createElement('li'), { textContent: String(l) })));
         box.hidden = lines.length === 0;
       }
     } catch (_) {
@@ -435,13 +314,214 @@ const whatsappHref = `https://wa.me/34620811739?text=${encodeURIComponent(t.what
   })();
 </script>
 
+<script>
+  const fit = document.getElementById('o-fit')!;
+  const h = document.getElementById('o-h') as HTMLInputElement;
+  const w = document.getElementById('o-w') as HTMLInputElement;
+  const box = document.getElementById('o-box')!;
+  const units = ['o-h-out', 'o-w-out'].map((id) => document.getElementById(id)!.textContent!.trim().split(' ').pop());
+  const write = (id: string, n: number, digits: number, unit?: string) => {
+    document.getElementById(id)!.textContent = `${n.toFixed(digits).replace('.', fit.dataset.dec!)} ${unit}`;
+  };
+  function paint() {
+    const alto = Number(h.value);
+    const peso = Number(w.value);
+    write('o-h-out', alto, 2, units[0]);
+    write('o-w-out', peso, peso % 1 ? 1 : 0, units[1]);
+    // La caja crece desde el chasis (y = 102): a 4 m mide lo dibujado; el suelo está en 128.
+    const top = 128 - 84 * (alto / 4);
+    box.setAttribute('transform', `translate(0 102) scale(1 ${(102 - top) / 58}) translate(0 -102)`);
+    fit.querySelectorAll<HTMLElement>('[data-kind]').forEach((li) => {
+      const v = Number(li.dataset.v);
+      const ok = li.dataset.kind === 'h' ? alto < v : peso <= v;
+      li.classList.toggle('no', !ok);
+      li.querySelector('span')!.textContent = (ok ? fit.dataset.pass : fit.dataset.around)!;
+    });
+  }
+  h.addEventListener('input', paint);
+  w.addEventListener('input', paint);
+  paint(); // al volver atrás el navegador recuerda los mandos
+
+  const play = document.getElementById('o-play') as HTMLButtonElement;
+  const audio = document.getElementById('o-audio') as HTMLAudioElement;
+  const label = play.querySelector('span')!;
+  const idle = () => { label.textContent = play.dataset.play!; };
+  play.addEventListener('click', () => {
+    if (!audio.paused) { audio.pause(); audio.currentTime = 0; return; }
+    label.textContent = play.dataset.stop!;
+    audio.play().catch(idle);
+  });
+  audio.addEventListener('pause', idle);
+  audio.addEventListener('ended', idle);
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'Inter Optimus';
+    src: url('/fonts/inter-var-optimus.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+  }
+  /* Colores de la app (`apps/driver/src/theme.ts`) para toda la página, cabecera y pie incluidos. */
+  :root {
+    --paper: #12161e;
+    --panel: #1b212c;
+    --panel-2: #1b212c;
+    --ink: #f6f2ea;
+    --ink-soft: #b4bcc9;
+    --rule: #38414f;
+    --rule-soft: #262d39;
+    --accent: #3ee08a;
+    --accent-soft: rgba(62, 224, 138, .16);
+    --bg-glow: #12161e;
+    --display: 'Inter Optimus', 'Noto Sans Georgian', sans-serif;
+    --body: 'Inter Optimus', 'Noto Sans Georgian', sans-serif;
+    --data: 'Inter Optimus', 'Noto Sans Georgian', sans-serif;
+  }
+  /* El botón flotante es para pedir presupuesto a GeoMachine; aquí estorba. */
+  .contact-fab { display: none !important; }
+</style>
+
 <style>
-  .app-panel[hidden] { display: none; }
-  /* La O empieza a 22,3 de los 308,4 de ancho del SVG (7,2 %): se compensa para alinearla con el texto. */
-  .optimus-logo { display: block; width: min(100%, 19rem); height: auto; margin: 0 0 var(--space-6) calc(-0.072 * min(100%, 19rem)); }
-  .navcam-meta { margin-top: var(--space-4); }
-  .navcam-hash { display: block; margin-top: var(--space-2); overflow-wrap: anywhere; font-family: var(--data); font-size: var(--fs-2xs); }
-  .app-back { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--space-6); }
-  .app-back .navcam-qr { font-size: var(--fs-2xs); opacity: .75; }
-  .navcam-langs { margin-bottom: var(--space-16); }
+  .opt {
+    --cream: #f1ead9;
+    --coal: #171a20;
+    --green: #12804a;
+    --lime: #3ee08a;
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--ink);
+    overflow-x: clip;
+  }
+  .opt :where(h1, h2, h3, p, ul, ol, dl, dd) { margin: 0; padding: 0; }
+  .opt :where(ul, ol) { list-style: none; }
+  .o-wrap { width: min(100%, var(--shell)); padding-inline: var(--pad); box-sizing: border-box; margin-inline: auto; }
+  .opt h1, .opt h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; text-transform: none; color: inherit; }
+  .opt h1 { font-size: min(13.5vw, 5.2rem); line-height: .98; }
+  .opt h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem); }
+  .opt h3 { font-family: var(--display); font-weight: 750; font-size: clamp(1.3rem, 1.15rem + .6vw, 1.65rem); letter-spacing: -.02em; line-height: 1.2; text-wrap: balance; color: inherit; }
+  .opt:lang(ka) :is(h1, h2, h3) { letter-spacing: -.01em; line-height: 1.16; }
+  .opt:lang(ka) h1 { font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.1rem); }
+
+  .o-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .7rem;
+    min-height: 3.75rem; padding: .8rem 1.7rem; border: 0; border-radius: 1rem;
+    background: var(--lime); color: #0b1a12; font: 750 1.15rem/1.2 var(--body); text-decoration: none; cursor: pointer;
+    transition: background-color .15s, transform .1s;
+  }
+  .o-btn:hover { background: #63eba4; }
+  .o-btn:active { transform: translateY(2px); }
+  .o-btn svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .o-btn--light { background: #fff; color: #0c4a2b; }
+  .o-btn--light:hover { background: var(--cream); }
+  .opt :is(a, button, summary, input):focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+  .o-fit input:focus-visible, .o-install :is(a):focus-visible { outline-color: var(--coal); }
+
+  /* Portada */
+  .o-hero { padding-top: clamp(1.5rem, 4vw, 3.5rem); overflow: hidden; }
+  .o-hero__grid { display: grid; gap: 2.5rem; }
+  .o-logo { display: block; width: 11.5rem; height: auto; margin: 0 0 1.75rem -.83rem; }
+  .o-hero__text { min-width: 0; }
+  .o-lead { max-width: 34rem; margin-top: 1.25rem !important; font-size: clamp(1.12rem, 1.05rem + .4vw, 1.32rem); color: var(--ink-soft); }
+  .o-punch { margin-top: .9rem !important; font-weight: 700; color: var(--cream); }
+  .o-get { display: flex; align-items: center; gap: 1.75rem; margin-top: 1.75rem; }
+  .o-get .o-btn { width: 100%; }
+  .o-qr { display: none; }
+  .o-meta { margin-top: 1rem !important; font-size: .95rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+  .o-phone { border: .55rem solid #2b323e; border-radius: 2.6rem; overflow: hidden; background: #0f1115; }
+  .o-phone img { display: block; width: 100%; height: auto; }
+  .o-phone--hero { width: min(20rem, 82%); margin: 0 auto; aspect-ratio: 720 / 1420; border-bottom: 0; border-radius: 2.6rem 2.6rem 0 0; }
+
+  /* ¿Cabe? */
+  .o-fit { background: var(--cream); color: var(--coal); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .o-fit__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .o-fit__head p { max-width: 32rem; margin-top: .9rem; font-size: 1.12rem; }
+  .o-truck { display: block; width: 100%; height: auto; margin-bottom: 1.75rem; }
+  .o-ctrl { display: grid; grid-template-columns: 1fr auto; align-items: baseline; margin-top: .75rem; }
+  .o-ctrl label { font-weight: 600; }
+  .o-ctrl output { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .o-ctrl input { grid-column: 1 / -1; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--green); cursor: pointer; }
+  .o-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+  .o-signs li { text-align: center; font-weight: 700; line-height: 1.2; color: #0c6237; }
+  .o-signs svg { display: block; width: 100%; max-width: 8.5rem; margin: 0 auto .6rem; font-family: var(--display); }
+  .o-signs li.no { color: #a50d26; }
+  .o-signs li span { font-size: clamp(.72rem, .5rem + 1.1vw, 1.1rem); }
+  .o-fit__note { max-width: 40rem; color: #4a463c; }
+
+  /* El viaje: la línea de ruta de la app, de arriba abajo */
+  .o-trip { padding-block: clamp(3.5rem, 8vw, 6.5rem); border-top: 1px solid #2a313c; }
+  .o-road { position: relative; margin-top: clamp(2rem, 5vw, 3.5rem) !important; }
+  .o-road::before { content: ''; position: absolute; left: 1.375rem; top: .5rem; bottom: 0; width: .5rem; margin-left: -.25rem; border-radius: .25rem; background: var(--lime); }
+  .o-road li { position: relative; display: grid; gap: 1.25rem; padding: 0 0 3rem 4.25rem; }
+  .o-road li:last-child { padding-bottom: .5rem; }
+  .o-stop { position: absolute; left: 0; top: -.35rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .8rem; background: #fff; box-shadow: 0 0 0 .3rem var(--paper); }
+  .o-stop svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--coal); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .o-road__text p { max-width: 34rem; margin-top: .6rem; color: var(--ink-soft); }
+  .o-crop { display: block; width: 100%; height: auto; border-radius: 1.1rem; }
+
+  /* La voz */
+  .o-voice { background: var(--green); color: #fff; padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .o-voice__grid { display: grid; gap: 2.5rem; }
+  .o-voice__ka { margin: 1.25rem 0 1.75rem !important; font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.2rem); font-weight: 700; line-height: 1.3; }
+  .o-voice__text { max-width: 30rem; margin-top: 1.5rem !important; }
+  .o-langs div { display: grid; gap: .1rem; padding: .8rem 0; border-top: 1px solid rgba(255, 255, 255, .28); }
+  .o-langs dt { font-size: .95rem; }
+  .o-langs dd { font-size: 1.12rem; font-weight: 650; }
+
+  /* Instalar */
+  .o-install { background: var(--cream); color: var(--coal); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .o-install__grid { display: grid; gap: 3.5rem; }
+  .o-steps { counter-reset: paso; margin: 2rem 0 !important; }
+  .o-steps li { counter-increment: paso; position: relative; padding: 0 0 1.75rem 3.5rem; }
+  .o-steps li::before { content: counter(paso); position: absolute; left: 0; top: -.35rem; font: 800 2.4rem/1 var(--display); letter-spacing: -.04em; color: var(--green); }
+  .o-steps p { max-width: 32rem; margin-top: .35rem; }
+  .o-install .o-btn { background: var(--green); color: #fff; }
+  .o-install .o-btn:hover { background: #0e6a3d; }
+  .o-limits h2 { font-size: clamp(1.6rem, 1.4rem + .9vw, 2.1rem); }
+  .o-limits ul { margin-top: 1.25rem; }
+  .o-limits li { padding: 1rem 0; border-top: 1px solid #c9bfa6; }
+
+  /* Ayuda y letra pequeña */
+  .o-end { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .o-end__grid { display: grid; gap: 2.75rem; }
+  .o-help h2 { font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.4rem); }
+  .o-help p { margin-top: .75rem; color: var(--ink-soft); }
+  .o-help__links { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .o-help__links a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border: 2px solid var(--rule); border-radius: 1rem; color: var(--ink); font-weight: 700; text-decoration: none; }
+  .o-help__links a:hover { border-color: var(--lime); }
+  .o-more details { border-top: 1px solid var(--rule); }
+  .o-more details[hidden] { display: none; }
+  .o-more summary { display: flex; justify-content: space-between; align-items: center; min-height: 3.5rem; padding-block: .6rem; gap: 1rem; font-weight: 700; cursor: pointer; list-style: none; }
+  .o-more summary::-webkit-details-marker { display: none; }
+  .o-more summary::after { content: '+'; font-size: 1.6rem; font-weight: 500; color: var(--lime); }
+  .o-more details[open] summary::after { content: '−'; }
+  .o-more details > :not(summary) { padding-bottom: 1.25rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .o-more li + li { margin-top: .5rem; }
+  .o-more a { color: var(--lime); }
+  .o-print { border-top: 1px solid var(--rule); padding-top: 1rem !important; }
+
+  @media (min-width: 720px) {
+    .o-get .o-btn { width: auto; flex: none; }
+    .o-road li.has-shot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 3rem; }
+    .o-langs div { grid-template-columns: 8.5rem 1fr; align-items: baseline; }
+    .o-signs { gap: 1.5rem; }
+  }
+  @media (min-width: 860px) {
+    .o-road li { padding-bottom: 4rem; }
+    .opt .o-road h3 { font-size: 1.95rem; }
+    .o-road__text p { font-size: 1.15rem; }
+    .o-hero__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .o-hero__text { padding-bottom: 5rem; }
+    .opt:not(:lang(ka)) h1 { font-size: clamp(3.2rem, 5.9vw, 5.4rem); }
+    .o-phone--hero { width: min(22.5rem, 100%); aspect-ratio: auto; height: min(46rem, calc(100svh - 9rem)); min-height: 34rem; }
+    .o-qr { display: flex; align-items: center; gap: .9rem; max-width: 13rem; font-size: .95rem; color: var(--ink-soft); line-height: 1.35; }
+    .o-qr span { flex: none; display: block; width: 6.5rem; padding: .55rem; border-radius: .8rem; background: #fff; }
+    .o-qr :global(svg) { display: block; width: 100%; height: auto; }
+    .o-fit__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); column-gap: 5rem; row-gap: 2.5rem; }
+    .o-rig { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+    .o-voice__grid, .o-end__grid { grid-template-columns: 1fr 1fr; gap: 5rem; }
+    .o-install__grid { grid-template-columns: 1.3fr 1fr; gap: 6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .o-btn { transition: none; } }
 </style>
