@@ -17,9 +17,9 @@ const text = {
   ka: { msg: 'ვიყენებთ Google Analytics-ს (იყენებს cookies-ს), რომ გავიგოთ რამდენი ადამიანი სტუმრობს საიტს. მხოლოდ თქვენი თანხმობით.', more: 'Cookie policy', yes: 'ვეთანხმები', no: 'უარი', label: 'Cookie consent' },
 }[lang];
 ---
-<div id="gm-consent" class="consent" role="dialog" aria-live="polite" aria-label={text.label} hidden>
+<div id="gm-consent" class="ga-consent" role="dialog" aria-live="polite" aria-label={text.label} hidden>
   <p>{text.msg} <a href={legalPath('cookies', lang)}>{text.more}</a></p>
-  <div class="consent__btns">
+  <div class="ga-consent__btns">
     <button type="button" data-choice="denied">{text.no}</button>
     <button type="button" data-choice="granted">{text.yes}</button>
   </div>
@@ -65,12 +65,23 @@ const text = {
     });
     var saved = get();
     if (saved === 'granted') loadGA();
-    else if (saved !== 'denied') box.hidden = false;
+    else if (saved !== 'denied') {
+      // En el móvil taparía el botón principal de la portada: sale al bajar. Hasta entonces no se mide nada.
+      var phone = matchMedia('(max-width: 40rem)').matches && document.documentElement.scrollHeight > innerHeight * 2;
+      var show = function () {
+        if (phone && scrollY < innerHeight * .75) return;
+        removeEventListener('scroll', show);
+        if (!get()) box.hidden = false;
+      };
+      addEventListener('scroll', show, { passive: true });
+      show();
+    }
   })();
 </script>
 
 <style>
-  .consent {
+  /* «ga-»: .consent a secas es la casilla de los formularios (global.css) y le cambiaba la forma. */
+  .ga-consent {
     position: fixed; z-index: 60; left: 1rem; right: 1rem; bottom: 1rem;
     max-width: 38rem; margin-inline: auto; padding: 1rem 1.1rem;
     background: var(--panel-2); color: var(--ink);
@@ -78,14 +89,18 @@ const text = {
     box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .45);
     font: .92rem/1.45 var(--body);
   }
-  .consent[hidden] { display: none; }
-  .consent p { margin: 0 0 .8rem; }
-  .consent a { color: var(--accent); }
-  .consent__btns { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; }
-  .consent button {
+  .ga-consent[hidden] { display: none; }
+  .ga-consent p { margin: 0 0 .8rem; }
+  .ga-consent a { color: var(--accent); }
+  .ga-consent__btns { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; }
+  .ga-consent button {
     flex: 1 1 8rem; min-height: 2.75rem; padding: .55rem 1rem;
     border: 1px solid var(--rule); border-radius: .5rem;
     background: var(--panel); color: var(--ink); font: 600 .95rem var(--body); cursor: pointer;
   }
-  .consent button:hover, .consent button:focus-visible { border-color: var(--accent); outline: none; }
+  .ga-consent button:hover, .ga-consent button:focus-visible { border-color: var(--accent); outline: none; }
+  @media (max-width: 40rem) {
+    .ga-consent { left: .5rem; right: .5rem; bottom: .5rem; padding: .7rem .8rem; font-size: .82rem; line-height: 1.4; }
+    .ga-consent p { margin-bottom: .55rem; }
+  }
 </style>
