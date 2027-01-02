@@ -40,7 +40,7 @@ This file is generated from the live service catalog, so prices, service codes a
 links always match https://geomachine.es — nothing here is hand-written marketing.
 
 GeoMachine Developer Group is an independent web, app and private AI studio founded
-by Romeo Mikava in El Escorial, Madrid, Spain. It is not related to Geomachine Oy,
+by Romeo Mikava and based in Collado Villalba, Madrid, Spain. It is not related to Geomachine Oy,
 the Finnish manufacturer of ground investigation drilling rigs.
 
 ## Business

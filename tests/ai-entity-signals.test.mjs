@@ -10,7 +10,7 @@ test('publishes an unambiguous identity for AI agents', () => {
 
   assert.match(text, /independent web, app and private AI studio/i);
   assert.match(text, /Romeo Mikava/i);
-  assert.match(text, /El Escorial, Madrid, Spain/i);
+  assert.match(text, /Collado Villalba, Madrid, Spain/i);
   assert.match(text, /not related to Geomachine Oy/i);
   assert.match(services, /"disambiguatingDescription":"[^"]*Romeo Mikava/);
   assert.match(services, /"disambiguatingDescription":"[^"]*not related to Geomachine Oy/);
