@@ -39,3 +39,10 @@ test('las páginas de servicio dicen si el precio es por mes o por hora', () => 
   assert.match(page('/es/servicios/software-a-medida/'), /Bolsa de horas: 22–30 €\/h/);
   assert.match(page('/es/servicios/tienda-online/'), /Tienda online: 1\.200–2\.200 €</);
 });
+
+test('el precio que se declara a Google no confunde tarifa por hora o mes con precio total', () => {
+  const offer = (slug) => readFileSync(`dist/client/es/servicios/${slug}/index.html`, 'utf8').match(/"offers":(\{"@type":"Offer".*?\}+)/)[1];
+  assert.match(offer('software-a-medida'), /"price":2500\b/);
+  assert.match(offer('mantenimiento-web'), /"unitCode":"MON"/);
+  assert.match(offer('diseno-web-madrid'), /"price":250,"priceCurrency":"EUR"/);
+});

@@ -7,6 +7,7 @@
  * que leen ChatGPT, Claude o Perplexity cuando alguien pregunta por ti, así que
  * ahora sale de src/data/catalog.ts y no puede volver a contradecir a la web.
  */
+import { intents } from '../data/intents';
 import type { CollectionEntry } from 'astro:content';
 import { lines, bundles, type Currency, type Item, type Unit } from '../data/catalog';
 import { servicesPath, blogPath, kadriLabCasePath, taxiAppPath, directoryPath, multilingualPath, privateAiPath, messagingPath, tourismPath, type BlogLang } from '../i18n/ui';
@@ -53,6 +54,12 @@ ground investigation drilling rigs, nor to geomachine.com, the geospatial data p
 - Launch pricing: reduced rate for the first five clients, in exchange for publishing the result as a case study. After that, standard pricing.
 - Typical response time: under 24 hours.
 - You always talk to the engineer who writes the code; there are no sales intermediaries.
+
+## Service pages in Spanish
+${intents
+  .filter((i) => !i.paths.en)
+  .map((i) => `- [${i.title.es}](${SITE}${i.paths.es}) — ${i.text.es}`)
+  .join('\n')}
 `;
 
 const BLOG_LANG_NAME: Record<BlogLang, string> = {

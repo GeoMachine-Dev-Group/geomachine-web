@@ -16,6 +16,11 @@ test('publishes an unambiguous identity for AI agents', () => {
   assert.match(services, /"disambiguatingDescription":"[^"]*not related to Geomachine Oy/);
   assert.match(text, /^# GeoMachine$/m);
   assert.match(text, /geomachine\.com/);
+  for (const file of ['llms.txt', 'llms-full.txt']) {
+    const llms = readFileSync(`dist/client/${file}`, 'utf8');
+    for (const slug of ['diseno-web-madrid', 'software-a-medida', 'desarrollo-aplicaciones-web', 'automatizacion-ia', 'mantenimiento-web', 'tienda-online'])
+      assert.ok(llms.includes(`https://geomachine.es/es/servicios/${slug}/`), `${file} no lista ${slug}`);
+  }
 });
 
 test('la marca es «GeoMachine» y el nombre anterior solo queda como alternativo', () => {

@@ -105,8 +105,15 @@ const itemRows = items.map((i) => ({
   price: withMonthly(perUnit(i, range(tierOf(i))), LAUNCH_OPEN ? i.launchRecurring : i.standardRecurring),
   later: LAUNCH_OPEN ? withMonthly(perUnit(i, range(i.standard[currency])), i.standardRecurring) : null,
 }));
-// Para el JSON-LD: el precio más bajo de lo que se ofrece.
-const amount = Math.min(...(pack ? [tierOf(pack)[0]!] : items.map((i) => tierOf(i)[0]!)));
+// Para el JSON-LD: el precio cerrado más bajo. Una tarifa por hora o mes solo cuenta si no hay otra cosa, y con su unidad.
+const fixed = items.filter((i) => i.unit === 'once');
+const priced = fixed.length ? fixed : items;
+const amount = Math.min(...(pack ? [tierOf(pack)[0]!] : priced.map((i) => tierOf(i)[0]!)));
+const unitCode = pack || fixed.length ? null : priced[0]!.unit === 'hour' ? 'HUR' : 'MON';
+const offer = {
+  '@type': 'Offer', price: amount, priceCurrency: currency.toUpperCase(),
+  ...(unitCode && { priceSpecification: { '@type': 'UnitPriceSpecification', price: amount, priceCurrency: currency.toUpperCase(), unitCode } }),
+};
 const serviceName = pack ? pack.name[lang] : items.map((i) => i.name[lang]).join(' + ');
 
 const site = 'https://geomachine.es';
@@ -162,7 +169,7 @@ const homeUrl = `${site}${servicesPath[lang]}`;
           name: serviceName,
           serviceType: t.tagline,
           provider: { '@id': orgId },
-          offers: { '@type': 'Offer', price: amount, priceCurrency: currency.toUpperCase() },
+          offers: offer,
         },
       ],
     })} />
