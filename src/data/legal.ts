@@ -24,11 +24,11 @@ export type LegalDoc = 'notice' | 'privacy' | 'cookies';
 
 /** Fecha de la versión vigente. Viaja con cada envío del formulario como
     prueba de qué texto aceptó quien escribe. Cambiarla al tocar los textos. */
-export const LEGAL_VERSION = '2026-12-16';
+export const LEGAL_VERSION = '2027-01-02';
 
 export const HOLDER = {
   name: 'Romeo Mikava',
-  trade: 'GeoMachine Developer Group',
+  trade: 'GeoMachine',
   /** NIE, que para un extranjero hace de NIF (letra de control verificada). */
   nif: 'Z2497033C',
   address: 'Calle Romero, 6, 28292 El Escorial (Madrid), España',
@@ -114,7 +114,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     es: {
       title: 'Aviso legal',
       description: 'Datos del titular de geomachine.es, condiciones de uso, propiedad intelectual y legislación aplicable.',
-      updated: 'Última actualización: 24 de octubre de 2026.',
+      updated: 'Última actualización: 2 de enero de 2027.',
       sections: [
         { h: 'Titular del sitio web', p: [
           'En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI), se informa de los datos del titular de geomachine.es:',
@@ -146,7 +146,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     ru: {
       title: 'Правовая информация',
       description: 'Сведения о владельце geomachine.es, условия использования, интеллектуальная собственность и применимое право.',
-      updated: 'Последнее обновление: 24 октября 2026 г.',
+      updated: 'Последнее обновление: 2 января 2027 г.',
       sections: [
         { h: 'Владелец сайта', p: [
           'В соответствии со статьёй 10 испанского Закона 34/2002 об услугах информационного общества и электронной коммерции (LSSI) сообщаем сведения о владельце сайта geomachine.es:',
@@ -178,7 +178,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     en: {
       title: 'Legal notice',
       description: 'Owner details for geomachine.es, terms of use, intellectual property and governing law.',
-      updated: 'Last updated: 24 October 2026.',
+      updated: 'Last updated: 2 January 2027.',
       sections: [
         { h: 'Website owner', p: [
           'In accordance with Article 10 of Spanish Law 34/2002 on information society services and electronic commerce (LSSI), the owner of geomachine.es is:',
@@ -214,7 +214,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     es: {
       title: 'Política de privacidad',
       description: 'Qué datos trata geomachine.es, para qué, cuánto tiempo, a quién llegan (Telegram, Vercel) y cómo ejercer tus derechos.',
-      updated: 'Última actualización: 16 de diciembre de 2026.',
+      updated: 'Última actualización: 2 de enero de 2027.',
       sections: [
         { h: 'Responsable del tratamiento', p: [
           ...idLines.es,
@@ -267,7 +267,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     ru: {
       title: 'Политика конфиденциальности',
       description: 'Какие данные обрабатывает geomachine.es, зачем, как долго, кому они передаются (Telegram, Vercel) и как реализовать ваши права.',
-      updated: 'Последнее обновление: 16 декабря 2026 г.',
+      updated: 'Последнее обновление: 2 января 2027 г.',
       sections: [
         { h: 'Кто обрабатывает данные', p: [
           ...idLines.ru,
@@ -320,7 +320,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     en: {
       title: 'Privacy policy',
       description: 'What data geomachine.es processes, why, for how long, who receives it (Telegram, Vercel) and how to exercise your rights.',
-      updated: 'Last updated: 16 December 2026.',
+      updated: 'Last updated: 2 January 2027.',
       sections: [
         { h: 'Data controller', p: [
           ...idLines.en,
@@ -377,7 +377,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     es: {
       title: 'Política de cookies',
       description: 'geomachine.es solo usa cookies de Google Analytics si las aceptas. Qué guarda tu navegador y cómo cambiar tu elección.',
-      updated: 'Última actualización: 16 de diciembre de 2026.',
+      updated: 'Última actualización: 2 de enero de 2027.',
       sections: [
         { h: 'Cookies de Google Analytics, solo si aceptas', p: [
           'Si pulsas «Aceptar» en el aviso, se carga Google Analytics, que instala las cookies <code>_ga</code> y <code>_ga_*</code> (duran hasta 2 años) para contar visitas y saber qué páginas se usan. Si pulsas «Rechazar» o no eliges, no se carga y no se instala ninguna cookie. Tu elección se guarda en el almacenamiento local con la clave <code>gm-consent</code>, y puedes cambiarla cuando quieras con «Preferencias de cookies», al pie de cada página. Información de Google: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
@@ -402,7 +402,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     ru: {
       title: 'Политика cookies',
       description: 'geomachine.es использует cookies Google Analytics только с вашего согласия. Что хранится в браузере и как изменить выбор.',
-      updated: 'Последнее обновление: 16 декабря 2026 г.',
+      updated: 'Последнее обновление: 2 января 2027 г.',
       sections: [
         { h: 'Cookies Google Analytics — только с вашего согласия', p: [
           'Если вы нажмёте «Принять», загружается Google Analytics и устанавливает cookies <code>_ga</code> и <code>_ga_*</code> (хранятся до 2 лет), чтобы считать посещения и понимать, какие страницы полезны. Если вы нажмёте «Отклонить» или ничего не выберете, он не загружается и cookies не ставятся. Выбор сохраняется в локальном хранилище под ключом <code>gm-consent</code>; изменить его можно в любой момент кнопкой «Настройки cookies» внизу страницы. Информация Google: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',
@@ -427,7 +427,7 @@ export const legal: Record<LegalDoc, Record<LegalLang, LegalText>> = {
     en: {
       title: 'Cookie policy',
       description: 'geomachine.es only uses Google Analytics cookies if you accept them. What your browser stores and how to change your choice.',
-      updated: 'Last updated: 16 December 2026.',
+      updated: 'Last updated: 2 January 2027.',
       sections: [
         { h: 'Google Analytics cookies, only if you accept', p: [
           'If you click “Accept” in the notice, Google Analytics loads and sets the <code>_ga</code> and <code>_ga_*</code> cookies (kept for up to 2 years) to count visits and learn which pages are used. If you click “Reject” or make no choice, it does not load and no cookie is set. Your choice is saved in local storage under the key <code>gm-consent</code>, and you can change it at any time with “Cookie settings” at the bottom of every page. Google information: ' + a('https://policies.google.com/technologies/partner-sites', 'policies.google.com', true) + '.',

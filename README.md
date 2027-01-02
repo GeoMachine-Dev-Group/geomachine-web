@@ -1,6 +1,6 @@
-# GeoMachine Developer Group — geomachine.es
+# GeoMachine — geomachine.es
 
-Web oficial de **GeoMachine Developer Group**: https://geomachine.es
+Web oficial de **GeoMachine**: https://geomachine.es
 
 Desarrollo de webs, apps e IA con precio cerrado y trato directo. Responsable: Romeo Mikava.
 

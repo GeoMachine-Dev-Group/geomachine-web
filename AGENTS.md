@@ -5,7 +5,7 @@ Escribe en español correcto, con tildes.
 
 ## 1. Qué es
 
-Sitio web y blog de GeoMachine Developer Group (desarrollo web, apps, IA, mantenimiento y SEO): catálogo de servicios
+Sitio web y blog de GeoMachine (desarrollo web, apps, IA, mantenimiento y SEO): catálogo de servicios
 con precios, casos, blog y formulario de contacto, en es/ru/en/ka (ka parcial; el blog sin ka). Incluye la página de
 la app de escritorio «GeoMachine Accounts». Del dueño, Romeo (el usuario de estas sesiones).
 

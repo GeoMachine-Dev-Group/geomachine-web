@@ -8,6 +8,14 @@ Creado el 2 dic 2026 a partir de la ficha anterior (`AGENTS.md`), que tenía est
 Las decisiones nuevas van arriba, con este formato:
 
 ```markdown
+## 2027-01-02 — La marca es «GeoMachine» a secas, con «Software a medida e inteligencia artificial» debajo
+Por qué: lo decidió Romeo. «Developer Group» suena a comunidad de programadores y «Group», a empresa con equipo. No hay marca
+«GeoMachine» registrada en España ni en la UE (TMview) y en Google España ya salimos segundos por «geomachine». Sustituye a la
+decisión de octubre de usar siempre el nombre completo. El nombre anterior queda solo en `alternateName` y en `llms.txt`.
+Se publica junto con Collado Villalba y las seis páginas de la tanda 2, para que Google vea un solo cambio.
+Descartado: «GeoMachine Devs», «GeoMachine Estudio digital»; cambiar de dominio a la vez (`geomachine.dev` irá 3 o 4 semanas después).
+Detalle: `agencia-geomachine/estrategia/nombre-geomachine.md`.
+
 ## AAAA-MM-DD — [la decisión en una línea]
 Por qué: [el motivo]
 Descartado: [la alternativa y por qué perdió]
@@ -18,7 +26,7 @@ Condicionante: [lo que obligó, si lo hubo]
 Por qué: «diseño web Madrid» (2.400/mes), «desarrollo de aplicaciones web» (880), mantenimiento web, automatización con
 IA, tienda online y software a medida: búsquedas que solo existen en español. Las páginas por intención admiten ahora idiomas que faltan:
 sin ruta en un idioma, no salen en su menú, su catálogo ni en «otros servicios». Los planes mensuales y la bolsa de horas
-muestran «/mes» y «/h». La Sierra va como sección de la página de Madrid (El Escorial es donde trabajo), no como página propia.
+muestran «/mes» y «/h». La Sierra va como sección de la página de Madrid (Collado Villalba es donde trabajo), no como página propia.
 Descartado: traducirla a ru/en/ka (nadie busca «diseño web Madrid» en esos idiomas, y el ka quedaría sin revisar) y
 una página por municipio de la Sierra (páginas puerta). La de SEO sigue aplazada hasta tener resultados propios.
 

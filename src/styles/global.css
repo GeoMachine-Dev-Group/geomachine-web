@@ -154,7 +154,6 @@ a { color: inherit; }
   transition: letter-spacing .3s ease; display: inline-flex; align-items: center;
 }
 .plate__mark:hover { letter-spacing: .3em; }
-.plate__mark span { color: var(--stamp); margin: 0 .1em; }
 .plate__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
 .plate__links a, .plate__menu summary { color: var(--ink-soft); text-decoration: none; }
 .plate__links a:hover, .plate__menu summary:hover, .plate__menu[open] summary { color: var(--accent); }
@@ -197,7 +196,7 @@ a { color: inherit; }
 
 /* --- Hero del catálogo: "atelier privado" --------------------------------------
    Todo centrado, esquinas finas en cobre, la marca [GeoMachine] que se escribe
-   sola y "Developer Group" debajo a la derecha, como una firma. Va con su propio
+   sola. Va con su propio
    modificador para no tocar el hero de AppAccountsPage. */
 
 .hero--atelier {
@@ -214,10 +213,10 @@ a { color: inherit; }
 .hero--atelier .hero__kicker { display: block; margin-bottom: var(--space-4); font-family: var(--body); font-size: var(--fs-sm); font-weight: 500; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
 .hero--atelier .hero__body { margin: 0; max-width: 52ch; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.6; text-wrap: pretty; }
 
-/* Marca animada. --mark es el tamaño de "GeoMachine": corchetes, hueco y la firma
-   de debajo se derivan de él para que el conjunto escale sin descuadrarse.
+/* Marca animada. --mark es el tamaño de "GeoMachine": corchetes y hueco
+   se derivan de él para que el conjunto escale sin descuadrarse.
    Letras: 0,6 s de espera + 0,085 s por letra; al terminar parpadea el cursor
-   (1,52 s) y entra "Developer Group" (1,62 s). */
+   (1,52 s). */
 .hero-mark { --mark: clamp(1.5rem, 2.6vw, 2.25rem); display: inline-flex; flex-direction: column; align-items: flex-end; gap: .2rem; margin-bottom: var(--space-2); }
 .hero-mark__word { display: flex; align-items: center; gap: calc(var(--mark) * .33); font-family: var(--display); font-weight: 600; font-size: var(--mark); letter-spacing: -.01em; color: var(--ink); }
 .hero-mark__bracket { width: calc(var(--mark) * .5); height: calc(var(--mark) * 1.6); flex-shrink: 0; }
@@ -227,12 +226,6 @@ a { color: inherit; }
 @keyframes hero-mark-type { to { max-width: 1.2em; } }
 .hero-mark__cursor { display: inline-block; width: .38em; height: .38em; margin-left: .12em; margin-bottom: .2em; background: var(--accent); animation: hero-mark-blink 1.05s steps(2, start) 1.52s infinite; }
 @keyframes hero-mark-blink { 50% { opacity: 0; } }
-.hero-mark__sub {
-  margin-right: calc(var(--mark) * .83); font-family: var(--body); font-size: calc(var(--mark) * .44);
-  font-weight: 500; letter-spacing: .02em; color: var(--ink-soft);
-  opacity: 0; animation: hero-mark-sub .6s ease-out 1.62s forwards;
-}
-@keyframes hero-mark-sub { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
 
 .hero__slots { display: flex; align-items: center; gap: var(--space-4); margin: 0; font-family: var(--data); font-size: var(--fs-2xs); letter-spacing: .22em; text-transform: uppercase; color: var(--accent); }
 .hero__rule { width: 3rem; height: 1px; background: var(--accent); }

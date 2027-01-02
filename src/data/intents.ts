@@ -122,7 +122,7 @@ export const intents: IntentInfo[] = [
     key: 'webMadrid',
     paths: webMadridPath,
     title: { es: 'Diseño web en Madrid' },
-    text: { es: 'Landing o web de empresa desde El Escorial, con precio cerrado y en persona si estás en la Sierra.' },
+    text: { es: 'Landing o web de empresa desde Collado Villalba, con precio cerrado y en persona si estás en la Sierra.' },
     related: ['multilingual', 'messaging', 'directory'],
     blogCodes: [],
   },

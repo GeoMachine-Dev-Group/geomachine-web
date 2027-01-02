@@ -134,12 +134,12 @@ export function hasBlog(lang: Lang): lang is BlogLang {
 export const ui = {
   es: {
     htmlLang: 'es',
-    metaTitle: 'Webs, apps, IA, mantenimiento y SEO — GeoMachine',
+    metaTitle: 'GeoMachine | Software a medida e inteligencia artificial',
     metaDescription:
-      'Webs, aplicaciones, inteligencia artificial, mantenimiento y SEO. Precio cerrado desde el primer mensaje, entrega en días. Precios en euros, rublos y lari.',
+      'Software a medida, webs, aplicaciones e inteligencia artificial para empresas, desde Madrid. Precio cerrado desde el primer mensaje y entrega en días.',
     plate: 'Catálogo de servicios',
-    company: 'GeoMachine Developer Group',
-    heroKicker: 'Desarrollo de webs, apps e IA',
+    company: 'GeoMachine',
+    heroKicker: 'Software a medida e inteligencia artificial',
     heroTitle: 'El que te atiende es el que escribe el código.',
     heroBody:
       'Webs, aplicaciones e IA que corre en tu propio servidor. Precio cerrado desde el primer mensaje y entrega en días, no en trimestres.',
@@ -213,7 +213,7 @@ export const ui = {
     showLess: "Ver menos",
     closeSteps: ["Envías tu idea","Recibes precio y fecha","Desarrollo y entrega"],
     blogSeeArticles: 'Ver artículos de {tema}',
-    footer: 'GeoMachine Developer Group',
+    footer: 'GeoMachine',
     legalNotice: 'Aviso legal',
     legalPrivacy: 'Privacidad',
     legalCookies: 'Cookies',
@@ -227,11 +227,11 @@ export const ui = {
     formConsentBefore: 'He leído la ',
     formConsentLink: 'política de privacidad',
     formConsentAfter: ' y acepto que mis datos se envíen por Telegram (fuera de la UE) para responder a mi solicitud.',
-    formConsentNote: 'Responsable: Romeo Mikava (GeoMachine Developer Group). Finalidad: responder a tu solicitud. Si prefieres no usar Telegram, escríbeme a hola@geomachine.es. Tus derechos, en la política de privacidad.',
+    formConsentNote: 'Responsable: Romeo Mikava (GeoMachine). Finalidad: responder a tu solicitud. Si prefieres no usar Telegram, escríbeme a hola@geomachine.es. Tus derechos, en la política de privacidad.',
     formConsentError: 'Marca la casilla de privacidad para poder enviar el mensaje.',
     blogTitle: 'Blog',
     // Nombre completo: cabe justo en 60 caracteres y separa la marca de Geomachine Oy.
-    blogMetaTitle: 'Blog sobre webs, apps, IA y SEO — GeoMachine Developer Group',
+    blogMetaTitle: 'Blog sobre webs, apps, IA y SEO — GeoMachine',
     blogMetaDescription:
       'Artículos sobre desarrollo web, IA aplicada a negocios pequeños, SEO y aplicaciones, con precios reales y casos propios. Los escribe quien hace los proyectos.',
     blogEmpty: 'Todavía no hay artículos publicados.',
@@ -249,7 +249,7 @@ export const ui = {
     blogFeatured: 'Destacado',
     blogBy: 'Por',
     authorLabel: 'Quién escribe',
-    authorBio: 'Soy Romeo Mikava. Diseño y programo las webs, apps e IA de GeoMachine Developer Group: quien te atiende es quien escribe el código.',
+    authorBio: 'Soy Romeo Mikava. Diseño y programo las webs, apps e IA de GeoMachine: quien te atiende es quien escribe el código.',
     aiNote: 'Cómo escribo: me ayudo de IA para redactar y traducir; la experiencia, los datos y la revisión final son míos.',
     blogUpdated: 'actualizado el',
     blogSeeService: 'Ver en el catálogo',
@@ -257,12 +257,12 @@ export const ui = {
   },
   ru: {
     htmlLang: 'ru',
-    metaTitle: 'Сайты, приложения, ИИ, сервис и SEO — GeoMachine',
+    metaTitle: 'GeoMachine | Разработка ПО на заказ и искусственный интеллект',
     metaDescription:
       'Сайты, приложения, искусственный интеллект, обслуживание и SEO. Цена фиксируется с первого сообщения, результат — за дни. Цены в евро, рублях и грузинском лари.',
     plate: 'Каталог услуг',
-    company: 'GeoMachine Developer Group',
-    heroKicker: 'Разработка сайтов, приложений и ИИ',
+    company: 'GeoMachine',
+    heroKicker: 'Разработка ПО на заказ и искусственный интеллект',
     heroTitle: 'Вы общаетесь напрямую с разработчиком.',
     heroBody:
       'Сайты, приложения и ИИ на вашем собственном сервере. Точная цена с первого сообщения, сроки — дни, а не кварталы.',
@@ -336,7 +336,7 @@ export const ui = {
     showLess: "Свернуть",
     closeSteps: ["Отправляете идею","Получаете цену и срок","Разработка и сдача"],
     blogSeeArticles: 'Статьи: {tema}',
-    footer: 'GeoMachine Developer Group',
+    footer: 'GeoMachine',
     legalNotice: 'Правовая информация',
     legalPrivacy: 'Конфиденциальность',
     legalCookies: 'Cookies',
@@ -350,7 +350,7 @@ export const ui = {
     formConsentBefore: 'Я прочитал(а) ',
     formConsentLink: 'политику конфиденциальности',
     formConsentAfter: ' и согласен(на), что мои данные будут переданы через Telegram (за пределами ЕС) для ответа на мой запрос.',
-    formConsentNote: 'Ответственный: Romeo Mikava (GeoMachine Developer Group). Цель: ответить на ваш запрос. Если не хотите использовать Telegram, напишите на hola@geomachine.es. Ваши права — в политике конфиденциальности.',
+    formConsentNote: 'Ответственный: Romeo Mikava (GeoMachine). Цель: ответить на ваш запрос. Если не хотите использовать Telegram, напишите на hola@geomachine.es. Ваши права — в политике конфиденциальности.',
     formConsentError: 'Отметьте согласие с политикой конфиденциальности, чтобы отправить сообщение.',
     blogTitle: 'Блог',
     blogMetaTitle: 'Блог о сайтах, приложениях, ИИ и SEO — GeoMachine',
@@ -371,7 +371,7 @@ export const ui = {
     blogFeatured: 'Главное',
     blogBy: 'Автор:',
     authorLabel: 'Кто пишет',
-    authorBio: 'Я Ромео Микава. Проектирую и программирую сайты, приложения и ИИ-решения GeoMachine Developer Group: с вами общается тот, кто пишет код.',
+    authorBio: 'Я Ромео Микава. Проектирую и программирую сайты, приложения и ИИ-решения GeoMachine: с вами общается тот, кто пишет код.',
     aiNote: 'Как я пишу: ИИ помогает мне с текстом и переводом, а опыт, данные и финальная проверка — мои.',
     blogUpdated: 'обновлено',
     blogSeeService: 'Смотреть в каталоге',
@@ -379,12 +379,12 @@ export const ui = {
   },
   en: {
     htmlLang: 'en',
-    metaTitle: 'Websites, apps, AI, support and SEO — GeoMachine',
+    metaTitle: 'GeoMachine | Custom software and artificial intelligence',
     metaDescription:
       'Websites, applications, artificial intelligence, maintenance and SEO. Price closed from the first message, delivered in days. Pricing in euros, rubles and lari.',
     plate: 'Service catalog',
-    company: 'GeoMachine Developer Group',
-    heroKicker: 'Web, app and AI development',
+    company: 'GeoMachine',
+    heroKicker: 'Custom software and artificial intelligence',
     heroTitle: 'You talk to the person who writes the code.',
     heroBody:
       'Websites, apps, and AI that runs on your own server. Fixed price from the first message, delivered in days, not quarters.',
@@ -471,7 +471,7 @@ export const ui = {
     blogFilterLabel: 'Filter by topic',
     blogBy: 'By',
     authorLabel: 'Who writes this',
-    authorBio: "I'm Romeo Mikava. I design and build the websites, apps and AI at GeoMachine Developer Group: the person you talk to is the one who writes the code.",
+    authorBio: "I'm Romeo Mikava. I design and build the websites, apps and AI at GeoMachine: the person you talk to is the one who writes the code.",
     aiNote: 'How I write: I use AI to help draft and translate; the experience, the data and the final review are mine.',
     blogUpdated: 'updated',
     blogRelated: 'Related service',
@@ -482,7 +482,7 @@ export const ui = {
     blogSeeService: 'See it in the catalogue',
     blogBreadcrumbLabel: 'Breadcrumb',
     readingTimeSuffix: 'min read',
-    footer: 'GeoMachine Developer Group',
+    footer: 'GeoMachine',
     legalNotice: 'Legal notice',
     legalPrivacy: 'Privacy',
     legalCookies: 'Cookies',
@@ -496,18 +496,19 @@ export const ui = {
     formConsentBefore: 'I have read the ',
     formConsentLink: 'privacy policy',
     formConsentAfter: ' and agree that my data will be sent via Telegram (outside the EU) to reply to my request.',
-    formConsentNote: 'Controller: Romeo Mikava (GeoMachine Developer Group). Purpose: replying to your request. If you prefer not to use Telegram, email hola@geomachine.es. Your rights are in the privacy policy.',
+    formConsentNote: 'Controller: Romeo Mikava (GeoMachine). Purpose: replying to your request. If you prefer not to use Telegram, email hola@geomachine.es. Your rights are in the privacy policy.',
     formConsentError: 'Tick the privacy box to send your message.',
   },
   ka: {
     htmlLang: 'ka',
-    metaTitle: 'საიტები, აპები, AI, მოვლა და SEO — GeoMachine',
+    // ka sin revisar:
+    metaTitle: 'GeoMachine | პროგრამები შეკვეთით და ხელოვნური ინტელექტი',
     metaDescription:
       'ვებგვერდები, აპლიკაციები, ხელოვნური ინტელექტი, მოვლა და SEO. ფასი ფიქსირდება პირველივე შეტყობინებიდან, მზადდება დღეებში. ფასები ევროში, რუბლში და ლარში.',
     plate: 'სერვისების კატალოგი',
-    company: 'GeoMachine Developer Group',
+    company: 'GeoMachine',
     // ka sin revisar:
-    heroKicker: 'ვებგვერდების, აპებისა და AI-ის შექმნა',
+    heroKicker: 'პროგრამები შეკვეთით და ხელოვნური ინტელექტი',
     heroTitle: 'თქვენ პირდაპირ ესაუბრებით დეველოპერს.',
     heroBody:
       'ვებგვერდები, აპლიკაციები და ხელოვნური ინტელექტი თქვენს საკუთარ სერვერზე. ფიქსირებული ფასი პირველივე შეტყობინებიდან, ჩაბარება დღეებში და არა კვარტლებში.',
@@ -592,7 +593,7 @@ export const ui = {
     showLess: "ჩაკეცვა",
     closeSteps: ["აგზავნით იდეას","იღებთ ფასს და ვადას","დამუშავება და მიწოდება"],
     blogSeeArticles: '{tema}: სტატიები',
-    footer: 'GeoMachine Developer Group',
+    footer: 'GeoMachine',
     // Los textos legales no existen en ka: los enlaces llevan a la versión inglesa.
     legalNotice: 'სამართლებრივი ინფორმაცია',
     legalPrivacy: 'კონფიდენციალურობა',
@@ -611,7 +612,7 @@ export const ui = {
     formConsentBefore: 'წავიკითხე ',
     formConsentLink: 'კონფიდენციალურობის პოლიტიკა (ინგლისურად)',
     formConsentAfter: ' და ვეთანხმები, რომ ჩემი მონაცემები გაიგზავნოს Telegram-ით (ევროკავშირის გარეთ) ჩემს მოთხოვნაზე პასუხის გასაცემად.',
-    formConsentNote: 'პასუხისმგებელი: Romeo Mikava (GeoMachine Developer Group). მიზანი: თქვენს მოთხოვნაზე პასუხი. თუ არ გსურთ Telegram-ის გამოყენება, მოგვწერეთ hola@geomachine.es. თქვენი უფლებები — კონფიდენციალურობის პოლიტიკაში.',
+    formConsentNote: 'პასუხისმგებელი: Romeo Mikava (GeoMachine). მიზანი: თქვენს მოთხოვნაზე პასუხი. თუ არ გსურთ Telegram-ის გამოყენება, მოგვწერეთ hola@geomachine.es. თქვენი უფლებები — კონფიდენციალურობის პოლიტიკაში.',
     formConsentError: 'შეტყობინების გასაგზავნად მონიშნეთ კონფიდენციალურობის ველი.',
   },
 } as const;

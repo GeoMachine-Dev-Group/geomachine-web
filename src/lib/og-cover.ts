@@ -49,7 +49,6 @@ function fonts() {
 const INK = '#eee6d3';
 const INK_SOFT = '#9c9a80';
 const ACCENT = '#a97445';
-const STAMP = '#6b1f1f';
 const RULE = '#3a4030';
 const MONO = 'PlexLatin, PlexCyr';
 
@@ -105,11 +104,7 @@ export async function renderBlogCover({ title, pillar, pillarLabel, lang, width 
       h('div', { display: 'flex', alignItems: 'center', justifyContent: 'space-between' }, [
         h('div', { display: 'flex', alignItems: 'center', gap: 16 }, [
           h('img', { width: 40, height: 40 }, undefined, { src: LOGO, width: 40, height: 40 }),
-          h('div', { display: 'flex', fontFamily: MONO, fontSize: 22, letterSpacing: 5, color: INK }, [
-            h('span', {}, 'GEO'),
-            h('span', { color: STAMP }, '·'),
-            h('span', {}, 'MACHINE'),
-          ]),
+          h('div', { display: 'flex', fontFamily: MONO, fontSize: 24, letterSpacing: 2, color: INK }, 'GeoMachine'),
         ]),
         h('div', { display: 'flex', fontFamily: MONO, fontSize: 20, letterSpacing: 4, color: INK_SOFT }, 'BLOG'),
       ]),
@@ -126,7 +121,7 @@ export async function renderBlogCover({ title, pillar, pillarLabel, lang, width 
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         paddingTop: 22, borderTop: `1px solid ${RULE}`, fontFamily: MONO, fontSize: 20, letterSpacing: 2,
       }, [
-        h('span', { color: INK_SOFT }, 'GeoMachine Developer Group'),
+        h('span', { color: INK_SOFT }, 'Romeo Mikava'),
         h('span', { color: ACCENT }, 'geomachine.es'),
       ]),
     ]

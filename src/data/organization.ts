@@ -44,6 +44,7 @@ export function buildFounder(site: string, lang: Lang = 'es') {
     y Flutter, que no aparecen en ningún servicio: para Google y para las IA eso
     es una afirmación sin respaldo en la propia web. */
 const KNOWS_ABOUT = [
+  'Custom Software Development',
   'Web Development',
   'Progressive Web Apps',
   'Backend Architecture',
@@ -80,11 +81,13 @@ export function buildOrganization(site: string, lang: Lang) {
     '@type': 'ProfessionalService',
     '@id': orgId(site),
     name: t.company,
+    /** Nombre hasta enero de 2027: así buscadores e IA saben que es la misma entidad. */
+    alternateName: ['GeoMachine Developer Group', 'geomachine.es'],
     url: site,
     /** Evita que buscadores y asistentes confundan el estudio con la marca
         finlandesa de maquinaria de perforación que usa el mismo nombre. */
     disambiguatingDescription:
-      'Independent web, app and private AI studio founded by Romeo Mikava and based in Collado Villalba, Madrid, Spain; not related to Geomachine Oy, the Finnish drilling-rig manufacturer.',
+      'Independent custom software and artificial intelligence studio founded by Romeo Mikava and based in Collado Villalba, Madrid, Spain; not related to Geomachine Oy, the Finnish drilling-rig manufacturer, nor to geomachine.com, the geospatial data platform.',
     /** Google pide un logo de al menos 112×112; favicon.png es de 32×32. */
     logo: `${site}/icon-512.png`,
     description: t.metaDescription,
@@ -132,17 +135,17 @@ export function websiteId(site: string): string {
 /**
  * Nodo WebSite: es lo que Google usa para el nombre del sitio que enseña en
  * los resultados. Sin él, Google lo deduce del título y la búsqueda de
- * «geomachine» mezcla esta web con las otras dos GeoMachine. El nombre es
- * siempre el completo: «GeoMachine» a secas no se usa ni como alternativa
- * (ver la nota de Obsidian riesgo-colision-nombre-geomachine).
+ * «geomachine» mezcla esta web con las otras dos GeoMachine. Desde enero de
+ * 2027 la marca es «GeoMachine» a secas (DECISIONS.md); el nombre anterior
+ * queda como alternativo.
  */
 export function buildWebSite(site: string) {
   return {
     '@type': 'WebSite',
     '@id': websiteId(site),
     url: `${site}/`,
-    name: 'GeoMachine Developer Group',
-    alternateName: 'geomachine.es',
+    name: 'GeoMachine',
+    alternateName: ['GeoMachine Developer Group', 'geomachine.es'],
     inLanguage: Object.keys(languages),
     publisher: { '@id': orgId(site) },
   };

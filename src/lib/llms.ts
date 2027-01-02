@@ -33,15 +33,16 @@ function itemLine(item: Item) {
   return parts.join('\n');
 }
 
-const HEAD = `# GeoMachine Developer Group
-> Websites, applications and AI that runs on your own server, plus maintenance and SEO. Fixed price agreed from the first message, delivery in days.
+const HEAD = `# GeoMachine
+> Custom software and artificial intelligence: websites, applications and AI that runs on your own server, plus maintenance and SEO. Fixed price agreed from the first message, delivery in days.
 
 This file is generated from the live service catalog, so prices, service codes and
 links always match https://geomachine.es — nothing here is hand-written marketing.
 
-GeoMachine Developer Group is an independent web, app and private AI studio founded
-by Romeo Mikava and based in Collado Villalba, Madrid, Spain. It is not related to Geomachine Oy,
-the Finnish manufacturer of ground investigation drilling rigs.
+GeoMachine is an independent custom software and artificial intelligence studio founded
+by Romeo Mikava and based in Collado Villalba, Madrid, Spain. Until January 2027 it was called
+GeoMachine Developer Group. It is not related to Geomachine Oy, the Finnish manufacturer of
+ground investigation drilling rigs, nor to geomachine.com, the geospatial data platform.
 
 ## Business
 - Website: [${SITE}](${SITE}) — [Spanish](${SITE}${servicesPath.es}), [Russian](${SITE}${servicesPath.ru}), [English](${CATALOG}), [Georgian](${SITE}${servicesPath.ka})
@@ -113,8 +114,8 @@ ${packs}
 
 ${blogSection(posts, false)}
 ## Selected work
-- [abhazservis.com](https://abhazservis.com) — business directory for Abkhazia (hotels, restaurants, pharmacies, markets and services), in Russian. Built and delivered by GeoMachine Developer Group.
-- [kadrilab.com](https://kadrilab.com) — bilingual (English/Georgian) website for a photo and video studio in Tbilisi, with an /admin panel where the client uploads photos and GeoMachine reviews each upload before it is published. Built and delivered by GeoMachine Developer Group. Case study: [${SITE}${kadriLabCasePath.en}](${SITE}${kadriLabCasePath.en})
+- [abhazservis.com](https://abhazservis.com) — business directory for Abkhazia (hotels, restaurants, pharmacies, markets and services), in Russian. Built and delivered by GeoMachine.
+- [kadrilab.com](https://kadrilab.com) — bilingual (English/Georgian) website for a photo and video studio in Tbilisi, with an /admin panel where the client uploads photos and GeoMachine reviews each upload before it is published. Built and delivered by GeoMachine. Case study: [${SITE}${kadriLabCasePath.en}](${SITE}${kadriLabCasePath.en})
 - [taxi.abhazservis.com](https://taxi.abhazservis.com/) — GeoMachine's own taxi app for Abkhazia (proximity dispatch, Android driver app with background GPS, installable passenger web app, commission with debt limit, admin panel). In production since 2026; as of 1 Nov 2026 no trip completed by a real passenger yet. Taxi app service page: [${SITE}${taxiAppPath.en}](${SITE}${taxiAppPath.en})
 - Local business directory service page (based on abhazservis.com): [${SITE}${directoryPath.en}](${SITE}${directoryPath.en})
 - Multilingual website service page (this site is in four languages; kadrilab.com in English and Georgian): [${SITE}${multilingualPath.en}](${SITE}${multilingualPath.en})
@@ -171,9 +172,9 @@ ${packs}
 
 ${blogSection(posts, true)}
 ## Selected work
-- [abhazservis.com](https://abhazservis.com) — business directory for Abkhazia (hotels, restaurants, pharmacies, markets and services, by city and category), in Russian. Built and delivered by GeoMachine Developer Group: Astro SSR front end, Express and PostgreSQL back end, business self-registration and per-business panel.
+- [abhazservis.com](https://abhazservis.com) — business directory for Abkhazia (hotels, restaurants, pharmacies, markets and services, by city and category), in Russian. Built and delivered by GeoMachine: Astro SSR front end, Express and PostgreSQL back end, business self-registration and per-business panel.
   Case study with the architecture decisions, the real numbers (291 published listings today, 19 categories, 8 towns) and the mistakes: [Spanish](${SITE}${blogPath.es}abhazservis-caso-real/) · [Russian](${SITE}${blogPath.ru}abhazservis-realnyy-keys/)
-- [kadrilab.com](https://kadrilab.com) — bilingual (English/Georgian) website for a photo and video studio in Tbilisi (team of three; weddings and all kinds of events). Astro 7, Tailwind v4 and TypeScript on Vercel, DNS on Cloudflare; "Noir" design with a "Linen" light mode. Its /admin panel (Sveltia CMS) lets the client upload photos: each upload opens a pull request that GeoMachine reviews before publishing. Built and delivered by GeoMachine Developer Group. Case study: [English](${SITE}${kadriLabCasePath.en}) · [Spanish](${SITE}${kadriLabCasePath.es}) · [Russian](${SITE}${kadriLabCasePath.ru}) · [Georgian](${SITE}${kadriLabCasePath.ka})
+- [kadrilab.com](https://kadrilab.com) — bilingual (English/Georgian) website for a photo and video studio in Tbilisi (team of three; weddings and all kinds of events). Astro 7, Tailwind v4 and TypeScript on Vercel, DNS on Cloudflare; "Noir" design with a "Linen" light mode. Its /admin panel (Sveltia CMS) lets the client upload photos: each upload opens a pull request that GeoMachine reviews before publishing. Built and delivered by GeoMachine. Case study: [English](${SITE}${kadriLabCasePath.en}) · [Spanish](${SITE}${kadriLabCasePath.es}) · [Russian](${SITE}${kadriLabCasePath.ru}) · [Georgian](${SITE}${kadriLabCasePath.ka})
 - [taxi.abhazservis.com](https://taxi.abhazservis.com/) — GeoMachine's own taxi app for Abkhazia, built since August 2026: orders move from driver to driver by proximity and then to an open board; fares from the real street route; Android driver app with background GPS tested on Xiaomi phones; passenger app is an installable website; each trip adds to the driver's commission debt and over a limit the driver stops receiving orders; admin panel with live map and Telegram alerts; nightly encrypted backups, restored for real on 27 Oct 2026. Technical base in three weeks; as of 1 Nov 2026 no trip completed by a real passenger yet. Service page: [English](${SITE}${taxiAppPath.en}) · [Spanish](${SITE}${taxiAppPath.es}) · [Russian](${SITE}${taxiAppPath.ru})
 - Local business directory service page, based on abhazservis.com (284 published listings, 19 categories, 8 towns as of 1 Nov 2026; no revenue and no owner-claimed listings yet): [English](${SITE}${directoryPath.en}) · [Spanish](${SITE}${directoryPath.es}) · [Russian](${SITE}${directoryPath.ru})
 - Multilingual website service page: per-language routes, hreflang both ways with x-default (also in the sitemap), prices in the reader's currency, translations reviewed by a native speaker before they are expanded. Based on geomachine.es (Spanish, Russian, English, Georgian) and kadrilab.com (English, Georgian): [English](${SITE}${multilingualPath.en}) · [Spanish](${SITE}${multilingualPath.es}) · [Russian](${SITE}${multilingualPath.ru})

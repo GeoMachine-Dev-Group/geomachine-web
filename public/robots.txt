@@ -1,4 +1,4 @@
-# robots.txt for GeoMachine Developer Group (https://geomachine.es)
+# robots.txt for GeoMachine (https://geomachine.es)
 # LLM Indexing Protocol: https://geomachine.es/llms.txt
 
 User-agent: *
