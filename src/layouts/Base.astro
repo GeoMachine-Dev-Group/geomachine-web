@@ -4,7 +4,7 @@ import {
   ui, servicesPath, blogPath, aboutPath, aboutLangFor, languages, hasBlog, kadriLabCasePath, accountsPath, optimusPath,
   type Lang,
 } from '../i18n/ui';
-import { intents } from '../data/intents';
+import { intentsFor } from '../data/intents';
 import { DEFAULT_TIER, LANG_CURRENCY } from '../data/catalog';
 import { buildOrganization, buildWebSite, CONTACT_EMAIL } from '../data/organization';
 import { legalPath, legalLangFor } from '../data/legal';
@@ -200,7 +200,7 @@ const preloadFont: Record<Lang, string> = {
           <details class="plate__menu" name="plate-menu">
             <summary>{t.navSolutions}</summary>
             <ul class="plate__drop">
-              {intents.filter((i) => i.paths[lang]).map((i) => <li><a href={i.paths[lang]}>{i.title[lang]}</a></li>)}
+              {intentsFor(lang).map((i) => <li><a href={i.paths[lang]}>{i.title[lang]}</a></li>)}
             </ul>
           </details>
           <details class="plate__menu" name="plate-menu">

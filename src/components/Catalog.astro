@@ -13,7 +13,7 @@ import {
 } from '../data/catalog';
 import { getCollection } from 'astro:content';
 import { ui, blogPath, kadriLabCasePath, accountsPath, optimusPath, hasBlog, type Lang } from '../i18n/ui';
-import { intents, intentUi } from '../data/intents';
+import { intentsFor, intentUi } from '../data/intents';
 import { isPublished } from '../lib/blog';
 import ServiceCard from './ServiceCard.astro';
 import { legalPath, legalLangFor, LEGAL_VERSION } from '../data/legal';
@@ -402,7 +402,7 @@ const featuredMap: Record<string, Record<Lang, string>> = {
   <h2 class="intents__title" id="intents-title">{intentUi[lang].sectionTitle}</h2>
   <p class="intents__lead">{intentUi[lang].sectionLead}</p>
   <ul class="intents__list">
-    {intents.filter((i) => i.paths[lang]).map((i) => (
+    {intentsFor(lang).map((i) => (
       <li class="intents__item">
         <a class="intents__link" href={i.paths[lang]}>
           <span class="intents__name">{i.title[lang]}</span>

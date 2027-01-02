@@ -46,3 +46,12 @@ test('el precio que se declara a Google no confunde tarifa por hora o mes con pr
   assert.match(offer('mantenimiento-web'), /"unitCode":"MON"/);
   assert.match(offer('diseno-web-madrid'), /"price":250,"priceCurrency":"EUR"/);
 });
+
+test('en español «Soluciones» empieza por los servicios de la zona; en los demás idiomas no cambia', () => {
+  const menu = (path) => [...readFileSync(`dist/client/${path}/index.html`, 'utf8').split('<details class="plate__menu"')[1].split('</details>')[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const es = menu('es/servicios');
+  assert.equal(es.length, 12);
+  assert.equal(es[0], '/es/servicios/diseno-web-madrid/');
+  assert.equal(es.at(-1), '/es/servicios/web-turismo-abjasia/');
+  assert.match(menu('ru/uslugi')[0], /taksi/);
+});

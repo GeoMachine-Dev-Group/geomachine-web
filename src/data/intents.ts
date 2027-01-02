@@ -171,6 +171,14 @@ export const intents: IntentInfo[] = [
 
 export const intentByKey = Object.fromEntries(intents.map((i) => [i.key, i])) as Record<IntentKey, IntentInfo>;
 
+/** En español van primero los servicios para negocios de la zona; los demás idiomas conservan el orden de `intents`. */
+const ES_ORDER: IntentKey[] = ['webMadrid', 'onlineStore', 'maintenance', 'aiAutomation', 'messaging', 'webApps', 'customSoftware', 'privateAi', 'multilingual', 'directory', 'taxi', 'tourism'];
+if (new Set(ES_ORDER).size !== intents.length) throw new Error('intents.ts: ES_ORDER no lista todas las páginas');
+
+/** Páginas que existen en ese idioma, en el orden del menú y de la portada. */
+export const intentsFor = (lang: IntentLang): IntentInfo[] =>
+  (lang === 'es' ? ES_ORDER.map((k) => intentByKey[k]) : intents).filter((i) => i.paths[lang]);
+
 /** Página por intención que trata ese código del catálogo, si la hay. */
 export function intentForCode(code: string): IntentInfo | undefined {
   return intents.find((i) => i.blogCodes.includes(code));
@@ -179,7 +187,7 @@ export function intentForCode(code: string): IntentInfo | undefined {
 export const intentUi: Record<IntentLang, { sectionTitle: string; sectionLead: string; more: string; related: string; home: string }> = {
   es: {
     sectionTitle: 'Qué puedo hacer por ti',
-    sectionLead: 'Cada servicio tiene su página, con un proyecto real, el precio y lo que todavía no funciona.',
+    sectionLead: 'Cada servicio tiene su página, con el precio y cuándo no te lo recomiendo.',
     more: 'Ver la página',
     related: 'Otros servicios',
     home: 'Servicios',

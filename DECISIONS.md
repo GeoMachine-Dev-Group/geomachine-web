@@ -15,6 +15,8 @@ decisión de octubre de usar siempre el nombre completo. El nombre anterior qued
 Se publica junto con Collado Villalba y las seis páginas de la tanda 2, para que Google vea un solo cambio.
 Descartado: «GeoMachine Devs», «GeoMachine Estudio digital»; cambiar de dominio a la vez (`geomachine.dev` irá 3 o 4 semanas después).
 Detalle: `agencia-geomachine/estrategia/nombre-geomachine.md`.
+En español, «Soluciones» y las tarjetas empiezan por los servicios para negocios de la zona (`intentsFor`); taxi y Abjasia, al final. No se
+hacen más páginas de servicio hasta mirar Search Console a los dos meses de publicar: las seis primeras sumaron 8 impresiones en tres meses.
 
 ## AAAA-MM-DD — [la decisión en una línea]
 Por qué: [el motivo]
